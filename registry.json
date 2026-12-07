@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-07T10:19:05Z",
+  "updatedAt": "2026-12-07T10:28:10Z",
   "apps": [
     {
       "id": "meno",
@@ -56,7 +56,19 @@
         "finderSyncExtensionId": "dev.meno.app.finder-sync",
         "finderSyncAppexName": "MenoFinderSync.appex"
       },
-      "auditedScripts": []
+      "auditedScripts": [
+        {
+          "id": "reset-finder-sync",
+          "titleZh": "重建访达扩展注册缓存",
+          "titleEn": "Rebuild FinderSync Registration",
+          "descriptionZh": "调用 macOS pluginkit 重新注册并启用 MenoFinderSync.appex 访达右键扩展。",
+          "descriptionEn": "Runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
+          "scriptPath": "app-scripts/meno/reset-finder-sync.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/meno/reset-finder-sync.sh",
+          "sha256": "fcb22528a126839f8df5f057aa28dc1877d00da4ddba6c7938e3abd5c3d38e59",
+          "sizeBytes": 600
+        }
+      ]
     },
     {
       "id": "pano",
@@ -110,7 +122,19 @@
       "capabilities": {
         "launchAgentLabel": "dev.pano.launcher"
       },
-      "auditedScripts": []
+      "auditedScripts": [
+        {
+          "id": "inspect-launchagent",
+          "titleZh": "检测启动台服务状态",
+          "titleEn": "Inspect LaunchAgent Status",
+          "descriptionZh": "只读检测 Pano.app 的 LaunchAgent 配置与后台进程运行状态，不修改任何系统文件。",
+          "descriptionEn": "Read-only check of Pano.app LaunchAgent plist and running service status.",
+          "scriptPath": "app-scripts/pano/inspect-launchagent.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/pano/inspect-launchagent.sh",
+          "sha256": "b749383eca8a7ffa9862832d0e7f9e2fa47cc619949b4361e12779bb140bd525",
+          "sizeBytes": 571
+        }
+      ]
     },
     {
       "id": "velo",
@@ -166,7 +190,19 @@
           "video"
         ]
       },
-      "auditedScripts": []
+      "auditedScripts": [
+        {
+          "id": "inspect-media-defaults",
+          "titleZh": "检测看图应用签名与状态",
+          "titleEn": "Inspect Velo Signature & Health",
+          "descriptionZh": "只读检测 Velo.app 的代码签名完整性与隔离属性状态，不修改任何文件。",
+          "descriptionEn": "Read-only check of Velo.app code signature integrity and quarantine attribute.",
+          "scriptPath": "app-scripts/velo/inspect-media-defaults.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/velo/inspect-media-defaults.sh",
+          "sha256": "ed1b4d731435468bae51afb51d745c11dff4ccbecc68518e26bc7b7ff165efbb",
+          "sizeBytes": 587
+        }
+      ]
     }
   ]
 }

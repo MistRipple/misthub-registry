@@ -46,5 +46,15 @@
   ],
   "capabilities": {
     "defaultMediaRoles": ["image", "video"]
-  }
+  },
+  "auditedScripts": [
+    {
+      "id": "inspect-media-defaults",
+      "titleZh": "检测看图应用签名与状态",
+      "titleEn": "Inspect Velo Signature & Health",
+      "descriptionZh": "只读检测 Velo.app 的代码签名完整性与隔离属性状态，不修改任何文件。",
+      "descriptionEn": "Read-only check of Velo.app code signature integrity and quarantine attribute.",
+      "scriptPath": "app-scripts/velo/inspect-media-defaults.sh"
+    }
+  ]
 }

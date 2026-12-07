@@ -47,5 +47,15 @@
   ],
   "capabilities": {
     "launchAgentLabel": "dev.pano.launcher"
-  }
+  },
+  "auditedScripts": [
+    {
+      "id": "inspect-launchagent",
+      "titleZh": "检测启动台服务状态",
+      "titleEn": "Inspect LaunchAgent Status",
+      "descriptionZh": "只读检测 Pano.app 的 LaunchAgent 配置与后台进程运行状态，不修改任何系统文件。",
+      "descriptionEn": "Read-only check of Pano.app LaunchAgent plist and running service status.",
+      "scriptPath": "app-scripts/pano/inspect-launchagent.sh"
+    }
+  ]
 }

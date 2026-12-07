@@ -48,5 +48,15 @@
   "capabilities": {
     "finderSyncExtensionId": "dev.meno.app.finder-sync",
     "finderSyncAppexName": "MenoFinderSync.appex"
-  }
+  },
+  "auditedScripts": [
+    {
+      "id": "reset-finder-sync",
+      "titleZh": "重建访达扩展注册缓存",
+      "titleEn": "Rebuild FinderSync Registration",
+      "descriptionZh": "调用 macOS pluginkit 重新注册并启用 MenoFinderSync.appex 访达右键扩展。",
+      "descriptionEn": "Runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
+      "scriptPath": "app-scripts/meno/reset-finder-sync.sh"
+    }
+  ]
 }
