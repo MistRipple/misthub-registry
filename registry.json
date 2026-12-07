@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-07T11:49:55Z",
+  "updatedAt": "2026-12-07T13:19:37Z",
   "apps": [
     {
       "id": "meno",
@@ -75,6 +75,16 @@
           "sha256": "6f2b51c658c2853309003d8b5f336b30eec6a07e19eff77ef38a7a50e4ac16b8",
           "sizeBytes": 424
         }
+      ],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 17
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
+        "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/02-general-settings.jpg",
+        "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/03-file-types-manager.jpg",
+        "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/04-about-and-updates.jpg"
       ]
     },
     {
@@ -149,6 +159,16 @@
           "sha256": "b749383eca8a7ffa9862832d0e7f9e2fa47cc619949b4361e12779bb140bd525",
           "sizeBytes": 571
         }
+      ],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 43
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
+        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/02-liquid-glass-folder.jpg",
+        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/03-instant-search.jpg",
+        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/04-settings-and-hotcorner.jpg"
       ]
     },
     {
@@ -244,6 +264,16 @@
           "sha256": "ed1b4d731435468bae51afb51d745c11dff4ccbecc68518e26bc7b7ff165efbb",
           "sizeBytes": 587
         }
+      ],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 19
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
+        "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/02-video-preview.jpg",
+        "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/03-multi-window.jpg",
+        "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/04-welcome-lightweight.jpg"
       ]
     }
   ]

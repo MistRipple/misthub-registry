@@ -10,14 +10,19 @@ Supports 3 install modes:
   3. verified-archive  - Direct HTTPS .zip/.dmg URL pinned by SHA-256.
 """
 import argparse
+import base64
 import datetime
 import glob
 import hashlib
+import io
 import json
 import os
+import plistlib
 import re
 import sys
+import urllib.parse
 import urllib.request
+import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 APPS_DIR = os.path.join(ROOT, "apps")
@@ -25,6 +30,7 @@ OUT_PATH = os.path.join(ROOT, "registry.json")
 
 ALLOWED_CATEGORIES = {"system", "media", "developer"}
 ALLOWED_TIERS = {"official", "community"}
+ALLOWED_ARCHES = {"arm64", "x86_64", "universal"}
 ALLOWED_MODES = {"ed25519-manifest", "github-releases", "verified-archive"}
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
@@ -100,6 +106,8 @@ def validate_app(data: dict, file_path: str) -> dict:
         fail(f"{file_path}: category must be one of {sorted(ALLOWED_CATEGORIES)}")
     if data["trustTier"] not in ALLOWED_TIERS:
         fail(f"{file_path}: trustTier must be one of {sorted(ALLOWED_TIERS)}")
+    if data["arch"] not in ALLOWED_ARCHES:
+        fail(f"{file_path}: arch must be one of {sorted(ALLOWED_ARCHES)}")
     if not BUNDLE_ID_RE.match(data["bundleId"]):
         fail(f"{file_path}: invalid bundleId '{data['bundleId']}'")
     if not data["appBundleName"].endswith(".app"):
@@ -112,6 +120,17 @@ def validate_app(data: dict, file_path: str) -> dict:
     require_https(data["releasesUrl"], "releasesUrl", file_path)
     require_https(data.get("issuesUrl", ""), "issuesUrl", file_path, allow_empty=True)
     require_https(data.get("iconUrl", ""), "iconUrl", file_path, allow_empty=True)
+
+    # Optional explicit screenshots (up to 6 HTTPS image URLs); otherwise auto-extracted from repo README
+    raw_shots = data.get("screenshots")
+    if raw_shots is not None:
+        if not isinstance(raw_shots, list) or len(raw_shots) > 6:
+            fail(f"{file_path}: screenshots must be an array of at most 6 HTTPS URLs")
+        cleaned_shots: list[str] = []
+        for s in raw_shots:
+            require_https(s, "screenshots[]", file_path)
+            cleaned_shots.append(s.strip())
+        data["screenshots"] = cleaned_shots
 
     install = data.get("install")
     if not isinstance(install, dict):
@@ -264,9 +283,14 @@ def github_api_get_json(url: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def download_and_sha256(url: str, max_bytes: int = 120 * 1024 * 1024) -> tuple[str, int]:
+def download_and_sha256(
+    url: str,
+    expected_bundle_id: str | None = None,
+    max_bytes: int = 120 * 1024 * 1024,
+) -> tuple[str, int]:
     req = urllib.request.Request(url, headers={"User-Agent": "misthub-registry-sync/1.0"})
     h = hashlib.sha256()
+    buf = io.BytesIO() if (expected_bundle_id and url.lower().split("?")[0].endswith(".zip")) else None
     total = 0
     with urllib.request.urlopen(req, timeout=90) as resp:
         while True:
@@ -277,10 +301,153 @@ def download_and_sha256(url: str, max_bytes: int = 120 * 1024 * 1024) -> tuple[s
             if total > max_bytes:
                 raise RuntimeError(f"Asset exceeds {max_bytes} bytes safety cap: {url}")
             h.update(chunk)
+            if buf is not None:
+                buf.write(chunk)
+
+    if buf is not None and expected_bundle_id:
+        verify_zip_bundle_id(buf, expected_bundle_id, url)
     return h.hexdigest(), total
 
 
-def load_previous_resolved() -> dict[str, dict]:
+def verify_zip_bundle_id(buf: io.BytesIO, expected_bundle_id: str, url: str) -> None:
+    """Verifies CFBundleIdentifier inside a .zip release archive's *.app/Contents/Info.plist."""
+    buf.seek(0)
+    try:
+        with zipfile.ZipFile(buf) as zf:
+            plist_members = [
+                n for n in zf.namelist()
+                if n.endswith(".app/Contents/Info.plist") and "__MACOSX" not in n
+            ]
+            if not plist_members:
+                raise RuntimeError(f"No .app/Contents/Info.plist found inside {url}")
+            # Pick the shallowest .app Info.plist (not a nested PlugIns/*.appex)
+            plist_members.sort(key=lambda n: n.count("/"))
+            with zf.open(plist_members[0]) as pf:
+                plist = plistlib.load(pf)
+            actual = str(plist.get("CFBundleIdentifier", "")).strip()
+            if not actual:
+                raise RuntimeError(f"Missing CFBundleIdentifier in {plist_members[0]}")
+            if actual.lower() != expected_bundle_id.strip().lower():
+                raise RuntimeError(
+                    f"Bundle ID mismatch in {url}: manifest says '{expected_bundle_id}', "
+                    f"but Info.plist contains '{actual}'"
+                )
+    except zipfile.BadZipFile as exc:
+        raise RuntimeError(f"Invalid .zip archive at {url}: {exc}") from exc
+
+
+def extract_github_owner_repo(url: str) -> str | None:
+    m = re.match(r"^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?(?:/.*)?$", url.strip())
+    return m.group(1) if m else None
+
+
+BADGE_HOST_PATTERNS = (
+    "shields.io",
+    "badgen.net",
+    "codecov.io",
+    "coveralls.io",
+    "travis-ci.",
+    "circleci.com",
+    "david-dm.org",
+    "star-history.com",
+    "api.star-history.com",
+    "visitor-badge",
+    "komarev.com",
+    "github-readme-stats",
+    "avatars.githubusercontent.com",
+)
+
+
+def is_likely_screenshot_url(url: str) -> bool:
+    low = url.lower().strip()
+    if not low.startswith("https://"):
+        return False
+    for pat in BADGE_HOST_PATTERNS:
+        if pat in low:
+            return False
+    if "/actions/workflows/" in low or "/badge" in low or "badge.svg" in low:
+        return False
+    clean_path = low.split("?")[0].split("#")[0]
+    if clean_path.endswith(".svg") or clean_path.endswith(".ico"):
+        return False
+    # Accept standard image extensions OR GitHub user-attachments / camo assets
+    if clean_path.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif")):
+        return True
+    if "github.com/user-attachments/assets/" in low or "user-images.githubusercontent.com/" in low:
+        return True
+    return False
+
+
+def normalize_readme_img_url(raw_url: str, owner_repo: str, default_branch: str) -> str | None:
+    u = raw_url.strip().strip("<>").split()[0]
+    if not u or u.startswith("data:") or u.startswith("#"):
+        return None
+    if u.startswith("http://"):
+        return None
+    if u.startswith("https://"):
+        # Convert GitHub blob links to raw image links
+        blob_m = re.match(r"^https://github\.com/([^/]+/[^/]+)/blob/([^/]+)/(.+)$", u)
+        if blob_m:
+            return f"https://raw.githubusercontent.com/{blob_m.group(1)}/{blob_m.group(2)}/{blob_m.group(3)}"
+        return u
+    # Relative path inside repo README -> raw.githubusercontent.com
+    rel = u.lstrip("./").lstrip("/")
+    if not rel or ".." in rel:
+        return None
+    encoded = urllib.parse.quote(rel, safe="/:@-._~")
+    return f"https://raw.githubusercontent.com/{owner_repo}/{default_branch}/{encoded}"
+
+
+def extract_readme_screenshots(owner_repo: str, default_branch: str) -> list[str]:
+    """Extracts up to 4 real screenshot HTTPS URLs from a GitHub repo's README.md."""
+    try:
+        readme = github_api_get_json(f"https://api.github.com/repos/{owner_repo}/readme")
+        content_b64 = readme.get("content", "")
+        if not content_b64:
+            return []
+        text = base64.b64decode(content_b64).decode("utf-8", errors="ignore")
+    except Exception:
+        return []
+
+    candidates: list[str] = []
+    # Match Markdown images ![alt](url) and HTML <img ... src="url">
+    for m in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)|<img\b[^>]*\bsrc=[\"']([^\"']+)[\"']", text, re.IGNORECASE):
+        raw = m.group(1) or m.group(2) or ""
+        norm = normalize_readme_img_url(raw, owner_repo, default_branch)
+        if norm and is_likely_screenshot_url(norm) and norm not in candidates:
+            candidates.append(norm)
+            if len(candidates) >= 4:
+                break
+    return candidates
+
+
+def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str]]:
+    """Fetches GitHub stars, total release asset downloads, and README screenshots."""
+    try:
+        repo_info = github_api_get_json(f"https://api.github.com/repos/{owner_repo}")
+    except Exception:
+        return None, []
+
+    stars = int(repo_info.get("stargazers_count", 0) or 0)
+    default_branch = str(repo_info.get("default_branch", "main") or "main")
+
+    downloads = 0
+    try:
+        releases = github_api_get_json(f"https://api.github.com/repos/{owner_repo}/releases?per_page=30")
+        if isinstance(releases, list):
+            for rel in releases:
+                for asset in rel.get("assets", []):
+                    name = str(asset.get("name", "")).lower()
+                    if name.endswith((".dmg", ".zip", ".pkg")):
+                        downloads += int(asset.get("download_count", 0) or 0)
+    except Exception:
+        pass
+
+    shots = extract_readme_screenshots(owner_repo, default_branch)
+    return {"stars": stars, "downloads": downloads}, shots
+
+
+def load_previous_cache() -> dict[str, dict]:
     if not os.path.isfile(OUT_PATH):
         return {}
     try:
@@ -288,9 +455,8 @@ def load_previous_resolved() -> dict[str, dict]:
             prev = json.load(f)
         out = {}
         for item in prev.get("apps", []):
-            inst = item.get("install", {})
-            if isinstance(inst.get("resolved"), dict) and isinstance(item.get("id"), str):
-                out[item["id"]] = inst["resolved"]
+            if isinstance(item.get("id"), str):
+                out[item["id"]] = item
         return out
     except Exception:
         return {}
@@ -332,8 +498,8 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
         sha = prev_resolved["sha256"]
         size_bytes = prev_resolved.get("sizeBytes") or api_size
     else:
-        print(f"  -> Hashing new release {app['id']} v{version} from {dl_url}...")
-        sha, size_bytes = download_and_sha256(dl_url)
+        print(f"  -> Hashing & verifying Bundle ID for {app['id']} v{version} from {dl_url}...")
+        sha, size_bytes = download_and_sha256(dl_url, expected_bundle_id=app.get("bundleId"))
 
     return {
         "version": version,
@@ -417,22 +583,51 @@ def main() -> None:
         print(f"OK: validated {len(apps)} app manifest(s) with 5-dimension duplicate protection.")
         return
 
-    prev_resolved_map = load_previous_resolved()
+    prev_cache = load_previous_cache()
     for app in apps:
+        prev_item = prev_cache.get(app["id"], {})
+        prev_inst = prev_item.get("install", {}) if isinstance(prev_item, dict) else {}
+        prev_resolved = prev_inst.get("resolved") if isinstance(prev_inst.get("resolved"), dict) else None
+
         inst = app["install"]
         if inst.get("mode") == "github-releases":
-            prev = prev_resolved_map.get(app["id"])
             if args.sync_releases:
                 try:
-                    resolved = sync_github_release_entry(app, prev)
+                    resolved = sync_github_release_entry(app, prev_resolved)
                     inst["resolved"] = resolved
                     app["fallbackVersion"] = resolved["version"]
                 except Exception as exc:
                     print(f"WARN: sync failed for {app['id']}: {exc}", file=sys.stderr)
-                    if prev:
-                        inst["resolved"] = prev
-            elif prev:
-                inst["resolved"] = prev
+                    if prev_resolved:
+                        inst["resolved"] = prev_resolved
+            elif prev_resolved:
+                inst["resolved"] = prev_resolved
+
+        # Sync GitHub stats (stars & total downloads) and README screenshots for every listed app
+        owner_repo = extract_github_owner_repo(app.get("repoUrl", ""))
+        has_explicit_shots = bool(app.get("screenshots"))
+        if args.sync_releases and owner_repo:
+            stats, readme_shots = sync_github_metadata(owner_repo)
+            if stats is not None:
+                app["githubStats"] = stats
+            elif isinstance(prev_item.get("githubStats"), dict):
+                app["githubStats"] = prev_item["githubStats"]
+            if not has_explicit_shots:
+                if readme_shots:
+                    app["screenshots"] = readme_shots
+                elif isinstance(prev_item.get("screenshots"), list):
+                    app["screenshots"] = prev_item["screenshots"]
+                else:
+                    app["screenshots"] = []
+        else:
+            if isinstance(prev_item.get("githubStats"), dict):
+                app["githubStats"] = prev_item["githubStats"]
+            if not has_explicit_shots:
+                app["screenshots"] = (
+                    prev_item["screenshots"]
+                    if isinstance(prev_item.get("screenshots"), list)
+                    else []
+                )
 
     payload = {
         "schemaVersion": 1,
