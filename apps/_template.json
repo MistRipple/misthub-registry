@@ -28,12 +28,9 @@
   "fallbackVersion": "0.1.0",
   "fallbackSizeLabel": "3.0 MB",
   "install": {
-    "mode": "verified-archive",
-    "version": "0.1.0",
-    "downloadUrl": "https://github.com/your-org/your-app/releases/download/v0.1.0/YourApp-v0.1.0-arm64.dmg",
-    "sha256": "<64-char-lowercase-sha256-of-zip-or-dmg>",
-    "sizeBytes": 3145728,
-    "notes": "Initial pure-Rust macOS release"
+    "mode": "github-releases",
+    "githubRepo": "your-org/your-app",
+    "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$"
   },
   "residualPaths": [
     "Library/Application Support/YourApp",

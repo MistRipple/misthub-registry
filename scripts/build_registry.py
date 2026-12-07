@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 """
-Validates all manifests under apps/*.json (excluding _template.json) and builds
-a deterministic registry.json consumed directly by MistHub and qulangya.com.
+Validates all manifests under apps/*.json (excluding _template.json) with strict
+5-dimension duplicate prevention and builds registry.json for MistHub & qulangya.com.
+
+Supports 3 install modes:
+  1. ed25519-manifest  - App publishes signed latest.json (zero-touch client verification).
+  2. github-releases   - Zero-maintenance for community devs; CI periodically resolves latest
+                         GitHub Release asset, computes real SHA-256 & sizeBytes into registry.json.
+  3. verified-archive  - Direct HTTPS .zip/.dmg URL pinned by SHA-256.
 """
 import argparse
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
+import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 APPS_DIR = os.path.join(ROOT, "apps")
@@ -17,16 +25,29 @@ OUT_PATH = os.path.join(ROOT, "registry.json")
 
 ALLOWED_CATEGORIES = {"system", "media", "developer"}
 ALLOWED_TIERS = {"official", "community"}
-ALLOWED_MODES = {"ed25519-manifest", "verified-archive"}
+ALLOWED_MODES = {"ed25519-manifest", "github-releases", "verified-archive"}
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
 BUNDLE_ID_RE = re.compile(r"^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$")
+GH_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 def fail(msg: str) -> None:
     print(f"ERROR: {msg}", file=sys.stderr)
     sys.exit(1)
+
+
+def normalize_repo_identity(url: str) -> str:
+    clean = url.strip().lower().rstrip("/")
+    if clean.endswith(".git"):
+        clean = clean[:-4]
+    clean = re.sub(r"^https?://(www\.)?", "", clean)
+    return clean
+
+
+def normalize_name(name: str) -> str:
+    return re.sub(r"[\s_\-]+", "", name.strip().lower())
 
 
 def require_https(val: str, field: str, path: str, allow_empty: bool = False) -> None:
@@ -110,6 +131,17 @@ def validate_app(data: dict, file_path: str) -> dict:
             fail(f"{file_path}: install.allowedDownloadPrefixes must be a non-empty list")
         for p in prefixes:
             require_https(p, "install.allowedDownloadPrefixes[]", file_path)
+    elif mode == "github-releases":
+        gh_repo = install.get("githubRepo", "")
+        if not isinstance(gh_repo, str) or not GH_REPO_RE.match(gh_repo.strip()):
+            fail(f"{file_path}: install.githubRepo must be 'owner/repo'")
+        pattern = install.get("assetRegex", "")
+        if not isinstance(pattern, str) or not pattern.strip():
+            fail(f"{file_path}: install.assetRegex is required for github-releases mode")
+        try:
+            re.compile(pattern)
+        except re.error as exc:
+            fail(f"{file_path}: invalid install.assetRegex: {exc}")
     else:
         dl = install.get("downloadUrl", "")
         require_https(dl, "install.downloadUrl", file_path)
@@ -135,15 +167,119 @@ def validate_app(data: dict, file_path: str) -> dict:
     return data
 
 
+def github_api_get_json(url: str) -> dict:
+    headers = {
+        "User-Agent": "misthub-registry-sync/1.0",
+        "Accept": "application/vnd.github+json",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def download_and_sha256(url: str, max_bytes: int = 120 * 1024 * 1024) -> tuple[str, int]:
+    req = urllib.request.Request(url, headers={"User-Agent": "misthub-registry-sync/1.0"})
+    h = hashlib.sha256()
+    total = 0
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        while True:
+            chunk = resp.read(1024 * 256)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise RuntimeError(f"Asset exceeds {max_bytes} bytes safety cap: {url}")
+            h.update(chunk)
+    return h.hexdigest(), total
+
+
+def load_previous_resolved() -> dict[str, dict]:
+    if not os.path.isfile(OUT_PATH):
+        return {}
+    try:
+        with open(OUT_PATH, "r", encoding="utf-8") as f:
+            prev = json.load(f)
+        out = {}
+        for item in prev.get("apps", []):
+            inst = item.get("install", {})
+            if isinstance(inst.get("resolved"), dict) and isinstance(item.get("id"), str):
+                out[item["id"]] = inst["resolved"]
+        return out
+    except Exception:
+        return {}
+
+
+def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
+    inst = app["install"]
+    repo = inst["githubRepo"].strip()
+    regex = re.compile(inst["assetRegex"])
+    rel = github_api_get_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    tag = str(rel.get("tag_name", "")).strip()
+    version = tag.lstrip("vV")
+    if not version:
+        raise RuntimeError(f"{repo}: latest release missing tag_name")
+
+    matched = None
+    for asset in rel.get("assets", []):
+        name = str(asset.get("name", ""))
+        url = str(asset.get("browser_download_url", ""))
+        lower = name.lower()
+        if (lower.endswith(".dmg") or lower.endswith(".zip")) and regex.search(name):
+            matched = (name, url, int(asset.get("size", 0) or 0))
+            break
+
+    if not matched:
+        raise RuntimeError(f"{repo} ({tag}): no .dmg/.zip asset matched regex {inst['assetRegex']!r}")
+
+    _, dl_url, api_size = matched
+    notes = str(rel.get("body", "") or "").strip()[:1500]
+
+    # Reuse previously computed SHA-256 if version & download URL did not change
+    if (
+        prev_resolved
+        and prev_resolved.get("version") == version
+        and prev_resolved.get("downloadUrl") == dl_url
+        and isinstance(prev_resolved.get("sha256"), str)
+        and HEX64_RE.match(prev_resolved["sha256"])
+    ):
+        sha = prev_resolved["sha256"]
+        size_bytes = prev_resolved.get("sizeBytes") or api_size
+    else:
+        print(f"  -> Hashing new release {app['id']} v{version} from {dl_url}...")
+        sha, size_bytes = download_and_sha256(dl_url)
+
+    return {
+        "version": version,
+        "downloadUrl": dl_url,
+        "sha256": sha,
+        "sizeBytes": size_bytes,
+        "notes": notes,
+        "syncedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="Validate only without failing on timestamp diffs")
+    parser.add_argument("--check", action="store_true", help="Validate manifests & 5-way dedupe only")
+    parser.add_argument(
+        "--sync-releases",
+        action="store_true",
+        help="Resolve latest GitHub Releases + compute SHA-256 for github-releases apps",
+    )
     args = parser.parse_args()
 
     files = sorted(glob.glob(os.path.join(APPS_DIR, "*.json")))
     apps = []
-    seen_ids = set()
-    seen_bundle_ids = set()
+
+    # 5-dimension duplicate prevention maps (prevents clone/re-submission/app-bundle clobbering)
+    seen_ids: dict[str, str] = {}
+    seen_bundle_ids: dict[str, str] = {}
+    seen_repos: dict[str, str] = {}
+    seen_app_bundles: dict[str, str] = {}
+    seen_names: dict[str, str] = {}
 
     for fp in files:
         if os.path.basename(fp).startswith("_"):
@@ -155,20 +291,64 @@ def main() -> None:
             fail(f"{fp}: invalid JSON ({exc})")
 
         validated = validate_app(data, fp)
-        if validated["id"] in seen_ids:
-            fail(f"Duplicate app id: {validated['id']}")
-        if validated["bundleId"] in seen_bundle_ids:
-            fail(f"Duplicate bundleId: {validated['bundleId']}")
-        seen_ids.add(validated["id"])
-        seen_bundle_ids.add(validated["bundleId"])
+        app_id = validated["id"]
+        bid_key = validated["bundleId"].strip().lower()
+        repo_key = normalize_repo_identity(validated["repoUrl"])
+        bundle_name_key = validated["appBundleName"].strip().lower()
+        name_key = normalize_name(validated["name"])
+
+        if app_id in seen_ids:
+            fail(f"{fp}: duplicate id '{app_id}' (already registered in {seen_ids[app_id]})")
+        if bid_key in seen_bundle_ids:
+            fail(
+                f"{fp}: duplicate bundleId '{validated['bundleId']}' "
+                f"(already registered in {seen_bundle_ids[bid_key]})"
+            )
+        if repo_key in seen_repos:
+            fail(
+                f"{fp}: duplicate repoUrl '{validated['repoUrl']}' "
+                f"(already registered in {seen_repos[repo_key]})"
+            )
+        if bundle_name_key in seen_app_bundles:
+            fail(
+                f"{fp}: duplicate appBundleName '{validated['appBundleName']}' "
+                f"(conflicts in /Applications with {seen_app_bundles[bundle_name_key]})"
+            )
+        if name_key in seen_names:
+            fail(
+                f"{fp}: duplicate app name '{validated['name']}' "
+                f"(already registered in {seen_names[name_key]})"
+            )
+
+        seen_ids[app_id] = fp
+        seen_bundle_ids[bid_key] = fp
+        seen_repos[repo_key] = fp
+        seen_app_bundles[bundle_name_key] = fp
+        seen_names[name_key] = fp
         apps.append(validated)
 
-    # Official curated apps first, then alphabetical by id
     apps.sort(key=lambda a: (0 if a["trustTier"] == "official" else 1, a["id"]))
 
     if args.check:
-        print(f"OK: validated {len(apps)} app manifest(s).")
+        print(f"OK: validated {len(apps)} app manifest(s) with 5-dimension duplicate protection.")
         return
+
+    prev_resolved_map = load_previous_resolved()
+    for app in apps:
+        inst = app["install"]
+        if inst.get("mode") == "github-releases":
+            prev = prev_resolved_map.get(app["id"])
+            if args.sync_releases:
+                try:
+                    resolved = sync_github_release_entry(app, prev)
+                    inst["resolved"] = resolved
+                    app["fallbackVersion"] = resolved["version"]
+                except Exception as exc:
+                    print(f"WARN: sync failed for {app['id']}: {exc}", file=sys.stderr)
+                    if prev:
+                        inst["resolved"] = prev
+            elif prev:
+                inst["resolved"] = prev
 
     payload = {
         "schemaVersion": 1,

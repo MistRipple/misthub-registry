@@ -1,0 +1,34 @@
+name: Auto-Sync Upstream Rust Releases
+
+on:
+  schedule:
+    # Automatically check upstream GitHub Releases every 6 hours so developers
+    # never need to manually bump versions or SHA-256 checksums after listing!
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync latest upstream releases & compute SHA-256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build_registry.py --sync-releases
+
+      - name: Commit updated registry.json when versions changed
+        run: |
+          if ! git diff --quiet registry.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add registry.json
+            git commit -m "chore(registry): auto-sync latest upstream releases [skip ci]"
+            git push
+          else
+            echo "All github-releases apps are already up to date."
+          fi

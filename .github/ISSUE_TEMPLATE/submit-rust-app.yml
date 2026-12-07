@@ -7,8 +7,20 @@ body:
     attributes:
       value: |
         感谢向 **MistHub · Rust 原生应用商店** 提交作品！
-        我们仅收录主体由 **Rust** 原生编写的 macOS 应用（拒绝 Electron / WebView 套壳），支持 `.zip` 与 `.dmg` 安装包。
-        审核通过后会自动合并进 `registry.json`，全网 MistHub 客户端无需升级即可直接安装。
+        - 我们仅收录主体由 **Rust** 原生编写的 macOS 应用（拒绝 Electron / WebView 套壳），支持 `.zip` 与 `.dmg` 安装包。
+        - **防重复保护**：CI 会自动按 `id`、`bundleId`、仓库地址、`.app` 名称与规范化应用名 5 维查重；已收录应用的后续更新由注册表自动追踪，**无需重复提交**。
+        - **零维护自动更新**：推荐选择 `github-releases` 自动追踪模式，后续只需正常发布 GitHub Release，注册表 CI 每 6 小时自动发现新版本并计算 SHA-256。
+
+  - type: dropdown
+    id: update-mode
+    attributes:
+      label: 后续版本更新方式 (Update Mode)
+      options:
+        - github-releases (推荐：每 6 小时自动追踪 GitHub Releases，上架后免维护)
+        - ed25519-manifest (自托管 Ed25519 签名 latest.json，发布即刻可见)
+        - verified-archive (单版本固定安装包链接 + SHA-256)
+    validations:
+      required: true
 
   - type: input
     id: app-name
@@ -72,16 +84,17 @@ body:
   - type: input
     id: download-url
     attributes:
-      label: 最新版安装包或签名清单链接 (.zip / .dmg / latest.json)
-      placeholder: https://github.com/.../releases/download/v0.1.0/App-v0.1.0-arm64.dmg
+      label: 自动匹配正则 / 安装包或 latest.json 链接
+      description: github-releases 模式填资产正则（如 (?i)(arm64|aarch64|universal).*\.(dmg|zip)$）；其他模式填完整 HTTPS 链接
+      placeholder: "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$"
     validations:
       required: true
 
   - type: input
     id: sha256
     attributes:
-      label: 安装包 SHA-256（若提供 Ed25519 latest.json 请填 64 位公钥）
-      placeholder: 64 位十六进制 SHA-256 或 Ed25519 公钥
+      label: SHA-256 或 Ed25519 公钥（github-releases 模式可留空，CI 自动计算）
+      placeholder: github-releases 自动追踪模式留空即可；否则填 64 位十六进制 SHA-256 或 Ed25519 公钥
     validations:
       required: false
 

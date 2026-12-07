@@ -1,24 +1,24 @@
 # MistHub Registry — Pure-Rust macOS App Store Catalog
 
-[MistHub](https://qulangya.com) 的公开软件注册表仓库：**只收录纯 Rust 原生打造的 macOS 必备工具**（零 Electron / 零 WebView），支持 `.zip` 与 `.dmg` 校验安装、Ed25519 签名热更新与精确残留卸载。
+[MistHub](https://qulangya.com) 的公开软件注册表仓库：**只收录纯 Rust 原生打造的 macOS 必备工具**（零 Electron / 零 WebView），支持 `.zip` 与 `.dmg` 校验安装、自动版本追踪与双选项精确残留卸载。
 
-## 如何上架你的 Rust macOS 应用
+## 上架一次，发版零维护（3 种更新模式）
 
-### 方式一：在 MistHub 客户端内一键生成并提交（推荐）
-打开 **MistHub → 开发者上架**，填写应用名称、仓库、分类、Bundle ID 与安装包链接，即可实时生成标准 JSON 清单，并一键预填跳往本仓库的 [上架申请表单](https://github.com/MistRipple/misthub-registry/issues/new?template=submit-rust-app.yml)。
+1. **`github-releases`（推荐，社区开发者零改动）**
+   - 只需填写 `githubRepo`（如 `owner/repo`）和发布资产匹配正则 `assetRegex`（匹配 `.dmg` 或 `.zip`）。
+   - 本仓库的定时机器人（[`sync-releases.yml`](./.github/workflows/sync-releases.yml)）每 **6 小时** 自动巡检你的最新 GitHub Release、在云端计算真实 `sha256` 和 `sizeBytes` 并更新 `registry.json`。**以后你发任何新版本，都无需再来提 PR 或手动填哈希！**
+2. **`ed25519-manifest`（推荐给独立发版应用，实时最高安全）**
+   - 发布带 Ed25519 签名的 `latest.json`，MistHub 客户端直连实时验签，发版秒级生效。
+3. **`verified-archive`（固定安装包直链）**
+   - 适用于非 GitHub Releases 的独立 HTTPS `.zip` / `.dmg` + SHA-256。
 
-### 方式二：直接提交 Pull Request
-1. 复制 [`apps/_template.json`](./apps/_template.json) 为 `apps/<your-app-id>.json` 并填写真实信息。
-2. 支持两种安装校验模式：
-   - **`ed25519-manifest`**（推荐）：发布带 Ed25519 签名的 `latest.json`，MistHub 自动验签、支持自动检测未来所有新版本。
-   - **`verified-archive`**：直接提供官方 `.zip` 或 `.dmg` HTTPS 下载链接与 64 位 SHA-256 摘要，MistHub 会校验 SHA-256、静默挂载/解压、核验 `CFBundleIdentifier` 与代码签名后原子安装到 `/Applications/`。
-3. 运行校验脚本：
-   ```bash
-   python3 scripts/build_registry.py --check
-   ```
-4. 发起 Pull Request，CI 自动校验并在合并 `main` 后自动更新根目录 [`registry.json`](./registry.json)，全网 MistHub 客户端刷新即可立即看到并一键安装你的应用！
+## 防重复上架与安全审核机制
 
-## 收录标准
-- **纯 Rust 原生**：核心代码使用 Rust 原生构建（如 `objc2` / AppKit / GPUI / Metal / CoreAnimation），不收录 Electron / WebView 套壳。
-- **macOS 13+ 安全校验**：提供 HTTPS 官方发布源（`.zip` 或 `.dmg`），具备有效代码签名，无恶意收集或隐蔽遥测。
-- **透明残留白名单**：可选提供精确的 `Library/...` 残留路径，方便用户在 MistHub 中使用双选项安全卸载。
+- **5 维唯一性硬拦截**：CI 自动禁止重复的 `id`、大小写不敏感 `bundleId`、归一化 `repoUrl`、`appBundleName`（避免 `/Applications/*.app` 冲突）与 `name`。
+- **防篡改保护**：PR 若修改已有应用清单，CI 自动发出所有权核验警告，防止非作者恶意劫持下载地址。
+- **沙盒残留边界**：`residualPaths` 严格限制在 `Library/` 内且禁止 `..` 路径穿越。
+
+## 如何提交上架
+
+1. **在 MistHub 客户端内提交（推荐）**：打开 **MistHub → 开发者上架**，填写基本信息（内置提交前实时查重），一键预填跳往 [上架申请表单](https://github.com/MistRipple/misthub-registry/issues/new?template=submit-rust-app.yml) 或 PR 创建页。
+2. **直接提交 Pull Request**：复制 [`apps/_template.json`](./apps/_template.json) 为 `apps/<id>.json`，运行 `python3 scripts/build_registry.py --check` 后提交 PR。
