@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-07T10:28:18Z",
+  "updatedAt": "2026-12-07T11:49:46Z",
   "apps": [
     {
       "id": "meno",
@@ -52,21 +52,28 @@
         "Library/Containers/dev.meno.app.finder-sync",
         "Library/Saved Application State/dev.meno.app.savedState"
       ],
-      "capabilities": {
-        "finderSyncExtensionId": "dev.meno.app.finder-sync",
-        "finderSyncAppexName": "MenoFinderSync.appex"
-      },
       "auditedScripts": [
         {
           "id": "reset-finder-sync",
-          "titleZh": "重建访达扩展注册缓存",
-          "titleEn": "Rebuild FinderSync Registration",
-          "descriptionZh": "调用 macOS pluginkit 重新注册并启用 MenoFinderSync.appex 访达右键扩展。",
-          "descriptionEn": "Runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
+          "titleZh": "重新注册并启用访达扩展",
+          "titleEn": "Register & Enable Finder Extension",
+          "descriptionZh": "清理重复注册项并调用 macOS pluginkit 重新注册启用 MenoFinderSync.appex 访达右键扩展。",
+          "descriptionEn": "Deduplicates and runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
           "scriptPath": "app-scripts/meno/reset-finder-sync.sh",
           "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/meno/reset-finder-sync.sh",
-          "sha256": "fcb22528a126839f8df5f057aa28dc1877d00da4ddba6c7938e3abd5c3d38e59",
-          "sizeBytes": 600
+          "sha256": "8d98053d3901df5c03ab2f2fdcacdc73fa5c81cda3a4c2e727131c6da551aa77",
+          "sizeBytes": 936
+        },
+        {
+          "id": "open-finder-ext-settings",
+          "titleZh": "打开系统访达扩展设置",
+          "titleEn": "Open Finder Extensions Settings",
+          "descriptionZh": "直接跳转 macOS 系统设置的「访达扩展」管理面板，方便手动勾选开关。",
+          "descriptionEn": "Opens macOS System Settings directly to the Finder Extensions pane.",
+          "scriptPath": "app-scripts/meno/open-finder-ext-settings.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/meno/open-finder-ext-settings.sh",
+          "sha256": "6f2b51c658c2853309003d8b5f336b30eec6a07e19eff77ef38a7a50e4ac16b8",
+          "sizeBytes": 424
         }
       ]
     },
@@ -119,10 +126,18 @@
         "Library/Caches/dev.pano.launcher",
         "Library/Saved Application State/dev.pano.launcher.savedState"
       ],
-      "capabilities": {
-        "launchAgentLabel": "dev.pano.launcher"
-      },
       "auditedScripts": [
+        {
+          "id": "restart-launchagent",
+          "titleZh": "重启后台启动台服务",
+          "titleEn": "Restart LaunchAgent Service",
+          "descriptionZh": "通过 macOS launchctl 重启 Pano 的后台启动台服务（dev.pano.launcher）。",
+          "descriptionEn": "Restarts Pano's background LaunchAgent service (dev.pano.launcher) via launchctl.",
+          "scriptPath": "app-scripts/pano/restart-launchagent.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/pano/restart-launchagent.sh",
+          "sha256": "0d4203f503647606b5ed0ee4e2a7af87e79d8c36ec9a10cb2be3bb267fa820e2",
+          "sizeBytes": 718
+        },
         {
           "id": "inspect-launchagent",
           "titleZh": "检测启动台服务状态",
@@ -184,13 +199,40 @@
         "Library/Caches/dev.velo.viewer",
         "Library/Saved Application State/dev.velo.viewer.savedState"
       ],
-      "capabilities": {
-        "defaultMediaRoles": [
-          "image",
-          "video"
-        ]
-      },
       "auditedScripts": [
+        {
+          "id": "set-default-media",
+          "titleZh": "设为默认看图与视频应用",
+          "titleEn": "Set Default for Photos & Videos",
+          "descriptionZh": "调用 macOS CoreServices 将常见图片与视频格式的默认打开方式设为 Velo。",
+          "descriptionEn": "Calls macOS CoreServices to set Velo as the default handler for common photo and video formats.",
+          "scriptPath": "app-scripts/velo/set-default-media.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/velo/set-default-media.sh",
+          "sha256": "2fae4851f621a1ec8960a412c56ff069cfa2f2b9221644b2dd12cd77cbe341ef",
+          "sizeBytes": 1233
+        },
+        {
+          "id": "set-default-images",
+          "titleZh": "仅设为默认看图应用",
+          "titleEn": "Set Default for Photos Only",
+          "descriptionZh": "仅将常见图片格式的默认打开方式设为 Velo，视频保持系统 QuickTime。",
+          "descriptionEn": "Sets Velo as default for photos only while keeping QuickTime for videos.",
+          "scriptPath": "app-scripts/velo/set-default-images.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/velo/set-default-images.sh",
+          "sha256": "ba6e8840abdfafaccf4f2762aa5ec5ec7f62c11a39884afe32846acf5f6e026b",
+          "sizeBytes": 1447
+        },
+        {
+          "id": "restore-system-defaults",
+          "titleZh": "恢复系统默认查看器",
+          "titleEn": "Restore System Default Viewers",
+          "descriptionZh": "将图片与视频格式的默认打开方式恢复为 macOS 自带的预览（Preview）与 QuickTime。",
+          "descriptionEn": "Restores macOS default viewers (Preview for photos, QuickTime for videos).",
+          "scriptPath": "app-scripts/velo/restore-system-defaults.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/velo/restore-system-defaults.sh",
+          "sha256": "66b794348a4c450957cbaa1f47fe9d892c1b3cf0c4b87fe35da6963bc68ae29e",
+          "sizeBytes": 1150
+        },
         {
           "id": "inspect-media-defaults",
           "titleZh": "检测看图应用签名与状态",

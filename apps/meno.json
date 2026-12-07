@@ -45,18 +45,22 @@
     "Library/Containers/dev.meno.app.finder-sync",
     "Library/Saved Application State/dev.meno.app.savedState"
   ],
-  "capabilities": {
-    "finderSyncExtensionId": "dev.meno.app.finder-sync",
-    "finderSyncAppexName": "MenoFinderSync.appex"
-  },
   "auditedScripts": [
     {
       "id": "reset-finder-sync",
-      "titleZh": "重建访达扩展注册缓存",
-      "titleEn": "Rebuild FinderSync Registration",
-      "descriptionZh": "调用 macOS pluginkit 重新注册并启用 MenoFinderSync.appex 访达右键扩展。",
-      "descriptionEn": "Runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
+      "titleZh": "重新注册并启用访达扩展",
+      "titleEn": "Register & Enable Finder Extension",
+      "descriptionZh": "清理重复注册项并调用 macOS pluginkit 重新注册启用 MenoFinderSync.appex 访达右键扩展。",
+      "descriptionEn": "Deduplicates and runs macOS pluginkit to re-register and enable MenoFinderSync.appex.",
       "scriptPath": "app-scripts/meno/reset-finder-sync.sh"
+    },
+    {
+      "id": "open-finder-ext-settings",
+      "titleZh": "打开系统访达扩展设置",
+      "titleEn": "Open Finder Extensions Settings",
+      "descriptionZh": "直接跳转 macOS 系统设置的「访达扩展」管理面板，方便手动勾选开关。",
+      "descriptionEn": "Opens macOS System Settings directly to the Finder Extensions pane.",
+      "scriptPath": "app-scripts/meno/open-finder-ext-settings.sh"
     }
   ]
 }

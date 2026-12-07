@@ -45,10 +45,15 @@
     "Library/Caches/dev.pano.launcher",
     "Library/Saved Application State/dev.pano.launcher.savedState"
   ],
-  "capabilities": {
-    "launchAgentLabel": "dev.pano.launcher"
-  },
   "auditedScripts": [
+    {
+      "id": "restart-launchagent",
+      "titleZh": "重启后台启动台服务",
+      "titleEn": "Restart LaunchAgent Service",
+      "descriptionZh": "通过 macOS launchctl 重启 Pano 的后台启动台服务（dev.pano.launcher）。",
+      "descriptionEn": "Restarts Pano's background LaunchAgent service (dev.pano.launcher) via launchctl.",
+      "scriptPath": "app-scripts/pano/restart-launchagent.sh"
+    },
     {
       "id": "inspect-launchagent",
       "titleZh": "检测启动台服务状态",

@@ -44,10 +44,31 @@
     "Library/Caches/dev.velo.viewer",
     "Library/Saved Application State/dev.velo.viewer.savedState"
   ],
-  "capabilities": {
-    "defaultMediaRoles": ["image", "video"]
-  },
   "auditedScripts": [
+    {
+      "id": "set-default-media",
+      "titleZh": "设为默认看图与视频应用",
+      "titleEn": "Set Default for Photos & Videos",
+      "descriptionZh": "调用 macOS CoreServices 将常见图片与视频格式的默认打开方式设为 Velo。",
+      "descriptionEn": "Calls macOS CoreServices to set Velo as the default handler for common photo and video formats.",
+      "scriptPath": "app-scripts/velo/set-default-media.sh"
+    },
+    {
+      "id": "set-default-images",
+      "titleZh": "仅设为默认看图应用",
+      "titleEn": "Set Default for Photos Only",
+      "descriptionZh": "仅将常见图片格式的默认打开方式设为 Velo，视频保持系统 QuickTime。",
+      "descriptionEn": "Sets Velo as default for photos only while keeping QuickTime for videos.",
+      "scriptPath": "app-scripts/velo/set-default-images.sh"
+    },
+    {
+      "id": "restore-system-defaults",
+      "titleZh": "恢复系统默认查看器",
+      "titleEn": "Restore System Default Viewers",
+      "descriptionZh": "将图片与视频格式的默认打开方式恢复为 macOS 自带的预览（Preview）与 QuickTime。",
+      "descriptionEn": "Restores macOS default viewers (Preview for photos, QuickTime for videos).",
+      "scriptPath": "app-scripts/velo/restore-system-defaults.sh"
+    },
     {
       "id": "inspect-media-defaults",
       "titleZh": "检测看图应用签名与状态",

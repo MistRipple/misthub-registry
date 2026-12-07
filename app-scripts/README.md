@@ -1,8 +1,8 @@
 # Audited Helper Scripts (`app-scripts/`)
 
-For common macOS app operations (LaunchAgent restart, FinderSync extension registration, default image/video handler), **do NOT upload shell scripts** — declare them safely in `apps/<id>.json` under `"capabilities"`.
+MistHub itself stays 100% generic (download, verify, install, update, uninstall, quarantine repair) with zero built-in per-app system integrations.
 
-Only submit a script under `app-scripts/<app-id>/<action>.sh` when your app genuinely needs a custom maintenance helper that declarative capabilities cannot express.
+When an app needs any custom macOS helper action (such as registering a FinderSync extension, restarting a LaunchAgent, setting default file handlers, or diagnosing app state), submit a short, auditable POSIX shell script under `app-scripts/<app-id>/<action>.sh` and register it under `"auditedScripts"` in `apps/<app-id>.json`.
 
 ## Mandatory Security Audit Rules
 1. Scripts MUST be plain UTF-8 POSIX `/bin/sh` text (<= 32 KB), with zero obfuscation, base64 payloads, or remote `curl | sh` execution.

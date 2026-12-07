@@ -182,38 +182,8 @@ def validate_app(data: dict, file_path: str) -> dict:
             cleaned_maintainers.append(handle)
     data["maintainers"] = cleaned_maintainers
 
-    # Optional declarative capabilities (zero-script native actions handled safely by MistHub)
-    raw_caps = data.get("capabilities", {})
-    if raw_caps is None:
-        raw_caps = {}
-    if not isinstance(raw_caps, dict):
-        fail(f"{file_path}: capabilities must be an object")
-    allowed_cap_keys = {
-        "launchAgentLabel",
-        "finderSyncExtensionId",
-        "finderSyncAppexName",
-        "defaultMediaRoles",
-    }
-    for k in raw_caps:
-        if k not in allowed_cap_keys:
-            fail(f"{file_path}: unknown capabilities key '{k}'")
-    if "launchAgentLabel" in raw_caps and raw_caps["launchAgentLabel"]:
-        if not BUNDLE_ID_RE.match(str(raw_caps["launchAgentLabel"])):
-            fail(f"{file_path}: invalid capabilities.launchAgentLabel")
-    if "finderSyncExtensionId" in raw_caps and raw_caps["finderSyncExtensionId"]:
-        if not BUNDLE_ID_RE.match(str(raw_caps["finderSyncExtensionId"])):
-            fail(f"{file_path}: invalid capabilities.finderSyncExtensionId")
-    if "finderSyncAppexName" in raw_caps and raw_caps["finderSyncAppexName"]:
-        appex = str(raw_caps["finderSyncAppexName"])
-        if not appex.endswith(".appex") or "/" in appex or ".." in appex:
-            fail(f"{file_path}: invalid capabilities.finderSyncAppexName '{appex}'")
-    if "defaultMediaRoles" in raw_caps and raw_caps["defaultMediaRoles"] is not None:
-        roles = raw_caps["defaultMediaRoles"]
-        if not isinstance(roles, list) or not all(r in {"image", "video"} for r in roles):
-            fail(f"{file_path}: capabilities.defaultMediaRoles must only contain 'image' or 'video'")
-    data["capabilities"] = raw_caps
-
     # Optional audited helper scripts (MUST live inside app-scripts/<id>/*.sh, manually reviewed, SHA-256 pinned)
+    data.pop("capabilities", None)
     raw_scripts = data.get("auditedScripts", [])
     if raw_scripts is None:
         raw_scripts = []
