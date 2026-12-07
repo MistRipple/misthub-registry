@@ -53,7 +53,16 @@ body:
     id: author
     attributes:
       label: 开发者 / 组织名 (Author)
-      placeholder: 例如：MistRipple 或你的 GitHub 用户名
+      placeholder: 例如：MistRipple 或你的品牌名
+    validations:
+      required: true
+
+  - type: input
+    id: maintainers
+    attributes:
+      label: 维护者 GitHub 用户名 (Maintainer GitHub Handle)
+      description: 用于后续修改清单、下架鉴权以及在 MistHub「我的已上架应用」中查看你的作品
+      placeholder: 例如：your-github-username（不含 @）
     validations:
       required: true
 

@@ -2,6 +2,7 @@
   "id": "velo",
   "name": "Velo",
   "author": "MistRipple",
+  "maintainers": ["MistRipple"],
   "category": "media",
   "trustTier": "official",
   "license": "Free · Pure Rust",

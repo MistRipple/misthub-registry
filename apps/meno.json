@@ -2,6 +2,7 @@
   "id": "meno",
   "name": "Meno",
   "author": "MistRipple",
+  "maintainers": ["MistRipple"],
   "category": "system",
   "trustTier": "official",
   "license": "Free · Pure Rust",

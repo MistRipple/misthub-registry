@@ -1,12 +1,15 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-07T09:08:08Z",
+  "updatedAt": "2026-12-07T09:33:09Z",
   "apps": [
     {
       "id": "meno",
       "name": "Meno",
       "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
       "category": "system",
       "trustTier": "official",
       "license": "Free · Pure Rust",
@@ -54,6 +57,9 @@
       "id": "pano",
       "name": "Pano",
       "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
       "category": "system",
       "trustTier": "official",
       "license": "Free · Pure Rust",
@@ -101,6 +107,9 @@
       "id": "velo",
       "name": "Velo",
       "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
       "category": "media",
       "trustTier": "official",
       "license": "Free · Pure Rust",

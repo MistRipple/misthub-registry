@@ -2,6 +2,7 @@
   "id": "your-app-id",
   "name": "YourApp",
   "author": "Your Name or GitHub Org",
+  "maintainers": ["your-github-username"],
   "category": "developer",
   "trustTier": "community",
   "license": "MIT",

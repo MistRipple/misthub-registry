@@ -30,6 +30,7 @@ HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
 BUNDLE_ID_RE = re.compile(r"^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$")
 GH_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+GH_USER_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 HEX_COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
@@ -163,6 +164,23 @@ def validate_app(data: dict, file_path: str) -> dict:
     for rp in residuals:
         if not isinstance(rp, str) or not rp.startswith("Library/") or ".." in rp or rp.startswith("/"):
             fail(f"{file_path}: invalid residualPath '{rp}' (must start with 'Library/' without '..')")
+
+    raw_maintainers = data.get("maintainers")
+    if not isinstance(raw_maintainers, list) or not raw_maintainers:
+        fail(f"{file_path}: maintainers must be a non-empty array of GitHub usernames")
+    cleaned_maintainers: list[str] = []
+    seen_m: set[str] = set()
+    for m in raw_maintainers:
+        if not isinstance(m, str):
+            fail(f"{file_path}: maintainer entry must be a string")
+        handle = m.strip().lstrip("@")
+        if not GH_USER_RE.match(handle):
+            fail(f"{file_path}: invalid GitHub maintainer handle '{m}'")
+        low = handle.lower()
+        if low not in seen_m:
+            seen_m.add(low)
+            cleaned_maintainers.append(handle)
+    data["maintainers"] = cleaned_maintainers
 
     return data
 

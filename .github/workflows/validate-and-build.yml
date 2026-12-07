@@ -26,18 +26,60 @@ jobs:
       - name: Validate manifests & 5-dimension duplicate checks
         run: python3 scripts/build_registry.py --check
 
-      - name: Check existing app modification guard (PRs)
+      - name: Verify maintainer ownership on modified/deleted manifests (PRs)
         if: github.event_name == 'pull_request'
         env:
           PR_AUTHOR: ${{ github.actor }}
         run: |
-          CHANGED=$(git diff --name-status origin/main...HEAD -- apps/ || true)
-          echo "$CHANGED"
-          echo "$CHANGED" | while read -r status path; do
-            if [[ "$status" == "M" ]]; then
-              echo "::warning file=${path}::Existing manifest modified by @${PR_AUTHOR} — reviewer must verify maintainer ownership before merging."
-            fi
-          done
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+
+          actor = os.environ.get("PR_AUTHOR", "").strip().lower()
+          admins = {"mistripple"}
+          diff = subprocess.check_output(
+              ["git", "diff", "--name-status", "origin/main...HEAD", "--", "apps/"],
+              text=True,
+          ).splitlines()
+
+          failed = False
+          for line in diff:
+              parts = line.split("\t")
+              if len(parts) < 2:
+                  continue
+              status, path = parts[0], parts[-1]
+              base_name = os.path.basename(path)
+              if not path.endswith(".json") or base_name.startswith("_"):
+                  continue
+              if status.startswith(("M", "D", "R")):
+                  base_path = parts[1]
+                  try:
+                      raw = subprocess.check_output(
+                          ["git", "show", f"origin/main:{base_path}"],
+                          text=True,
+                      )
+                      base_data = json.loads(raw)
+                  except Exception as exc:
+                      print(f"::warning file={path}::Could not read base manifest {base_path}: {exc}")
+                      continue
+                  maintainers = [
+                      str(m).strip().lstrip("@").lower()
+                      for m in base_data.get("maintainers", [])
+                      if isinstance(m, str) and m.strip()
+                  ]
+                  if actor in admins or actor in maintainers:
+                      print(
+                          f"::notice file={path}::Verified maintainer '@{actor}' "
+                          f"({status}) for {base_path} (maintainers={maintainers})."
+                      )
+                  else:
+                      print(
+                          f"::error file={path}::Unauthorized change by '@{actor}' on existing manifest "
+                          f"{base_path}. Allowed maintainers: {maintainers or ['<none>']}."
+                      )
+                      failed = True
+          if failed:
+              sys.exit(1)
+          PY
 
       - name: Rebuild and sync registry.json on main
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

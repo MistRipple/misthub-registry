@@ -2,6 +2,7 @@
   "id": "pano",
   "name": "Pano",
   "author": "MistRipple",
+  "maintainers": ["MistRipple"],
   "category": "system",
   "trustTier": "official",
   "license": "Free · Pure Rust",
