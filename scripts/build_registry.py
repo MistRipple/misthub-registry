@@ -121,11 +121,11 @@ def validate_app(data: dict, file_path: str) -> dict:
     require_https(data.get("issuesUrl", ""), "issuesUrl", file_path, allow_empty=True)
     require_https(data.get("iconUrl", ""), "iconUrl", file_path, allow_empty=True)
 
-    # Optional explicit screenshots (up to 6 HTTPS image URLs); otherwise auto-extracted from repo README
+    # Optional explicit screenshots (up to 5 HTTPS image URLs); otherwise auto-extracted from repo README
     raw_shots = data.get("screenshots")
     if raw_shots is not None:
-        if not isinstance(raw_shots, list) or len(raw_shots) > 6:
-            fail(f"{file_path}: screenshots must be an array of at most 6 HTTPS URLs")
+        if not isinstance(raw_shots, list) or len(raw_shots) > 5:
+            fail(f"{file_path}: screenshots must be an array of at most 5 HTTPS URLs")
         cleaned_shots: list[str] = []
         for s in raw_shots:
             require_https(s, "screenshots[]", file_path)
@@ -399,7 +399,7 @@ def normalize_readme_img_url(raw_url: str, owner_repo: str, default_branch: str)
 
 
 def extract_readme_screenshots(owner_repo: str, default_branch: str) -> list[str]:
-    """Extracts up to 4 real screenshot HTTPS URLs from a GitHub repo's README.md."""
+    """Extracts up to 5 real screenshot HTTPS URLs from a GitHub repo's README.md."""
     try:
         readme = github_api_get_json(f"https://api.github.com/repos/{owner_repo}/readme")
         content_b64 = readme.get("content", "")
@@ -416,7 +416,7 @@ def extract_readme_screenshots(owner_repo: str, default_branch: str) -> list[str
         norm = normalize_readme_img_url(raw, owner_repo, default_branch)
         if norm and is_likely_screenshot_url(norm) and norm not in candidates:
             candidates.append(norm)
-            if len(candidates) >= 4:
+            if len(candidates) >= 5:
                 break
     return candidates
 
