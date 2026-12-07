@@ -182,6 +182,102 @@ def validate_app(data: dict, file_path: str) -> dict:
             cleaned_maintainers.append(handle)
     data["maintainers"] = cleaned_maintainers
 
+    # Optional declarative capabilities (zero-script native actions handled safely by MistHub)
+    raw_caps = data.get("capabilities", {})
+    if raw_caps is None:
+        raw_caps = {}
+    if not isinstance(raw_caps, dict):
+        fail(f"{file_path}: capabilities must be an object")
+    allowed_cap_keys = {
+        "launchAgentLabel",
+        "finderSyncExtensionId",
+        "finderSyncAppexName",
+        "defaultMediaRoles",
+    }
+    for k in raw_caps:
+        if k not in allowed_cap_keys:
+            fail(f"{file_path}: unknown capabilities key '{k}'")
+    if "launchAgentLabel" in raw_caps and raw_caps["launchAgentLabel"]:
+        if not BUNDLE_ID_RE.match(str(raw_caps["launchAgentLabel"])):
+            fail(f"{file_path}: invalid capabilities.launchAgentLabel")
+    if "finderSyncExtensionId" in raw_caps and raw_caps["finderSyncExtensionId"]:
+        if not BUNDLE_ID_RE.match(str(raw_caps["finderSyncExtensionId"])):
+            fail(f"{file_path}: invalid capabilities.finderSyncExtensionId")
+    if "finderSyncAppexName" in raw_caps and raw_caps["finderSyncAppexName"]:
+        appex = str(raw_caps["finderSyncAppexName"])
+        if not appex.endswith(".appex") or "/" in appex or ".." in appex:
+            fail(f"{file_path}: invalid capabilities.finderSyncAppexName '{appex}'")
+    if "defaultMediaRoles" in raw_caps and raw_caps["defaultMediaRoles"] is not None:
+        roles = raw_caps["defaultMediaRoles"]
+        if not isinstance(roles, list) or not all(r in {"image", "video"} for r in roles):
+            fail(f"{file_path}: capabilities.defaultMediaRoles must only contain 'image' or 'video'")
+    data["capabilities"] = raw_caps
+
+    # Optional audited helper scripts (MUST live inside app-scripts/<id>/*.sh, manually reviewed, SHA-256 pinned)
+    raw_scripts = data.get("auditedScripts", [])
+    if raw_scripts is None:
+        raw_scripts = []
+    if not isinstance(raw_scripts, list):
+        fail(f"{file_path}: auditedScripts must be an array")
+    resolved_scripts: list[dict] = []
+    seen_script_ids: set[str] = set()
+    for s in raw_scripts:
+        if not isinstance(s, dict):
+            fail(f"{file_path}: each auditedScripts entry must be an object")
+        sid = str(s.get("id", "")).strip()
+        if not ID_RE.match(sid):
+            fail(f"{file_path}: invalid auditedScripts[].id '{sid}'")
+        if sid in seen_script_ids:
+            fail(f"{file_path}: duplicate auditedScripts[].id '{sid}'")
+        seen_script_ids.add(sid)
+
+        title_zh = str(s.get("titleZh", "")).strip()
+        title_en = str(s.get("titleEn", "")).strip()
+        desc_zh = str(s.get("descriptionZh", "")).strip()
+        desc_en = str(s.get("descriptionEn", "")).strip()
+        if not (title_zh and title_en and desc_zh and desc_en):
+            fail(f"{file_path}: auditedScripts '{sid}' requires titleZh, titleEn, descriptionZh, descriptionEn")
+
+        rel_path = str(s.get("scriptPath", "")).strip()
+        expected_prefix = f"app-scripts/{app_id}/"
+        if (
+            not rel_path.startswith(expected_prefix)
+            or not rel_path.endswith(".sh")
+            or ".." in rel_path
+            or rel_path.count("/") != 2
+        ):
+            fail(
+                f"{file_path}: auditedScripts '{sid}' scriptPath must match "
+                f"'{expected_prefix}<name>.sh' (got {rel_path!r})"
+            )
+        full_script_path = os.path.join(ROOT, rel_path)
+        if not os.path.isfile(full_script_path):
+            fail(f"{file_path}: auditedScripts file not found at '{rel_path}'")
+        with open(full_script_path, "rb") as sf:
+            raw_bytes = sf.read()
+        if len(raw_bytes) == 0 or len(raw_bytes) > 32 * 1024:
+            fail(f"{file_path}: auditedScripts '{rel_path}' must be 1..32768 bytes")
+        try:
+            raw_bytes.decode("utf-8")
+        except UnicodeDecodeError:
+            fail(f"{file_path}: auditedScripts '{rel_path}' must be valid UTF-8 text")
+
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        resolved_scripts.append(
+            {
+                "id": sid,
+                "titleZh": title_zh,
+                "titleEn": title_en,
+                "descriptionZh": desc_zh,
+                "descriptionEn": desc_en,
+                "scriptPath": rel_path,
+                "rawUrl": f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/{rel_path}",
+                "sha256": digest,
+                "sizeBytes": len(raw_bytes),
+            }
+        )
+    data["auditedScripts"] = resolved_scripts
+
     return data
 
 

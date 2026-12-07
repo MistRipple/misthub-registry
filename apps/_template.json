@@ -37,5 +37,7 @@
     "Library/Application Support/YourApp",
     "Library/Preferences/dev.example.yourapp.plist",
     "Library/Caches/dev.example.yourapp"
-  ]
+  ],
+  "capabilities": {},
+  "auditedScripts": []
 }

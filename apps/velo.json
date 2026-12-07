@@ -43,5 +43,8 @@
     "Library/Application Support/Velo",
     "Library/Caches/dev.velo.viewer",
     "Library/Saved Application State/dev.velo.viewer.savedState"
-  ]
+  ],
+  "capabilities": {
+    "defaultMediaRoles": ["image", "video"]
+  }
 }

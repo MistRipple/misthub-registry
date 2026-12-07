@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-07T09:33:18Z",
+  "updatedAt": "2026-12-07T10:18:55Z",
   "apps": [
     {
       "id": "meno",
@@ -51,7 +51,12 @@
         "Library/Caches/dev.meno.app",
         "Library/Containers/dev.meno.app.finder-sync",
         "Library/Saved Application State/dev.meno.app.savedState"
-      ]
+      ],
+      "capabilities": {
+        "finderSyncExtensionId": "dev.meno.app.finder-sync",
+        "finderSyncAppexName": "MenoFinderSync.appex"
+      },
+      "auditedScripts": []
     },
     {
       "id": "pano",
@@ -101,7 +106,11 @@
         "Library/Preferences/dev.pano.launcher.plist",
         "Library/Caches/dev.pano.launcher",
         "Library/Saved Application State/dev.pano.launcher.savedState"
-      ]
+      ],
+      "capabilities": {
+        "launchAgentLabel": "dev.pano.launcher"
+      },
+      "auditedScripts": []
     },
     {
       "id": "velo",
@@ -150,7 +159,14 @@
         "Library/Application Support/Velo",
         "Library/Caches/dev.velo.viewer",
         "Library/Saved Application State/dev.velo.viewer.savedState"
-      ]
+      ],
+      "capabilities": {
+        "defaultMediaRoles": [
+          "image",
+          "video"
+        ]
+      },
+      "auditedScripts": []
     }
   ]
 }

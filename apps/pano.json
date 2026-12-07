@@ -44,5 +44,8 @@
     "Library/Preferences/dev.pano.launcher.plist",
     "Library/Caches/dev.pano.launcher",
     "Library/Saved Application State/dev.pano.launcher.savedState"
-  ]
+  ],
+  "capabilities": {
+    "launchAgentLabel": "dev.pano.launcher"
+  }
 }

@@ -44,5 +44,9 @@
     "Library/Caches/dev.meno.app",
     "Library/Containers/dev.meno.app.finder-sync",
     "Library/Saved Application State/dev.meno.app.savedState"
-  ]
+  ],
+  "capabilities": {
+    "finderSyncExtensionId": "dev.meno.app.finder-sync",
+    "finderSyncAppexName": "MenoFinderSync.appex"
+  }
 }

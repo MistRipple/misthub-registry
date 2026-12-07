@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'apps/**'
+      - 'app-scripts/**'
       - 'scripts/build_registry.py'
   push:
     branches: [main]
     paths:
       - 'apps/**'
+      - 'app-scripts/**'
       - 'scripts/build_registry.py'
   workflow_dispatch:
 
@@ -80,6 +82,15 @@ jobs:
           if failed:
               sys.exit(1)
           PY
+
+      - name: Special Security Review Gate for audited helper scripts (PRs)
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED_SCRIPTS=$(git diff --name-status origin/main...HEAD -- app-scripts/ || true)
+          if [[ -n "$CHANGED_SCRIPTS" ]]; then
+            echo "$CHANGED_SCRIPTS"
+            echo "::warning::SPECIAL SECURITY AUDIT REQUIRED: This PR adds or modifies files under app-scripts/. Registry maintainers MUST perform a strict line-by-line security audit before merging (check for sudo, network downloads, obfuscation, and destructive file operations)."
+          fi
 
       - name: Rebuild and sync registry.json on main
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
