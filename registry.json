@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "registryRepo": "MistRipple/misthub-registry",
+  "updatedAt": "2026-12-07T08:56:05Z",
+  "apps": [
+    {
+      "id": "meno",
+      "name": "Meno",
+      "author": "MistRipple",
+      "category": "system",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · FinderSync · OOXML",
+      "bundleId": "dev.meno.app",
+      "appBundleName": "Meno.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "右键新建 · 零常驻",
+      "categoryEn": "Finder New File · Zero Resident",
+      "taglineZh": "在访达右键一键新建任意文件，主程序零常驻",
+      "taglineEn": "Right-click New File in Finder, with zero background daemon",
+      "summaryZh": "内置真 OOXML (.docx/.xlsx/.pptx) 与丰富开发模板，沙盒访达扩展按需唤起。",
+      "summaryEn": "Spec-compliant Office OOXML & dev templates via sandboxed FinderSync extension.",
+      "residencyZh": "主程序零常驻（关窗即退）",
+      "residencyEn": "Zero resident main app (quits on close)",
+      "accentHex": "#0D9488",
+      "iconUrl": "https://qulangya.com/icons/meno.png",
+      "homepageUrl": "https://qulangya.com/meno",
+      "repoUrl": "https://github.com/MistRipple/meno-releases",
+      "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
+      "caskName": "meno",
+      "fallbackVersion": "0.1.1",
+      "fallbackSizeLabel": "1.8 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/meno-releases/releases/latest/download/latest.json",
+        "signingPrefix": "meno-update-v1",
+        "ed25519PublicKey": "346d532255134971cfeb029dff5635aa0b4bd296fff818027d9f0bb21cd1fdd6",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/meno-releases/releases/download/",
+          "https://dl.qulangya.com/meno/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Application Support/Meno",
+        "Library/Preferences/dev.meno.app.plist",
+        "Library/Caches/dev.meno.app",
+        "Library/Containers/dev.meno.app.finder-sync",
+        "Library/Saved Application State/dev.meno.app.savedState"
+      ]
+    },
+    {
+      "id": "pano",
+      "name": "Pano",
+      "author": "MistRipple",
+      "category": "system",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · objc2 · CoreAnimation",
+      "bundleId": "dev.pano.launcher",
+      "appBundleName": "Pano.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "经典启动台 · 液态玻璃",
+      "categoryEn": "Classic Launchpad · Liquid Glass",
+      "taglineZh": "把优雅的经典启动台，用纯 Rust 带回 macOS",
+      "taglineEn": "The classic macOS Launchpad, reborn in pure Rust",
+      "summaryZh": "120Hz 触控板翻页、自适应液态玻璃二级分组、智能排版与残留精确清理卸载。",
+      "summaryEn": "120Hz trackpad paging, adaptive Liquid Glass folders, smart organize, and safe uninstall.",
+      "residencyZh": "单进程轻量常驻（~11 MB 冷待机）",
+      "residencyEn": "Single-process resident (~11 MB cold)",
+      "accentHex": "#2563EB",
+      "iconUrl": "https://qulangya.com/icons/pano.png",
+      "homepageUrl": "https://qulangya.com/pano",
+      "repoUrl": "https://github.com/MistRipple/pano-releases",
+      "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
+      "caskName": "pano",
+      "fallbackVersion": "0.1.7",
+      "fallbackSizeLabel": "2.8 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/pano-releases/releases/latest/download/latest.json",
+        "signingPrefix": "pano-update-v1",
+        "ed25519PublicKey": "d84223bcc28431385fad1c1f972be048f150e8a2033591b09515a7b9fcdada92",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/pano-releases/releases/download/",
+          "https://dl.qulangya.com/pano/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Application Support/Pano",
+        "Library/LaunchAgents/dev.pano.launcher.plist",
+        "Library/Preferences/dev.pano.launcher.plist",
+        "Library/Caches/dev.pano.launcher",
+        "Library/Saved Application State/dev.pano.launcher.savedState"
+      ]
+    },
+    {
+      "id": "velo",
+      "name": "Velo",
+      "author": "MistRipple",
+      "category": "media",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · ImageIO · AVFoundation",
+      "bundleId": "dev.velo.viewer",
+      "appBundleName": "Velo.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "极速看图 · 常规视频",
+      "categoryEn": "Photo & Video Viewer",
+      "taglineZh": "双击一张图，方向键丝滑翻阅整目录",
+      "taglineEn": "Double-click one photo, glide through the entire folder",
+      "summaryZh": "自然排序连贯翻图、±2 后台预解码、Display P3 广色域与 MP4/MOV 硬件解码。",
+      "summaryEn": "Natural-sorted browsing, ±2 background pre-decoding, Display P3, and hardware video.",
+      "residencyZh": "按需启动，关闭窗口即释放",
+      "residencyEn": "On-demand launch, zero idle footprint",
+      "accentHex": "#EA580C",
+      "iconUrl": "https://qulangya.com/icons/velo.png",
+      "homepageUrl": "https://qulangya.com/velo",
+      "repoUrl": "https://github.com/MistRipple/velo-releases",
+      "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
+      "caskName": "velo",
+      "fallbackVersion": "0.1.4",
+      "fallbackSizeLabel": "2.4 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/velo-releases/releases/latest/download/latest.json",
+        "signingPrefix": "velo-update-v1",
+        "ed25519PublicKey": "b1686d7d4e141115fc9670b5276a2d751e71f2829a80cdf1a1b381ba7d59e272",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/velo-releases/releases/download/",
+          "https://dl.qulangya.com/velo/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Preferences/dev.velo.viewer.plist",
+        "Library/Application Support/Velo",
+        "Library/Caches/dev.velo.viewer",
+        "Library/Saved Application State/dev.velo.viewer.savedState"
+      ]
+    }
+  ]
+}

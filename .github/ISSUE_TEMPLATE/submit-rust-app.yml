@@ -1,0 +1,107 @@
+name: Submit a Pure-Rust macOS App
+description: 申请将你用纯 Rust 打造的 macOS 原生工具上架到 MistHub 应用商店
+title: "[Submit] "
+labels: ["app-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢向 **MistHub · Rust 原生应用商店** 提交作品！
+        我们仅收录主体由 **Rust** 原生编写的 macOS 应用（拒绝 Electron / WebView 套壳），支持 `.zip` 与 `.dmg` 安装包。
+        审核通过后会自动合并进 `registry.json`，全网 MistHub 客户端无需升级即可直接安装。
+
+  - type: input
+    id: app-name
+    attributes:
+      label: 应用名称 (App Name)
+      placeholder: 例如：Zed / Pano / MyRustTool
+    validations:
+      required: true
+
+  - type: input
+    id: app-id
+    attributes:
+      label: 唯一 ID (小写字母与连字符)
+      placeholder: 例如：my-rust-tool
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 商店分类 (Category)
+      options:
+        - system (系统工具)
+        - media (媒体影像)
+        - developer (编程开发)
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: 开发者 / 组织名 (Author)
+      placeholder: 例如：MistRipple 或你的 GitHub 用户名
+    validations:
+      required: true
+
+  - type: input
+    id: repo-url
+    attributes:
+      label: 仓库或官方主页 (Repository / Homepage HTTPS URL)
+      placeholder: https://github.com/your-org/your-app
+    validations:
+      required: true
+
+  - type: input
+    id: bundle-id
+    attributes:
+      label: macOS Bundle Identifier
+      placeholder: 例如：dev.example.yourapp
+    validations:
+      required: true
+
+  - type: input
+    id: rust-stack
+    attributes:
+      label: Rust 技术栈说明 (Rust Stack)
+      placeholder: 例如：Rust · objc2 · AppKit · CoreAnimation
+    validations:
+      required: true
+
+  - type: input
+    id: download-url
+    attributes:
+      label: 最新版安装包或签名清单链接 (.zip / .dmg / latest.json)
+      placeholder: https://github.com/.../releases/download/v0.1.0/App-v0.1.0-arm64.dmg
+    validations:
+      required: true
+
+  - type: input
+    id: sha256
+    attributes:
+      label: 安装包 SHA-256（若提供 Ed25519 latest.json 请填 64 位公钥）
+      placeholder: 64 位十六进制 SHA-256 或 Ed25519 公钥
+    validations:
+      required: false
+
+  - type: textarea
+    id: manifest-json
+    attributes:
+      label: 标准上架清单 JSON（可直接从 MistHub 客户端「开发者上架」页一键生成）
+      render: json
+      placeholder: 粘贴由 MistHub 生成的 apps/<id>.json 内容（可选，附带可大幅加速审核）
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 上架前自检
+      options:
+        - label: 应用核心由 Rust 原生编写，非 Electron / Tauri WebView 套壳
+          required: true
+        - label: 支持 macOS 13+，且安装包具有有效代码签名（ad-hoc 或 Developer ID）
+          required: true
+        - label: 我保证提供的下载地址为官方真实发布源，无恶意行为或隐蔽遥测
+          required: true

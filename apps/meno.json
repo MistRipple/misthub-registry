@@ -1,0 +1,47 @@
+{
+  "id": "meno",
+  "name": "Meno",
+  "author": "MistRipple",
+  "category": "system",
+  "trustTier": "official",
+  "license": "Free · Pure Rust",
+  "rustStack": "Rust · FinderSync · OOXML",
+  "bundleId": "dev.meno.app",
+  "appBundleName": "Meno.app",
+  "minMacOS": "13.0",
+  "arch": "arm64",
+  "categoryZh": "右键新建 · 零常驻",
+  "categoryEn": "Finder New File · Zero Resident",
+  "taglineZh": "在访达右键一键新建任意文件，主程序零常驻",
+  "taglineEn": "Right-click New File in Finder, with zero background daemon",
+  "summaryZh": "内置真 OOXML (.docx/.xlsx/.pptx) 与丰富开发模板，沙盒访达扩展按需唤起。",
+  "summaryEn": "Spec-compliant Office OOXML & dev templates via sandboxed FinderSync extension.",
+  "residencyZh": "主程序零常驻（关窗即退）",
+  "residencyEn": "Zero resident main app (quits on close)",
+  "accentHex": "#0D9488",
+  "iconUrl": "https://qulangya.com/icons/meno.png",
+  "homepageUrl": "https://qulangya.com/meno",
+  "repoUrl": "https://github.com/MistRipple/meno-releases",
+  "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
+  "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
+  "caskName": "meno",
+  "fallbackVersion": "0.1.1",
+  "fallbackSizeLabel": "1.8 MB",
+  "install": {
+    "mode": "ed25519-manifest",
+    "manifestUrl": "https://github.com/MistRipple/meno-releases/releases/latest/download/latest.json",
+    "signingPrefix": "meno-update-v1",
+    "ed25519PublicKey": "346d532255134971cfeb029dff5635aa0b4bd296fff818027d9f0bb21cd1fdd6",
+    "allowedDownloadPrefixes": [
+      "https://github.com/MistRipple/meno-releases/releases/download/",
+      "https://dl.qulangya.com/meno/"
+    ]
+  },
+  "residualPaths": [
+    "Library/Application Support/Meno",
+    "Library/Preferences/dev.meno.app.plist",
+    "Library/Caches/dev.meno.app",
+    "Library/Containers/dev.meno.app.finder-sync",
+    "Library/Saved Application State/dev.meno.app.savedState"
+  ]
+}

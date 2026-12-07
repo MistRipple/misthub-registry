@@ -1,0 +1,43 @@
+{
+  "id": "your-app-id",
+  "name": "YourApp",
+  "author": "Your Name or GitHub Org",
+  "category": "developer",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · objc2 / GPUI / Metal",
+  "bundleId": "dev.example.yourapp",
+  "appBundleName": "YourApp.app",
+  "minMacOS": "13.0",
+  "arch": "arm64",
+  "categoryZh": "编程开发",
+  "categoryEn": "Developer Tool",
+  "taglineZh": "一句话介绍你的纯 Rust macOS 原生工具",
+  "taglineEn": "One-line summary of your pure-Rust macOS native tool",
+  "summaryZh": "详细介绍你的软件解决的核心痛点、性能与架构亮点。",
+  "summaryEn": "Brief overview of what your pure-Rust macOS app does.",
+  "residencyZh": "按需启动，零后台常驻",
+  "residencyEn": "On-demand launch, zero background daemon",
+  "accentHex": "#6366F1",
+  "iconUrl": "https://raw.githubusercontent.com/your-org/your-app/main/assets/icon.png",
+  "homepageUrl": "https://github.com/your-org/your-app",
+  "repoUrl": "https://github.com/your-org/your-app",
+  "releasesUrl": "https://github.com/your-org/your-app/releases/latest",
+  "issuesUrl": "https://github.com/your-org/your-app/issues",
+  "caskName": "",
+  "fallbackVersion": "0.1.0",
+  "fallbackSizeLabel": "3.0 MB",
+  "install": {
+    "mode": "verified-archive",
+    "version": "0.1.0",
+    "downloadUrl": "https://github.com/your-org/your-app/releases/download/v0.1.0/YourApp-v0.1.0-arm64.dmg",
+    "sha256": "<64-char-lowercase-sha256-of-zip-or-dmg>",
+    "sizeBytes": 3145728,
+    "notes": "Initial pure-Rust macOS release"
+  },
+  "residualPaths": [
+    "Library/Application Support/YourApp",
+    "Library/Preferences/dev.example.yourapp.plist",
+    "Library/Caches/dev.example.yourapp"
+  ]
+}

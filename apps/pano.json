@@ -1,0 +1,47 @@
+{
+  "id": "pano",
+  "name": "Pano",
+  "author": "MistRipple",
+  "category": "system",
+  "trustTier": "official",
+  "license": "Free · Pure Rust",
+  "rustStack": "Rust · objc2 · CoreAnimation",
+  "bundleId": "dev.pano.launcher",
+  "appBundleName": "Pano.app",
+  "minMacOS": "13.0",
+  "arch": "arm64",
+  "categoryZh": "经典启动台 · 液态玻璃",
+  "categoryEn": "Classic Launchpad · Liquid Glass",
+  "taglineZh": "把优雅的经典启动台，用纯 Rust 带回 macOS",
+  "taglineEn": "The classic macOS Launchpad, reborn in pure Rust",
+  "summaryZh": "120Hz 触控板翻页、自适应液态玻璃二级分组、智能排版与残留精确清理卸载。",
+  "summaryEn": "120Hz trackpad paging, adaptive Liquid Glass folders, smart organize, and safe uninstall.",
+  "residencyZh": "单进程轻量常驻（~11 MB 冷待机）",
+  "residencyEn": "Single-process resident (~11 MB cold)",
+  "accentHex": "#2563EB",
+  "iconUrl": "https://qulangya.com/icons/pano.png",
+  "homepageUrl": "https://qulangya.com/pano",
+  "repoUrl": "https://github.com/MistRipple/pano-releases",
+  "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
+  "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
+  "caskName": "pano",
+  "fallbackVersion": "0.1.7",
+  "fallbackSizeLabel": "2.8 MB",
+  "install": {
+    "mode": "ed25519-manifest",
+    "manifestUrl": "https://github.com/MistRipple/pano-releases/releases/latest/download/latest.json",
+    "signingPrefix": "pano-update-v1",
+    "ed25519PublicKey": "d84223bcc28431385fad1c1f972be048f150e8a2033591b09515a7b9fcdada92",
+    "allowedDownloadPrefixes": [
+      "https://github.com/MistRipple/pano-releases/releases/download/",
+      "https://dl.qulangya.com/pano/"
+    ]
+  },
+  "residualPaths": [
+    "Library/Application Support/Pano",
+    "Library/LaunchAgents/dev.pano.launcher.plist",
+    "Library/Preferences/dev.pano.launcher.plist",
+    "Library/Caches/dev.pano.launcher",
+    "Library/Saved Application State/dev.pano.launcher.savedState"
+  ]
+}
