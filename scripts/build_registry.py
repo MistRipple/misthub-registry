@@ -177,12 +177,37 @@ def validate_app(data: dict, file_path: str) -> dict:
         if size_bytes is not None and (not isinstance(size_bytes, int) or size_bytes <= 0):
             fail(f"{file_path}: install.sizeBytes must be a positive integer")
 
+    allowed_lib_roots = {
+        "Application Support",
+        "Preferences",
+        "Caches",
+        "Saved Application State",
+        "Containers",
+        "Group Containers",
+        "LaunchAgents",
+        "Logs",
+    }
     residuals = data.get("residualPaths", [])
     if not isinstance(residuals, list):
         fail(f"{file_path}: residualPaths must be an array")
     for rp in residuals:
-        if not isinstance(rp, str) or not rp.startswith("Library/") or ".." in rp or rp.startswith("/"):
-            fail(f"{file_path}: invalid residualPath '{rp}' (must start with 'Library/' without '..')")
+        if not isinstance(rp, str):
+            fail(f"{file_path}: residualPath must be a string")
+        clean_rp = rp.strip()
+        parts = clean_rp.split("/")
+        if (
+            clean_rp.startswith("/")
+            or clean_rp.endswith("/")
+            or "\\" in clean_rp
+            or len(parts) < 3
+            or parts[0] != "Library"
+            or parts[1] not in allowed_lib_roots
+            or any(seg in ("", ".", "..") for seg in parts)
+        ):
+            fail(
+                f"{file_path}: invalid residualPath '{rp}' "
+                f"(must be 'Library/<allowed_subdir>/<item>' without '..')"
+            )
 
     raw_maintainers = data.get("maintainers")
     if not isinstance(raw_maintainers, list) or not raw_maintainers:

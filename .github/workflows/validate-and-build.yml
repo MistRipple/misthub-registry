@@ -5,7 +5,8 @@ on:
     paths:
       - 'apps/**'
       - 'app-scripts/**'
-      - 'scripts/build_registry.py'
+      - 'scripts/**'
+      - '.github/**'
   push:
     branches: [main]
     paths:
@@ -28,7 +29,7 @@ jobs:
       - name: Validate manifests & 5-dimension duplicate checks
         run: python3 scripts/build_registry.py --check
 
-      - name: Verify maintainer ownership on modified/deleted manifests (PRs)
+      - name: Verify maintainer ownership on manifests, scripts & CI (PRs)
         if: github.event_name == 'pull_request'
         env:
           PR_AUTHOR: ${{ github.actor }}
@@ -39,46 +40,79 @@ jobs:
           actor = os.environ.get("PR_AUTHOR", "").strip().lower()
           admins = {"mistripple"}
           diff = subprocess.check_output(
-              ["git", "diff", "--name-status", "origin/main...HEAD", "--", "apps/"],
+              ["git", "diff", "--name-status", "origin/main...HEAD"],
               text=True,
           ).splitlines()
+
+          def load_base_maintainers(app_id: str):
+              manifest_path = f"apps/{app_id}.json"
+              try:
+                  raw = subprocess.check_output(
+                      ["git", "show", f"origin/main:{manifest_path}"],
+                      text=True,
+                  )
+                  base_data = json.loads(raw)
+              except Exception:
+                  return None
+              return [
+                  str(m).strip().lstrip("@").lower()
+                  for m in base_data.get("maintainers", [])
+                  if isinstance(m, str) and m.strip()
+              ]
 
           failed = False
           for line in diff:
               parts = line.split("\t")
               if len(parts) < 2:
                   continue
-              status, path = parts[0], parts[-1]
-              base_name = os.path.basename(path)
-              if not path.endswith(".json") or base_name.startswith("_"):
-                  continue
-              if status.startswith(("M", "D", "R")):
-                  base_path = parts[1]
-                  try:
-                      raw = subprocess.check_output(
-                          ["git", "show", f"origin/main:{base_path}"],
-                          text=True,
-                      )
-                      base_data = json.loads(raw)
-                  except Exception as exc:
-                      print(f"::warning file={path}::Could not read base manifest {base_path}: {exc}")
-                      continue
-                  maintainers = [
-                      str(m).strip().lstrip("@").lower()
-                      for m in base_data.get("maintainers", [])
-                      if isinstance(m, str) and m.strip()
-                  ]
-                  if actor in admins or actor in maintainers:
+              status = parts[0]
+              base_path = parts[1]
+              new_path = parts[-1]
+
+              # 1. Hard-block non-admin edits to build scripts or CI workflows
+              if any(p.startswith(("scripts/", ".github/")) for p in (base_path, new_path)):
+                  if actor not in admins:
                       print(
-                          f"::notice file={path}::Verified maintainer '@{actor}' "
-                          f"({status}) for {base_path} (maintainers={maintainers})."
-                      )
-                  else:
-                      print(
-                          f"::error file={path}::Unauthorized change by '@{actor}' on existing manifest "
-                          f"{base_path}. Allowed maintainers: {maintainers or ['<none>']}."
+                          f"::error file={new_path}::Unauthorized change by '@{actor}' on protected "
+                          f"infrastructure path '{new_path}'. Only registry admins may modify scripts/ or .github/."
                       )
                       failed = True
+                  continue
+
+              # 2. Enforce maintainer ownership on modified/deleted/renamed apps/*.json
+              if base_path.startswith("apps/") and base_path.endswith(".json"):
+                  base_name = os.path.basename(base_path)
+                  if not base_name.startswith("_") and status.startswith(("M", "D", "R")):
+                      app_id = os.path.splitext(base_name)[0]
+                      maintainers = load_base_maintainers(app_id)
+                      if maintainers is None:
+                          continue
+                      if actor in admins or actor in maintainers:
+                          print(
+                              f"::notice file={new_path}::Verified maintainer '@{actor}' "
+                              f"({status}) for {base_path} (maintainers={maintainers})."
+                          )
+                      else:
+                          print(
+                              f"::error file={new_path}::Unauthorized change by '@{actor}' on existing manifest "
+                              f"{base_path}. Allowed maintainers: {maintainers or ['<none>']}."
+                          )
+                          failed = True
+                  continue
+
+              # 3. Enforce maintainer ownership on app-scripts/<app_id>/* for existing apps
+              for p in {base_path, new_path}:
+                  if p.startswith("app-scripts/"):
+                      segs = p.split("/")
+                      if len(segs) >= 3:
+                          app_id = segs[1]
+                          maintainers = load_base_maintainers(app_id)
+                          if maintainers is not None and actor not in admins and actor not in maintainers:
+                              print(
+                                  f"::error file={p}::Unauthorized script change by '@{actor}' under "
+                                  f"app-scripts/{app_id}/. Allowed maintainers: {maintainers or ['<none>']}."
+                              )
+                              failed = True
           if failed:
               sys.exit(1)
           PY
