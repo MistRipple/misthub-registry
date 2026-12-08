@@ -251,20 +251,25 @@ def validate_app(data: dict, file_path: str) -> dict:
         except UnicodeDecodeError:
             fail(f"{file_path}: auditedScripts '{rel_path}' must be valid UTF-8 text")
 
+        post_install_prompt = s.get("postInstallPrompt", False)
+        if not isinstance(post_install_prompt, bool):
+            fail(f"{file_path}: auditedScripts '{sid}' postInstallPrompt must be a boolean")
+
         digest = hashlib.sha256(raw_bytes).hexdigest()
-        resolved_scripts.append(
-            {
-                "id": sid,
-                "titleZh": title_zh,
-                "titleEn": title_en,
-                "descriptionZh": desc_zh,
-                "descriptionEn": desc_en,
-                "scriptPath": rel_path,
-                "rawUrl": f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/{rel_path}",
-                "sha256": digest,
-                "sizeBytes": len(raw_bytes),
-            }
-        )
+        entry = {
+            "id": sid,
+            "titleZh": title_zh,
+            "titleEn": title_en,
+            "descriptionZh": desc_zh,
+            "descriptionEn": desc_en,
+            "scriptPath": rel_path,
+            "rawUrl": f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/{rel_path}",
+            "sha256": digest,
+            "sizeBytes": len(raw_bytes),
+        }
+        if post_install_prompt:
+            entry["postInstallPrompt"] = True
+        resolved_scripts.append(entry)
     data["auditedScripts"] = resolved_scripts
 
     return data

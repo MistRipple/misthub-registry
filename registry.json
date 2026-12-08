@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-08T00:55:59Z",
+  "updatedAt": "2026-12-08T05:18:46Z",
   "apps": [
     {
       "id": "meno",
@@ -62,7 +62,8 @@
           "scriptPath": "app-scripts/meno/reset-finder-sync.sh",
           "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/meno/reset-finder-sync.sh",
           "sha256": "8d98053d3901df5c03ab2f2fdcacdc73fa5c81cda3a4c2e727131c6da551aa77",
-          "sizeBytes": 936
+          "sizeBytes": 936,
+          "postInstallPrompt": true
         },
         {
           "id": "open-finder-ext-settings",
@@ -240,7 +241,8 @@
           "scriptPath": "app-scripts/velo/set-default-images.sh",
           "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/velo/set-default-images.sh",
           "sha256": "ba6e8840abdfafaccf4f2762aa5ec5ec7f62c11a39884afe32846acf5f6e026b",
-          "sizeBytes": 1447
+          "sizeBytes": 1447,
+          "postInstallPrompt": true
         },
         {
           "id": "restore-system-defaults",

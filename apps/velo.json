@@ -59,7 +59,8 @@
       "titleEn": "Set Default for Photos Only",
       "descriptionZh": "仅将常见图片格式的默认打开方式设为 Velo，视频保持系统 QuickTime。",
       "descriptionEn": "Sets Velo as default for photos only while keeping QuickTime for videos.",
-      "scriptPath": "app-scripts/velo/set-default-images.sh"
+      "scriptPath": "app-scripts/velo/set-default-images.sh",
+      "postInstallPrompt": true
     },
     {
       "id": "restore-system-defaults",
