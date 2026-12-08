@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-08T05:19:01Z",
+  "updatedAt": "2026-12-08T09:39:28Z",
   "apps": [
     {
       "id": "meno",
@@ -79,7 +79,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 36
+        "downloads": 53
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -163,7 +163,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 48
+        "downloads": 54
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -269,7 +269,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 20
+        "downloads": 23
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
