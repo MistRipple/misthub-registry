@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-09T01:32:38Z",
+  "updatedAt": "2026-12-09T01:32:52Z",
   "apps": [
     {
       "id": "capo",
@@ -52,6 +52,10 @@
         "Library/Saved Application State/dev.capo.app.savedState"
       ],
       "auditedScripts": [],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 0
+      },
       "screenshots": []
     },
     {
@@ -130,7 +134,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 66
+        "downloads": 71
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -214,7 +218,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 65
+        "downloads": 70
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -320,7 +324,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 33
+        "downloads": 34
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
