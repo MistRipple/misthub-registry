@@ -23,10 +23,11 @@ jobs:
 
       - name: Commit updated registry.json when versions changed
         run: |
-          if ! git diff --quiet registry.json; then
+          if [ -n "$(git status --porcelain registry.json icons 2>/dev/null)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add registry.json
+            [ -d icons ] && git add icons || true
             git commit -m "chore(registry): auto-sync latest upstream releases [skip ci]"
             git push
           else

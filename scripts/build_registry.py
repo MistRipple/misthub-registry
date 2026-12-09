@@ -19,6 +19,7 @@ import json
 import os
 import plistlib
 import re
+import struct
 import sys
 import urllib.parse
 import urllib.request
@@ -26,6 +27,7 @@ import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 APPS_DIR = os.path.join(ROOT, "apps")
+ICONS_DIR = os.path.join(ROOT, "icons")
 OUT_PATH = os.path.join(ROOT, "registry.json")
 
 ALLOWED_CATEGORIES = {"system", "media", "developer"}
@@ -451,12 +453,160 @@ def extract_readme_screenshots(owner_repo: str, default_branch: str) -> list[str
     return candidates
 
 
-def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str]]:
-    """Fetches GitHub stars, total release asset downloads, and README screenshots."""
+def extract_png_from_icns(raw: bytes) -> bytes | None:
+    """Extracts the sharpest embedded PNG (preferring 512x512 ic09) from a macOS .icns blob."""
+    if len(raw) < 8 or raw[:4] != b"icns":
+        return None
+    pos = 8
+    png_chunks: dict[str, bytes] = {}
+    while pos + 8 <= len(raw):
+        tag = raw[pos : pos + 4].decode("ascii", errors="ignore")
+        size = struct.unpack(">I", raw[pos + 4 : pos + 8])[0]
+        if size < 8 or pos + size > len(raw):
+            break
+        data = raw[pos + 8 : pos + size]
+        if data.startswith(b"\x89PNG\r\n\x1a\n"):
+            png_chunks[tag] = data
+        pos += size
+    for preferred in ("ic09", "ic14", "ic08", "ic13", "ic10", "ic07"):
+        if preferred in png_chunks:
+            return png_chunks[preferred]
+    return next(iter(png_chunks.values()), None)
+
+
+def extract_icon_from_zip_buffer(buf: io.BytesIO, app_id: str) -> str | None:
+    """Extracts the real .app icon from a .zip release archive into icons/<app_id>.png."""
+    buf.seek(0)
+    try:
+        with zipfile.ZipFile(buf) as zf:
+            names = zf.namelist()
+            plist_members = [
+                n for n in names
+                if n.endswith(".app/Contents/Info.plist") and "__MACOSX" not in n
+            ]
+            if not plist_members:
+                return None
+            plist_members.sort(key=lambda n: n.count("/"))
+            plist_path = plist_members[0]
+            app_prefix = plist_path[: -len("Contents/Info.plist")]
+            icon_name = "AppIcon.icns"
+            with zf.open(plist_path) as pf:
+                plist = plistlib.load(pf)
+                raw_icon = str(plist.get("CFBundleIconFile", "") or "").strip()
+                if raw_icon:
+                    icon_name = raw_icon if raw_icon.lower().endswith(".icns") else f"{raw_icon}.icns"
+
+            candidates = [
+                f"{app_prefix}Contents/Resources/{icon_name}",
+                f"{app_prefix}Contents/Resources/AppIcon.icns",
+            ]
+            icns_member = next((c for c in candidates if c in names), None)
+            if not icns_member:
+                icns_member = next(
+                    (
+                        n for n in names
+                        if n.startswith(f"{app_prefix}Contents/Resources/")
+                        and n.lower().endswith(".icns")
+                        and "__MACOSX" not in n
+                    ),
+                    None,
+                )
+            if not icns_member:
+                return None
+            with zf.open(icns_member) as icf:
+                icns_bytes = icf.read()
+    except Exception:
+        return None
+
+    png_bytes = extract_png_from_icns(icns_bytes)
+    if not png_bytes or len(png_bytes) > 2 * 1024 * 1024:
+        return None
+    os.makedirs(ICONS_DIR, exist_ok=True)
+    out_icon = os.path.join(ICONS_DIR, f"{app_id}.png")
+    tmp_icon = out_icon + ".tmp"
+    with open(tmp_icon, "wb") as f:
+        f.write(png_bytes)
+    os.replace(tmp_icon, out_icon)
+    print(f"  -> Extracted native .app icon for {app_id} -> icons/{app_id}.png ({len(png_bytes)} bytes)")
+    return f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/{app_id}.png"
+
+
+REPO_ICON_CANDIDATES = (
+    "icon.png",
+    "assets/icon.png",
+    "assets/appicon.png",
+    "assets/app-icon.png",
+    "assets/app_icon.png",
+    "resources/icon.png",
+    "docs/icon.png",
+    "images/icon.png",
+    ".github/icon.png",
+    "assets/icon_source.png",
+    "assets/icon_source.jpg",
+)
+
+
+def discover_repo_icon_url(owner_repo: str, default_branch: str) -> str | None:
+    """Probes standard icon paths inside a public GitHub repository."""
+    try:
+        tree = github_api_get_json(
+            f"https://api.github.com/repos/{owner_repo}/git/trees/{urllib.parse.quote(default_branch, safe='')}?recursive=1"
+        )
+    except Exception:
+        return None
+    blobs: dict[str, str] = {}
+    for entry in tree.get("tree", []):
+        if entry.get("type") == "blob":
+            p = str(entry.get("path", "")).strip()
+            if p:
+                blobs[p.lower()] = p
+    for cand in REPO_ICON_CANDIDATES:
+        if cand in blobs:
+            encoded = urllib.parse.quote(blobs[cand], safe="/:@-._~")
+            return f"https://raw.githubusercontent.com/{owner_repo}/{default_branch}/{encoded}"
+    return None
+
+
+def extract_icon_from_latest_release_zip(owner_repo: str, app_id: str) -> str | None:
+    """Fallback for release-only repos without icon.png: extracts AppIcon.icns from latest .zip asset."""
+    try:
+        rel = github_api_get_json(f"https://api.github.com/repos/{owner_repo}/releases/latest")
+    except Exception:
+        return None
+    zip_url = None
+    for asset in rel.get("assets", []):
+        name = str(asset.get("name", "")).lower()
+        url = str(asset.get("browser_download_url", ""))
+        if name.endswith(".zip") and url.startswith("https://"):
+            zip_url = url
+            if "arm64" in name or "universal" in name:
+                break
+    if not zip_url:
+        return None
+    try:
+        req = urllib.request.Request(zip_url, headers={"User-Agent": "misthub-registry-sync/1.0"})
+        buf = io.BytesIO()
+        total = 0
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            while True:
+                chunk = resp.read(1024 * 256)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > 120 * 1024 * 1024:
+                    return None
+                buf.write(chunk)
+        return extract_icon_from_zip_buffer(buf, app_id)
+    except Exception:
+        return None
+
+
+def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str], str | None]:
+    """Fetches GitHub stars, total release asset downloads, README screenshots, and repo icon."""
     try:
         repo_info = github_api_get_json(f"https://api.github.com/repos/{owner_repo}")
     except Exception:
-        return None, []
+        return None, [], None
 
     stars = int(repo_info.get("stargazers_count", 0) or 0)
     default_branch = str(repo_info.get("default_branch", "main") or "main")
@@ -474,7 +624,8 @@ def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str]]:
         pass
 
     shots = extract_readme_screenshots(owner_repo, default_branch)
-    return {"stars": stars, "downloads": downloads}, shots
+    repo_icon = discover_repo_icon_url(owner_repo, default_branch)
+    return {"stars": stars, "downloads": downloads}, shots, repo_icon
 
 
 def load_previous_cache() -> dict[str, dict]:
@@ -633,11 +784,13 @@ def main() -> None:
             elif prev_resolved:
                 inst["resolved"] = prev_resolved
 
-        # Sync GitHub stats (stars & total downloads) and README screenshots for every listed app
+        # Sync GitHub stats (stars & total downloads), README screenshots, and auto-discovered icon
         owner_repo = extract_github_owner_repo(app.get("repoUrl", ""))
         has_explicit_shots = bool(app.get("screenshots"))
+        has_explicit_icon = bool(str(app.get("iconUrl", "") or "").strip())
+        local_extracted_icon = os.path.join(ICONS_DIR, f"{app['id']}.png")
         if args.sync_releases and owner_repo:
-            stats, readme_shots = sync_github_metadata(owner_repo)
+            stats, readme_shots, repo_icon = sync_github_metadata(owner_repo)
             if stats is not None:
                 app["githubStats"] = stats
             elif isinstance(prev_item.get("githubStats"), dict):
@@ -649,6 +802,19 @@ def main() -> None:
                     app["screenshots"] = prev_item["screenshots"]
                 else:
                     app["screenshots"] = []
+            if not has_explicit_icon:
+                if repo_icon:
+                    app["iconUrl"] = repo_icon
+                else:
+                    extracted_url = extract_icon_from_latest_release_zip(owner_repo, app["id"])
+                    if extracted_url:
+                        app["iconUrl"] = extracted_url
+                    elif os.path.isfile(local_extracted_icon):
+                        app["iconUrl"] = (
+                            f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/{app['id']}.png"
+                        )
+                    elif isinstance(prev_item.get("iconUrl"), str) and prev_item["iconUrl"].startswith("https://"):
+                        app["iconUrl"] = prev_item["iconUrl"]
         else:
             if isinstance(prev_item.get("githubStats"), dict):
                 app["githubStats"] = prev_item["githubStats"]
@@ -658,6 +824,13 @@ def main() -> None:
                     if isinstance(prev_item.get("screenshots"), list)
                     else []
                 )
+            if not has_explicit_icon:
+                if os.path.isfile(local_extracted_icon):
+                    app["iconUrl"] = (
+                        f"https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/{app['id']}.png"
+                    )
+                elif isinstance(prev_item.get("iconUrl"), str) and prev_item["iconUrl"].startswith("https://"):
+                    app["iconUrl"] = prev_item["iconUrl"]
 
     payload = {
         "schemaVersion": 1,

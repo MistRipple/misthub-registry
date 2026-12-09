@@ -1,0 +1,44 @@
+{
+  "id": "reko",
+  "name": "Reko",
+  "author": "MistRipple",
+  "maintainers": [
+    "MistRipple"
+  ],
+  "category": "system",
+  "trustTier": "official",
+  "license": "Free · Pure Rust",
+  "rustStack": "Rust · objc2 · AppKit · Vision · SQLite FTS5",
+  "bundleId": "dev.reko.app",
+  "appBundleName": "Reko.app",
+  "minMacOS": "13.0",
+  "arch": "arm64",
+  "categoryZh": "剪贴板历史 · Vision OCR",
+  "categoryEn": "Clipboard History · Vision OCR",
+  "taglineZh": "纯 Rust 原生 macOS 剪贴板历史与离线 Vision OCR 瞬时召回工具",
+  "taglineEn": "Native macOS clipboard history manager with offline Vision OCR in pure Rust",
+  "summaryZh": "零权限开箱即用的轻量级原生 macOS 剪贴板历史与瞬时召回工具，支持离线 Vision 图片 OCR 搜字、FTS5 全文与拼音检索、收藏夹、连续粘贴队列及双语自动深浅色。",
+  "summaryEn": "Ultra-lightweight native macOS clipboard history and instant recall tool with offline Vision OCR search, FTS5 + Pinyin indexing, pinboards, paste stack, and bilingual light/dark UI.",
+  "residencyZh": "菜单栏轻量常驻，按需加载 OCR",
+  "residencyEn": "Lightweight menu-bar resident, on-demand Vision OCR",
+  "accentHex": "#2563EB",
+  "iconUrl": "",
+  "homepageUrl": "https://github.com/MistRipple/reko-releases",
+  "repoUrl": "https://github.com/MistRipple/reko-releases",
+  "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
+  "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
+  "caskName": "reko",
+  "fallbackVersion": "0.1.0",
+  "fallbackSizeLabel": "—",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "MistRipple/reko-releases",
+    "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$"
+  },
+  "residualPaths": [
+    "Library/Application Support/Reko",
+    "Library/Preferences/dev.reko.app.plist",
+    "Library/Caches/dev.reko.app"
+  ],
+  "auditedScripts": []
+}
