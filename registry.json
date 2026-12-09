@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-09T02:59:17Z",
+  "updatedAt": "2026-12-09T06:24:11Z",
   "apps": [
     {
       "id": "capo",
@@ -54,9 +54,14 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 3
+        "downloads": 8
       },
-      "screenshots": []
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
+        "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/02-annotations-spotlight.png",
+        "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/03-live-text-ocr.png",
+        "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/04-pin-and-settings.png"
+      ]
     },
     {
       "id": "meno",
@@ -134,7 +139,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 72
+        "downloads": 77
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -218,7 +223,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 71
+        "downloads": 79
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -257,19 +262,19 @@
       "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
       "caskName": "reko",
-      "fallbackVersion": "0.1.0",
+      "fallbackVersion": "0.1.1",
       "fallbackSizeLabel": "—",
       "install": {
         "mode": "github-releases",
         "githubRepo": "MistRipple/reko-releases",
         "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$",
         "resolved": {
-          "version": "0.1.0",
-          "downloadUrl": "https://github.com/MistRipple/reko-releases/releases/download/v0.1.0/Reko-v0.1.0-arm64.dmg",
-          "sha256": "19a988fcd508f21d707bb4e5af90ca934c6263fa1690c6ba658e91f511b1fc60",
-          "sizeBytes": 2253849,
-          "notes": "Reko v0.1.0 首次正式发布：100% 纯 Rust 原生 macOS 剪贴板历史与瞬时召回工具，支持零权限全局热键、SQLite FTS5 + 拼音检索、离线 Vision 图片 OCR 搜字、双布局 Liquid Glass 浮窗、Pinboards、Paste Stack、快捷加工、在线编辑、加密备份、双语切换及自动深浅色模式。",
-          "syncedAt": "2026-12-09T02:59:14Z"
+          "version": "0.1.1",
+          "downloadUrl": "https://github.com/MistRipple/reko-releases/releases/download/v0.1.1/Reko-v0.1.1-arm64.dmg",
+          "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
+          "sizeBytes": 2262106,
+          "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
+          "syncedAt": "2026-12-09T06:24:08Z"
         }
       },
       "residualPaths": [
@@ -280,9 +285,15 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 8
+        "downloads": 12
       },
-      "screenshots": []
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
+        "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/02-image-ocr-search.jpg",
+        "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/03-bottom-horizontal-bar.jpg",
+        "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/04-inline-edit-light.jpg",
+        "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/05-settings-general-dark.jpg"
+      ]
     },
     {
       "id": "velo",
@@ -381,7 +392,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 38
+        "downloads": 43
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
