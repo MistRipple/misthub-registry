@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-09T01:48:24Z",
+  "updatedAt": "2026-12-09T02:07:10Z",
   "apps": [
     {
       "id": "capo",
@@ -332,63 +332,6 @@
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/03-multi-window.jpg",
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/04-welcome-lightweight.jpg"
       ]
-    },
-    {
-      "accentHex": "#2563EB",
-      "appBundleName": "RekoReleases.app",
-      "arch": "arm64",
-      "author": "MistRipple",
-      "bundleId": "dev.mistripple.rekoreleases",
-      "caskName": "",
-      "category": "developer",
-      "categoryEn": "Developer",
-      "categoryZh": "编程开发",
-      "fallbackSizeLabel": "—",
-      "fallbackVersion": "0.1.0",
-      "homepageUrl": "https://github.com/MistRipple/reko-releases",
-      "iconUrl": "",
-      "id": "rekoreleases",
-      "install": {
-        "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$",
-        "githubRepo": "mistripple/reko-releases",
-        "mode": "github-releases",
-        "resolved": {
-          "version": "0.1.0",
-          "downloadUrl": "https://github.com/MistRipple/reko-releases/releases/download/v0.1.0/Reko-v0.1.0-arm64.dmg",
-          "sha256": "19a988fcd508f21d707bb4e5af90ca934c6263fa1690c6ba658e91f511b1fc60",
-          "sizeBytes": 2253849,
-          "notes": "Reko v0.1.0 首次正式发布：100% 纯 Rust 原生 macOS 剪贴板历史与瞬时召回工具，支持零权限全局热键、SQLite FTS5 + 拼音检索、离线 Vision 图片 OCR 搜字、双布局 Liquid Glass 浮窗、Pinboards、Paste Stack、快捷加工、在线编辑、加密备份、双语切换及自动深浅色模式。",
-          "syncedAt": "2026-12-09T01:48:23Z"
-        }
-      },
-      "issuesUrl": "https://github.com/MistRipple/reko-releases/issues",
-      "license": "MIT",
-      "maintainers": [
-        "MistRipple"
-      ],
-      "minMacOS": "13.0",
-      "name": "RekoReleases",
-      "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
-      "repoUrl": "https://github.com/MistRipple/reko-releases",
-      "residencyEn": "Standalone native .app",
-      "residencyZh": "独立原生 .app",
-      "residualPaths": [
-        "Library/Application Support/RekoReleases",
-        "Library/Preferences/dev.mistripple.rekoreleases.plist",
-        "Library/Caches/dev.mistripple.rekoreleases"
-      ],
-      "rustStack": "Rust · objc2 · AppKit",
-      "summaryEn": "Reko — Native macOS clipboard history manager with offline Vision OCR in pure Rust (Releases & Feedback)",
-      "summaryZh": "Reko — Native macOS clipboard history manager with offline Vision OCR in pure Rust (Releases & Feedback)",
-      "taglineEn": "Reko — Native macOS clipboard history manager with offline Vision OCR in pure Rust (Releases & Feedback)",
-      "taglineZh": "Reko — Native macOS clipboard history manager with offline Vision OCR in pure Rust (Releases & Feedback)",
-      "trustTier": "community",
-      "auditedScripts": [],
-      "githubStats": {
-        "stars": 0,
-        "downloads": 0
-      },
-      "screenshots": []
     }
   ]
 }
