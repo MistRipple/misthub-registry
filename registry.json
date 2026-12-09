@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-09T02:21:16Z",
+  "updatedAt": "2026-12-09T02:21:42Z",
   "apps": [
     {
       "id": "capo",
@@ -269,7 +269,7 @@
           "sha256": "19a988fcd508f21d707bb4e5af90ca934c6263fa1690c6ba658e91f511b1fc60",
           "sizeBytes": 2253849,
           "notes": "Reko v0.1.0 首次正式发布：100% 纯 Rust 原生 macOS 剪贴板历史与瞬时召回工具，支持零权限全局热键、SQLite FTS5 + 拼音检索、离线 Vision 图片 OCR 搜字、双布局 Liquid Glass 浮窗、Pinboards、Paste Stack、快捷加工、在线编辑、加密备份、双语切换及自动深浅色模式。",
-          "syncedAt": "2026-12-09T02:21:10Z"
+          "syncedAt": "2026-12-09T02:21:38Z"
         }
       },
       "residualPaths": [
