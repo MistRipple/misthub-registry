@@ -1,8 +1,59 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-08T17:22:39Z",
+  "updatedAt": "2026-12-09T01:32:38Z",
   "apps": [
+    {
+      "id": "capo",
+      "name": "Capo",
+      "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
+      "category": "media",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · ScreenCaptureKit · Vision · AVFoundation",
+      "bundleId": "dev.capo.app",
+      "appBundleName": "Capo.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "截图贴图 · 滚动长截图 · 录屏",
+      "categoryEn": "Screenshot · Pin · Scroll · Recorder",
+      "taglineZh": "纯 Rust 打造的 macOS 原生截图、贴图、长截图与录屏套件",
+      "taglineEn": "Native macOS screenshot, pin, scrolling capture & recorder in pure Rust",
+      "summaryZh": "极速智能吸附截屏与像素取色、中文输入法友好矢量标注、桌面置顶贴图 + 本地 Vision OCR、通用滚动长截图与硬件 MP4/GIF 录屏。",
+      "summaryEn": "Zero-flash ScreenCaptureKit capture, IME-friendly annotations, desktop pin with Vision OCR, scrolling stitch, and hardware MP4/GIF recording.",
+      "residencyZh": "菜单栏超轻量常驻，按需分配显存",
+      "residencyEn": "Ultra-light menu-bar resident, on-demand buffers",
+      "accentHex": "#0EA5E9",
+      "iconUrl": "https://raw.githubusercontent.com/MistRipple/capo-releases/main/icon.png",
+      "homepageUrl": "https://github.com/MistRipple/capo-releases",
+      "repoUrl": "https://github.com/MistRipple/capo-releases",
+      "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
+      "caskName": "capo",
+      "fallbackVersion": "0.1.0",
+      "fallbackSizeLabel": "1.6 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/capo-releases/releases/latest/download/latest.json",
+        "signingPrefix": "capo-update-v1",
+        "ed25519PublicKey": "afdaaeb948800d57a83d91ef39b9b0dce06693a150e9fe57d9bb42b755742e8b",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/capo-releases/releases/download/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Application Support/Capo",
+        "Library/LaunchAgents/dev.capo.app.plist",
+        "Library/Preferences/dev.capo.app.plist",
+        "Library/Caches/dev.capo.app",
+        "Library/Saved Application State/dev.capo.app.savedState"
+      ],
+      "auditedScripts": [],
+      "screenshots": []
+    },
     {
       "id": "meno",
       "name": "Meno",
