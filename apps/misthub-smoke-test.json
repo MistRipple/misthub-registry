@@ -1,0 +1,43 @@
+{
+  "accentHex": "#2563EB",
+  "appBundleName": "MistHubSmokeTest.app",
+  "arch": "arm64",
+  "author": "MistRipple",
+  "bundleId": "dev.mistripple.smoketest",
+  "caskName": "",
+  "category": "developer",
+  "categoryEn": "Developer",
+  "categoryZh": "编程开发",
+  "fallbackSizeLabel": "—",
+  "fallbackVersion": "0.1.0",
+  "homepageUrl": "https://github.com/MistRipple/misthub-smoke-test",
+  "iconUrl": "",
+  "id": "misthub-smoke-test",
+  "install": {
+    "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$",
+    "githubRepo": "mistripple/misthub-smoke-test",
+    "mode": "github-releases"
+  },
+  "issuesUrl": "https://github.com/MistRipple/misthub-smoke-test/issues",
+  "license": "MIT",
+  "maintainers": [
+    "MistRipple"
+  ],
+  "minMacOS": "13.0",
+  "name": "MistHub Smoke Test",
+  "releasesUrl": "https://github.com/MistRipple/misthub-smoke-test/releases/latest",
+  "repoUrl": "https://github.com/MistRipple/misthub-smoke-test",
+  "residencyEn": "Standalone native .app",
+  "residencyZh": "独立原生 .app",
+  "residualPaths": [
+    "Library/Application Support/MistHub Smoke Test",
+    "Library/Preferences/dev.mistripple.smoketest.plist",
+    "Library/Caches/dev.mistripple.smoketest"
+  ],
+  "rustStack": "Rust · objc2 · AppKit",
+  "summaryEn": "Temporary smoke test for MistHub in-app direct Issue & PR submission",
+  "summaryZh": "Temporary smoke test for MistHub in-app direct Issue & PR submission",
+  "taglineEn": "Temporary smoke test for MistHub in-app direct Issue & PR submission",
+  "taglineZh": "Temporary smoke test for MistHub in-app direct Issue & PR submission",
+  "trustTier": "community"
+}
