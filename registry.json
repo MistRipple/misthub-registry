@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-09T19:35:36Z",
+  "updatedAt": "2026-12-10T08:22:03Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 19
+        "downloads": 32
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -139,7 +139,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 81
+        "downloads": 85
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -223,7 +223,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 87
+        "downloads": 91
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -274,7 +274,7 @@
           "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
           "sizeBytes": 2262106,
           "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
-          "syncedAt": "2026-12-09T19:35:32Z"
+          "syncedAt": "2026-12-10T08:21:47Z"
         }
       },
       "residualPaths": [
@@ -285,7 +285,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 20
+        "downloads": 26
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -392,13 +392,97 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 49
+        "downloads": 52
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/02-video-preview.jpg",
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/03-multi-window.jpg",
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/04-welcome-lightweight.jpg"
+      ]
+    },
+    {
+      "id": "zipo",
+      "name": "Zipo",
+      "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
+      "category": "system",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · AppKit · FinderSync · AES-256",
+      "bundleId": "dev.zipo.app",
+      "appBundleName": "Zipo.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "归档预览 · AES-256 加密压缩",
+      "categoryEn": "Archive Preview · AES-256 Compression",
+      "taglineZh": "原生极简纯 Rust macOS 归档预览、智能解压与 AES-256 加密压缩工具",
+      "taglineEn": "Native macOS archive previewer, smart extractor & AES-256 compressor in pure Rust",
+      "summaryZh": "支持 ZIP / 7z（AES-256 + 加密文件名）/ TAR 全系与 RAR4/RAR5 不解压预览、部分提取、智能防套娃解压、Windows 中文乱码自动修复，以及独立沙盒访达右键扩展。",
+      "summaryEn": "Zero-C-dependency ZIP/7z (AES-256 + header encryption), TAR family & RAR4/RAR5 preview, selective extract, anti-nesting smart unpack, CJK filename repair, and sandboxed FinderSync menu.",
+      "residencyZh": "主程序零常驻（关窗即退）",
+      "residencyEn": "Zero resident main app (quits on close)",
+      "accentHex": "#F59E0B",
+      "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/zipo.png",
+      "homepageUrl": "https://github.com/MistRipple/zipo-releases",
+      "repoUrl": "https://github.com/MistRipple/zipo-releases",
+      "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
+      "caskName": "zipo",
+      "fallbackVersion": "0.1.0",
+      "fallbackSizeLabel": "3.1 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
+        "signingPrefix": "zipo-update-v1",
+        "ed25519PublicKey": "5cfae6473dcf8c2749368df4bac1671d25bd5dc713369a0d8993106eec270e01",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/zipo-releases/releases/download/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Application Support/Zipo",
+        "Library/Preferences/dev.zipo.app.plist",
+        "Library/Caches/dev.zipo.app",
+        "Library/Containers/dev.zipo.app.finder-sync",
+        "Library/Saved Application State/dev.zipo.app.savedState"
+      ],
+      "auditedScripts": [
+        {
+          "id": "reset-finder-sync",
+          "titleZh": "重新注册并启用访达扩展",
+          "titleEn": "Register & Enable Finder Extension",
+          "descriptionZh": "清理重复注册项并调用 macOS pluginkit 重新注册启用 ZipoFinderSync.appex 访达右键扩展。",
+          "descriptionEn": "Deduplicates and runs macOS pluginkit to re-register and enable ZipoFinderSync.appex.",
+          "scriptPath": "app-scripts/zipo/reset-finder-sync.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/zipo/reset-finder-sync.sh",
+          "sha256": "e5ff387e19abd658bf5b99447e7ef83e21cbd39e33e94ecce960e90a7e32be96",
+          "sizeBytes": 936,
+          "postInstallPrompt": true
+        },
+        {
+          "id": "open-finder-ext-settings",
+          "titleZh": "打开系统访达扩展设置",
+          "titleEn": "Open Finder Extensions Settings",
+          "descriptionZh": "直接跳转 macOS 系统设置的「访达扩展」管理面板，方便手动勾选开关。",
+          "descriptionEn": "Opens macOS System Settings directly to the Finder Extensions pane.",
+          "scriptPath": "app-scripts/zipo/open-finder-ext-settings.sh",
+          "rawUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/app-scripts/zipo/open-finder-ext-settings.sh",
+          "sha256": "6f2b51c658c2853309003d8b5f336b30eec6a07e19eff77ef38a7a50e4ac16b8",
+          "sizeBytes": 424
+        }
+      ],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 1
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
+        "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/02-archive-browser.png",
+        "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/03-encrypt-compress.png",
+        "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/04-settings-finder.png"
       ]
     }
   ]

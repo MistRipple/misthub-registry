@@ -1,0 +1,68 @@
+{
+  "id": "zipo",
+  "name": "Zipo",
+  "author": "MistRipple",
+  "maintainers": [
+    "MistRipple"
+  ],
+  "category": "system",
+  "trustTier": "official",
+  "license": "Free · Pure Rust",
+  "rustStack": "Rust · AppKit · FinderSync · AES-256",
+  "bundleId": "dev.zipo.app",
+  "appBundleName": "Zipo.app",
+  "minMacOS": "13.0",
+  "arch": "arm64",
+  "categoryZh": "归档预览 · AES-256 加密压缩",
+  "categoryEn": "Archive Preview · AES-256 Compression",
+  "taglineZh": "原生极简纯 Rust macOS 归档预览、智能解压与 AES-256 加密压缩工具",
+  "taglineEn": "Native macOS archive previewer, smart extractor & AES-256 compressor in pure Rust",
+  "summaryZh": "支持 ZIP / 7z（AES-256 + 加密文件名）/ TAR 全系与 RAR4/RAR5 不解压预览、部分提取、智能防套娃解压、Windows 中文乱码自动修复，以及独立沙盒访达右键扩展。",
+  "summaryEn": "Zero-C-dependency ZIP/7z (AES-256 + header encryption), TAR family & RAR4/RAR5 preview, selective extract, anti-nesting smart unpack, CJK filename repair, and sandboxed FinderSync menu.",
+  "residencyZh": "主程序零常驻（关窗即退）",
+  "residencyEn": "Zero resident main app (quits on close)",
+  "accentHex": "#F59E0B",
+  "iconUrl": "",
+  "homepageUrl": "https://github.com/MistRipple/zipo-releases",
+  "repoUrl": "https://github.com/MistRipple/zipo-releases",
+  "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
+  "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
+  "caskName": "zipo",
+  "fallbackVersion": "0.1.0",
+  "fallbackSizeLabel": "3.1 MB",
+  "install": {
+    "mode": "ed25519-manifest",
+    "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
+    "signingPrefix": "zipo-update-v1",
+    "ed25519PublicKey": "5cfae6473dcf8c2749368df4bac1671d25bd5dc713369a0d8993106eec270e01",
+    "allowedDownloadPrefixes": [
+      "https://github.com/MistRipple/zipo-releases/releases/download/"
+    ]
+  },
+  "residualPaths": [
+    "Library/Application Support/Zipo",
+    "Library/Preferences/dev.zipo.app.plist",
+    "Library/Caches/dev.zipo.app",
+    "Library/Containers/dev.zipo.app.finder-sync",
+    "Library/Saved Application State/dev.zipo.app.savedState"
+  ],
+  "auditedScripts": [
+    {
+      "id": "reset-finder-sync",
+      "titleZh": "重新注册并启用访达扩展",
+      "titleEn": "Register & Enable Finder Extension",
+      "descriptionZh": "清理重复注册项并调用 macOS pluginkit 重新注册启用 ZipoFinderSync.appex 访达右键扩展。",
+      "descriptionEn": "Deduplicates and runs macOS pluginkit to re-register and enable ZipoFinderSync.appex.",
+      "scriptPath": "app-scripts/zipo/reset-finder-sync.sh",
+      "postInstallPrompt": true
+    },
+    {
+      "id": "open-finder-ext-settings",
+      "titleZh": "打开系统访达扩展设置",
+      "titleEn": "Open Finder Extensions Settings",
+      "descriptionZh": "直接跳转 macOS 系统设置的「访达扩展」管理面板，方便手动勾选开关。",
+      "descriptionEn": "Opens macOS System Settings directly to the Finder Extensions pane.",
+      "scriptPath": "app-scripts/zipo/open-finder-ext-settings.sh"
+    }
+  ]
+}
