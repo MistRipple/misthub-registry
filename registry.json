@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-11T04:56:59Z",
+  "updatedAt": "2026-12-11T22:36:09Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 47
+        "downloads": 61
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -139,7 +139,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 92
+        "downloads": 103
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -223,7 +223,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 104
+        "downloads": 111
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -274,7 +274,7 @@
           "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
           "sizeBytes": 2262106,
           "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
-          "syncedAt": "2026-12-11T04:56:53Z"
+          "syncedAt": "2026-12-11T22:36:05Z"
         }
       },
       "residualPaths": [
@@ -285,7 +285,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 38
+        "downloads": 48
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -392,7 +392,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 59
+        "downloads": 65
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -476,7 +476,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 6
+        "downloads": 15
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
