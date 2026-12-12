@@ -31,13 +31,9 @@
   "fallbackVersion": "0.1.0",
   "fallbackSizeLabel": "3.1 MB",
   "install": {
-    "mode": "ed25519-manifest",
-    "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
-    "signingPrefix": "zipo-update-v1",
-    "ed25519PublicKey": "5cfae6473dcf8c2749368df4bac1671d25bd5dc713369a0d8993106eec270e01",
-    "allowedDownloadPrefixes": [
-      "https://github.com/MistRipple/zipo-releases/releases/download/"
-    ]
+    "mode": "github-releases",
+    "githubRepo": "MistRipple/zipo-releases",
+    "assetRegex": "(?i)(arm64|aarch64|universal).*\\.zip$"
   },
   "residualPaths": [
     "Library/Application Support/Zipo",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-12T07:11:29Z",
+  "updatedAt": "2026-12-12T07:22:27Z",
   "apps": [
     {
       "id": "capo",
@@ -274,7 +274,7 @@
           "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
           "sizeBytes": 2262106,
           "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
-          "syncedAt": "2026-12-12T07:11:22Z"
+          "syncedAt": "2026-12-12T07:21:14Z"
         }
       },
       "residualPaths": [
@@ -344,7 +344,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 0
+        "downloads": 3
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -492,13 +492,17 @@
       "fallbackVersion": "0.1.0",
       "fallbackSizeLabel": "3.1 MB",
       "install": {
-        "mode": "ed25519-manifest",
-        "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
-        "signingPrefix": "zipo-update-v1",
-        "ed25519PublicKey": "5cfae6473dcf8c2749368df4bac1671d25bd5dc713369a0d8993106eec270e01",
-        "allowedDownloadPrefixes": [
-          "https://github.com/MistRipple/zipo-releases/releases/download/"
-        ]
+        "mode": "github-releases",
+        "githubRepo": "MistRipple/zipo-releases",
+        "assetRegex": "(?i)(arm64|aarch64|universal).*\\.zip$",
+        "resolved": {
+          "version": "0.1.0",
+          "downloadUrl": "https://github.com/MistRipple/zipo-releases/releases/download/v0.1.0/Zipo-v0.1.0-arm64.zip",
+          "sha256": "dc64a6b7d6938941a34381ef9de8d04f815d36bc68e68ac0831a5e3d8f937488",
+          "sizeBytes": 3198147,
+          "notes": "Zipo v0.1.0 首个正式版本发布：\n- 纯 Rust 零 C 依赖引擎：原生创建、不解压预览与解压 ZIP（AES-256）、7z（AES-256 + 加密文件名隐藏目录）及 TAR / TAR.GZ / TAR.ZST / TAR.XZ / TAR.BZ2\n- 支持 RAR4 / RAR5 只读预览与密码解压，及单文件 .gz/.xz/.bz2/.zst\n- 智能防套娃解压、包内搜索、单击选中部分提取、双击单文件即时预览、Windows GBK/Big5/Shift-JIS 中文乱码自动修复与 Zip Slip 安全防护\n- 独立沙盒访达右键扩展（ZipoFinderSync.appex，dev.zipo.app.finder-sync），与其他访达扩展完全隔离\n- 使用 MistRipple 专属自签名代码签名证书（覆盖更新不丢系统权限），内置 Ed25519 签名应用内自动更新",
+          "syncedAt": "2026-12-12T07:22:09Z"
+        }
       },
       "residualPaths": [
         "Library/Application Support/Zipo",
@@ -534,7 +538,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 16
+        "downloads": 17
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
