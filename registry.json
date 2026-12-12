@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-11T22:36:09Z",
+  "updatedAt": "2026-12-12T07:11:29Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 61
+        "downloads": 62
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -139,7 +139,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 103
+        "downloads": 104
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -223,7 +223,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 111
+        "downloads": 112
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -274,7 +274,7 @@
           "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
           "sizeBytes": 2262106,
           "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
-          "syncedAt": "2026-12-11T22:36:05Z"
+          "syncedAt": "2026-12-12T07:11:22Z"
         }
       },
       "residualPaths": [
@@ -285,7 +285,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 48
+        "downloads": 50
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -293,6 +293,64 @@
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/03-bottom-horizontal-bar.jpg",
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/04-inline-edit-light.jpg",
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/05-settings-general-dark.jpg"
+      ]
+    },
+    {
+      "id": "tido",
+      "name": "Tido",
+      "author": "MistRipple",
+      "maintainers": [
+        "MistRipple"
+      ],
+      "category": "system",
+      "trustTier": "official",
+      "license": "Free · Pure Rust",
+      "rustStack": "Rust · AppKit · Treemap · SHA-256",
+      "bundleId": "dev.tido.app",
+      "appBundleName": "Tido.app",
+      "minMacOS": "13.0",
+      "arch": "arm64",
+      "categoryZh": "磁盘分析 · 安全清理",
+      "categoryEn": "Disk Analyzer · Safe Cleanup",
+      "taglineZh": "纯粹 Rust 编写的轻量级 macOS 原生磁盘空间分析与安全清理工具",
+      "taglineEn": "Lightweight native macOS disk analyzer and safe cleanup utility in pure Rust",
+      "summaryZh": "坚持零预选与默认移入废纸篓原则，提供智能清理、只读 Treemap 空间分析、大文件与开发者清理、应用卸载与残留检测、全量 SHA-256 重复文件去重、社交容器容量查看及历史空间变化对比。",
+      "summaryEn": "Zero-preselection, Trash-first macOS disk utility with Smart Clean, read-only Treemap Disk Usage, Large & Dev Clean, App Uninstaller & Leftovers, SHA-256 Duplicates, Social storage insight, and Changes tracking.",
+      "residencyZh": "零常驻守护进程（按需打开即扫）",
+      "residencyEn": "Zero background daemon (on-demand)",
+      "accentHex": "#0A84FF",
+      "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/tido.png",
+      "homepageUrl": "https://github.com/MistRipple/tido-releases",
+      "repoUrl": "https://github.com/MistRipple/tido-releases",
+      "releasesUrl": "https://github.com/MistRipple/tido-releases/releases/latest",
+      "issuesUrl": "https://github.com/MistRipple/tido-releases/issues/new/choose",
+      "caskName": "tido",
+      "fallbackVersion": "1.0.0",
+      "fallbackSizeLabel": "2.3 MB",
+      "install": {
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/tido-releases/releases/latest/download/latest.json",
+        "signingPrefix": "tido-update-v1",
+        "ed25519PublicKey": "2eec6372d83620797b3f36b6237c9695c9eb5f81ce9766c0d16d6476221aa4b9",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/tido-releases/releases/download/"
+        ]
+      },
+      "residualPaths": [
+        "Library/Application Support/Tido",
+        "Library/Caches/dev.tido.app",
+        "Library/Preferences/dev.tido.app.plist"
+      ],
+      "auditedScripts": [],
+      "githubStats": {
+        "stars": 0,
+        "downloads": 0
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/02-space-treemap.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/03-duplicates-dark.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/04-settings-protected.png"
       ]
     },
     {
@@ -392,7 +450,7 @@
       ],
       "githubStats": {
         "stars": 0,
-        "downloads": 65
+        "downloads": 66
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -476,7 +534,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 15
+        "downloads": 16
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
