@@ -22,3 +22,9 @@
 
 1. **在 MistHub 客户端内提交（推荐）**：打开 **MistHub → 开发者上架**，填写基本信息（内置提交前实时查重），一键预填跳往 [上架申请表单](https://github.com/MistRipple/misthub-registry/issues/new?template=submit-rust-app.yml) 或 PR 创建页。
 2. **直接提交 Pull Request**：复制 [`apps/_template.json`](./apps/_template.json) 为 `apps/<id>.json`，运行 `python3 scripts/build_registry.py --check` 后提交 PR。
+
+## Universal 2 与发布校验
+
+官方应用使用 Ed25519 公钥和签名清单，签名内容包括最低系统、CPU 架构、版本、Build、归档地址、长度与 SHA-256。先确认对应版本已发布，再发布注册表。社区应用可提交单架构或双架构归档。解析 GitHub 资产时会排除明确不匹配的架构，并在应用标识、架构或选取规则变化时放弃旧缓存。只有上传记录 ID、版本、地址和体积都一致时才复用该归档摘要。重新上传同名文件会触发重新计算。
+
+构建工具支持 Python 3.9 及以上版本。在仓库根目录执行 `python3 scripts/test_registry.py` 和 `python3 scripts/build_registry.py --check`。

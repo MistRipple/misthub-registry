@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-12T12:48:21Z",
+  "updatedAt": "2026-12-13T01:45:11Z",
   "apps": [
     {
       "id": "capo",
@@ -17,7 +17,7 @@
       "bundleId": "dev.capo.app",
       "appBundleName": "Capo.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "截图贴图 · 滚动长截图 · 录屏",
       "categoryEn": "Screenshot · Pin · Scroll · Recorder",
       "taglineZh": "纯 Rust 打造的 macOS 原生截图、贴图、长截图与录屏套件",
@@ -33,8 +33,8 @@
       "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
       "caskName": "capo",
-      "fallbackVersion": "0.1.0",
-      "fallbackSizeLabel": "1.6 MB",
+      "fallbackVersion": "0.1.6",
+      "fallbackSizeLabel": "3.2 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/capo-releases/releases/latest/download/latest.json",
@@ -72,12 +72,12 @@
       ],
       "category": "system",
       "trustTier": "official",
-      "license": "Free · Pure Rust",
-      "rustStack": "Rust · FinderSync · OOXML",
+      "license": "Free",
+      "rustStack": "Rust · AppKit · Objective-C Finder Sync · OOXML",
       "bundleId": "dev.meno.app",
       "appBundleName": "Meno.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "右键新建 · 零常驻",
       "categoryEn": "Finder New File · Zero Resident",
       "taglineZh": "在访达右键一键新建任意文件，主程序零常驻",
@@ -93,16 +93,15 @@
       "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
       "caskName": "meno",
-      "fallbackVersion": "0.1.1",
-      "fallbackSizeLabel": "1.8 MB",
+      "fallbackVersion": "0.3.2",
+      "fallbackSizeLabel": "3.1 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/meno-releases/releases/latest/download/latest.json",
         "signingPrefix": "meno-update-v1",
         "ed25519PublicKey": "346d532255134971cfeb029dff5635aa0b4bd296fff818027d9f0bb21cd1fdd6",
         "allowedDownloadPrefixes": [
-          "https://github.com/MistRipple/meno-releases/releases/download/",
-          "https://dl.qulangya.com/meno/"
+          "https://github.com/MistRipple/meno-releases/releases/download/"
         ]
       },
       "residualPaths": [
@@ -162,7 +161,7 @@
       "bundleId": "dev.pano.launcher",
       "appBundleName": "Pano.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "经典启动台 · 液态玻璃",
       "categoryEn": "Classic Launchpad · Liquid Glass",
       "taglineZh": "把优雅的经典启动台，用纯 Rust 带回 macOS",
@@ -178,16 +177,15 @@
       "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
       "caskName": "pano",
-      "fallbackVersion": "0.1.7",
-      "fallbackSizeLabel": "2.8 MB",
+      "fallbackVersion": "0.1.15",
+      "fallbackSizeLabel": "3.2 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/pano-releases/releases/latest/download/latest.json",
         "signingPrefix": "pano-update-v1",
         "ed25519PublicKey": "d84223bcc28431385fad1c1f972be048f150e8a2033591b09515a7b9fcdada92",
         "allowedDownloadPrefixes": [
-          "https://github.com/MistRipple/pano-releases/releases/download/",
-          "https://dl.qulangya.com/pano/"
+          "https://github.com/MistRipple/pano-releases/releases/download/"
         ]
       },
       "residualPaths": [
@@ -246,7 +244,7 @@
       "bundleId": "dev.reko.app",
       "appBundleName": "Reko.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "剪贴板历史 · Vision OCR",
       "categoryEn": "Clipboard History · Vision OCR",
       "taglineZh": "纯 Rust 原生 macOS 剪贴板历史与离线 Vision OCR 瞬时召回工具",
@@ -262,20 +260,16 @@
       "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
       "caskName": "reko",
-      "fallbackVersion": "0.1.1",
-      "fallbackSizeLabel": "—",
+      "fallbackVersion": "0.1.2",
+      "fallbackSizeLabel": "2.8 MB",
       "install": {
-        "mode": "github-releases",
-        "githubRepo": "MistRipple/reko-releases",
-        "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$",
-        "resolved": {
-          "version": "0.1.1",
-          "downloadUrl": "https://github.com/MistRipple/reko-releases/releases/download/v0.1.1/Reko-v0.1.1-arm64.dmg",
-          "sha256": "947caec9439a883f798686168df7bb683a907a78c2b127824ff08df89fa6a847",
-          "sizeBytes": 2262106,
-          "notes": "Reko v0.1.1：启用 MistRipple 专属自签名代码签名证书，后续版本更新可保持辅助功能（自动粘贴）等 macOS 系统权限不丢失。",
-          "syncedAt": "2026-12-12T12:48:15Z"
-        }
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/reko-releases/releases/latest/download/latest.json",
+        "signingPrefix": "reko-update-v1",
+        "ed25519PublicKey": "ab3055116a0a274b6aa5d8a02ade00521c404e5dc34fef6501cafee87183a56b",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/reko-releases/releases/download/"
+        ]
       },
       "residualPaths": [
         "Library/Application Support/Reko",
@@ -309,7 +303,7 @@
       "bundleId": "dev.tido.app",
       "appBundleName": "Tido.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "磁盘分析 · 安全清理",
       "categoryEn": "Disk Analyzer · Safe Cleanup",
       "taglineZh": "纯粹 Rust 编写的轻量级 macOS 原生磁盘空间分析与安全清理工具",
@@ -325,8 +319,8 @@
       "releasesUrl": "https://github.com/MistRipple/tido-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/tido-releases/issues/new/choose",
       "caskName": "tido",
-      "fallbackVersion": "1.0.0",
-      "fallbackSizeLabel": "2.3 MB",
+      "fallbackVersion": "1.0.1",
+      "fallbackSizeLabel": "2.6 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/tido-releases/releases/latest/download/latest.json",
@@ -367,7 +361,7 @@
       "bundleId": "dev.velo.viewer",
       "appBundleName": "Velo.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "极速看图 · 常规视频",
       "categoryEn": "Photo & Video Viewer",
       "taglineZh": "双击一张图，方向键丝滑翻阅整目录",
@@ -383,16 +377,15 @@
       "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
       "caskName": "velo",
-      "fallbackVersion": "0.1.4",
-      "fallbackSizeLabel": "2.4 MB",
+      "fallbackVersion": "0.1.8",
+      "fallbackSizeLabel": "2.7 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/velo-releases/releases/latest/download/latest.json",
         "signingPrefix": "velo-update-v1",
         "ed25519PublicKey": "b1686d7d4e141115fc9670b5276a2d751e71f2829a80cdf1a1b381ba7d59e272",
         "allowedDownloadPrefixes": [
-          "https://github.com/MistRipple/velo-releases/releases/download/",
-          "https://dl.qulangya.com/velo/"
+          "https://github.com/MistRipple/velo-releases/releases/download/"
         ]
       },
       "residualPaths": [
@@ -468,18 +461,18 @@
       ],
       "category": "system",
       "trustTier": "official",
-      "license": "Free · Pure Rust",
-      "rustStack": "Rust · AppKit · FinderSync · AES-256",
+      "license": "Free",
+      "rustStack": "Rust · AppKit · Objective-C Finder Sync · UnRAR (C++)",
       "bundleId": "dev.zipo.app",
       "appBundleName": "Zipo.app",
       "minMacOS": "13.0",
-      "arch": "arm64",
+      "arch": "universal",
       "categoryZh": "归档预览 · AES-256 加密压缩",
       "categoryEn": "Archive Preview · AES-256 Compression",
-      "taglineZh": "原生极简纯 Rust macOS 归档预览、智能解压与 AES-256 加密压缩工具",
-      "taglineEn": "Native macOS archive previewer, smart extractor & AES-256 compressor in pure Rust",
+      "taglineZh": "原生极简Rust macOS 归档预览、智能解压与 AES-256 加密压缩工具",
+      "taglineEn": "Native macOS archive previewer, smart extractor & AES-256 compressor in Rust",
       "summaryZh": "支持 ZIP / 7z（AES-256 + 加密文件名）/ TAR 全系与 RAR4/RAR5 不解压预览、部分提取、智能防套娃解压、Windows 中文乱码自动修复，以及独立沙盒访达右键扩展。",
-      "summaryEn": "Zero-C-dependency ZIP/7z (AES-256 + header encryption), TAR family & RAR4/RAR5 preview, selective extract, anti-nesting smart unpack, CJK filename repair, and sandboxed FinderSync menu.",
+      "summaryEn": "ZIP/7z (AES-256 + header encryption), TAR family & RAR4/RAR5 preview, selective extract, anti-nesting smart unpack, CJK filename repair, and sandboxed FinderSync menu.",
       "residencyZh": "主程序零常驻（关窗即退）",
       "residencyEn": "Zero resident main app (quits on close)",
       "accentHex": "#F59E0B",
@@ -489,20 +482,16 @@
       "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
       "caskName": "zipo",
-      "fallbackVersion": "0.1.0",
-      "fallbackSizeLabel": "3.1 MB",
+      "fallbackVersion": "0.1.1",
+      "fallbackSizeLabel": "5.2 MB",
       "install": {
-        "mode": "github-releases",
-        "githubRepo": "MistRipple/zipo-releases",
-        "assetRegex": "(?i)(arm64|aarch64|universal).*\\.zip$",
-        "resolved": {
-          "version": "0.1.0",
-          "downloadUrl": "https://github.com/MistRipple/zipo-releases/releases/download/v0.1.0/Zipo-v0.1.0-arm64.zip",
-          "sha256": "dc64a6b7d6938941a34381ef9de8d04f815d36bc68e68ac0831a5e3d8f937488",
-          "sizeBytes": 3198147,
-          "notes": "Zipo v0.1.0 首个正式版本发布：\n- 纯 Rust 零 C 依赖引擎：原生创建、不解压预览与解压 ZIP（AES-256）、7z（AES-256 + 加密文件名隐藏目录）及 TAR / TAR.GZ / TAR.ZST / TAR.XZ / TAR.BZ2\n- 支持 RAR4 / RAR5 只读预览与密码解压，及单文件 .gz/.xz/.bz2/.zst\n- 智能防套娃解压、包内搜索、单击选中部分提取、双击单文件即时预览、Windows GBK/Big5/Shift-JIS 中文乱码自动修复与 Zip Slip 安全防护\n- 独立沙盒访达右键扩展（ZipoFinderSync.appex，dev.zipo.app.finder-sync），与其他访达扩展完全隔离\n- 使用 MistRipple 专属自签名代码签名证书（覆盖更新不丢系统权限），内置 Ed25519 签名应用内自动更新",
-          "syncedAt": "2026-12-12T12:48:19Z"
-        }
+        "mode": "ed25519-manifest",
+        "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
+        "signingPrefix": "zipo-update-v1",
+        "ed25519PublicKey": "5cfae6473dcf8c2749368df4bac1671d25bd5dc713369a0d8993106eec270e01",
+        "allowedDownloadPrefixes": [
+          "https://github.com/MistRipple/zipo-releases/releases/download/"
+        ]
       },
       "residualPaths": [
         "Library/Application Support/Zipo",

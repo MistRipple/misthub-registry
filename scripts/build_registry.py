@@ -9,6 +9,8 @@ Supports 3 install modes:
                          GitHub Release asset, computes real SHA-256 & sizeBytes into registry.json.
   3. verified-archive  - Direct HTTPS .zip/.dmg URL pinned by SHA-256.
 """
+from __future__ import annotations
+
 import argparse
 import base64
 import datetime
@@ -579,7 +581,7 @@ def extract_icon_from_latest_release_zip(owner_repo: str, app_id: str) -> str | 
         url = str(asset.get("browser_download_url", ""))
         if name.endswith(".zip") and url.startswith("https://"):
             zip_url = url
-            if "arm64" in name or "universal" in name:
+            if "universal" in name:
                 break
     if not zip_url:
         return None
@@ -643,6 +645,55 @@ def load_previous_cache() -> dict[str, dict]:
         return {}
 
 
+def asset_rank(name: str, arch: str) -> int:
+    """Reject an explicitly incompatible asset regardless of API listing order."""
+    labels = re.findall(
+        r"(?i)(?<![a-z0-9])(arm64|aarch64|x86[_-]64|x64|amd64|intel|universal2?)(?![a-z0-9])",
+        name.lower(),
+    )
+    cpu = set()
+    for label in labels:
+        if label.startswith("universal"):
+            cpu.add("universal")
+        elif label in {"arm64", "aarch64"}:
+            cpu.add("arm64")
+        else:
+            cpu.add("x86_64")
+    if len(cpu) > 1:
+        return -1
+    if arch in cpu:
+        return 2
+    if "universal" in cpu:
+        return 1
+    return -1 if cpu else 0
+
+
+def eligible_cache(app: dict, previous: dict) -> dict | None:
+    inst = app["install"]
+    old = previous.get("install", {})
+    if previous.get("arch") != app["arch"] or previous.get("bundleId") != app["bundleId"]:
+        return None
+    if any(old.get(key) != inst.get(key) for key in ("mode", "githubRepo", "assetRegex")):
+        return None
+    result = old.get("resolved")
+    if not isinstance(result, dict):
+        return None
+    url = result.get("downloadUrl")
+    if not isinstance(url, str) or not url.startswith(
+        f"https://github.com/{inst['githubRepo']}/releases/download/"
+    ):
+        return None
+    if (not isinstance(result.get("sha256"), str) or not HEX64_RE.fullmatch(result["sha256"])
+            or not result.get("version") or not isinstance(result.get("sizeBytes"), int)
+            or result["sizeBytes"] <= 0):
+        return None
+    name = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])
+    if (not name.lower().endswith((".zip", ".dmg")) or asset_rank(name, app["arch"]) < 0
+            or not re.search(inst["assetRegex"], name)):
+        return None
+    return result
+
+
 def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
     inst = app["install"]
     repo = inst["githubRepo"].strip()
@@ -653,37 +704,41 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
     if not version:
         raise RuntimeError(f"{repo}: latest release missing tag_name")
 
-    matched = None
+    candidates = []
     for asset in rel.get("assets", []):
         name = str(asset.get("name", ""))
         url = str(asset.get("browser_download_url", ""))
-        lower = name.lower()
-        if (lower.endswith(".dmg") or lower.endswith(".zip")) and regex.search(name):
-            matched = (name, url, int(asset.get("size", 0) or 0))
-            break
-
+        rank = asset_rank(name, app["arch"])
+        if (rank >= 0 and name.lower().endswith((".dmg", ".zip")) and regex.search(name)
+                and url.startswith(f"https://github.com/{repo}/releases/download/")):
+            candidates.append((rank, name.lower().endswith(".zip"), name, url,
+                               int(asset.get("size") or 0), int(asset.get("id") or 0)))
+    matched = max(candidates)[2:] if candidates else None
     if not matched:
         raise RuntimeError(f"{repo} ({tag}): no .dmg/.zip asset matched regex {inst['assetRegex']!r}")
 
-    _, dl_url, api_size = matched
+    _, dl_url, api_size, asset_id = matched
     notes = str(rel.get("body", "") or "").strip()[:1500]
 
-    # Reuse previously computed SHA-256 if version & download URL did not change
+    # A replaced asset can reuse a tag, file name and URL. Bind the cache to the actual upload.
     if (
         prev_resolved
         and prev_resolved.get("version") == version
         and prev_resolved.get("downloadUrl") == dl_url
-        and isinstance(prev_resolved.get("sha256"), str)
-        and HEX64_RE.match(prev_resolved["sha256"])
+        and asset_id > 0 and prev_resolved.get("assetId") == asset_id
+        and api_size > 0 and prev_resolved.get("sizeBytes") == api_size
     ):
         sha = prev_resolved["sha256"]
-        size_bytes = prev_resolved.get("sizeBytes") or api_size
+        size_bytes = api_size
     else:
         print(f"  -> Hashing & verifying Bundle ID for {app['id']} v{version} from {dl_url}...")
         sha, size_bytes = download_and_sha256(dl_url, expected_bundle_id=app.get("bundleId"))
 
+    if api_size and api_size != size_bytes:
+        raise RuntimeError(f"{repo}: release size changed while fetching {dl_url}")
     return {
         "version": version,
+        "assetId": asset_id,
         "downloadUrl": dl_url,
         "sha256": sha,
         "sizeBytes": size_bytes,
@@ -767,8 +822,7 @@ def main() -> None:
     prev_cache = load_previous_cache()
     for app in apps:
         prev_item = prev_cache.get(app["id"], {})
-        prev_inst = prev_item.get("install", {}) if isinstance(prev_item, dict) else {}
-        prev_resolved = prev_inst.get("resolved") if isinstance(prev_inst.get("resolved"), dict) else None
+        prev_resolved = eligible_cache(app, prev_item) if app["install"]["mode"] == "github-releases" else None
 
         inst = app["install"]
         if inst.get("mode") == "github-releases":
@@ -779,10 +833,13 @@ def main() -> None:
                     app["fallbackVersion"] = resolved["version"]
                 except Exception as exc:
                     print(f"WARN: sync failed for {app['id']}: {exc}", file=sys.stderr)
-                    if prev_resolved:
-                        inst["resolved"] = prev_resolved
+                    if not prev_resolved:
+                        raise
+                    inst["resolved"] = prev_resolved
             elif prev_resolved:
                 inst["resolved"] = prev_resolved
+            else:
+                fail(f"{app['id']}: no matching archive in cache. Run with --sync-releases.")
 
         # Sync GitHub stats (stars & total downloads), README screenshots, and auto-discovered icon
         owner_repo = extract_github_owner_repo(app.get("repoUrl", ""))

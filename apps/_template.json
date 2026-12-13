@@ -10,7 +10,7 @@
   "bundleId": "dev.example.yourapp",
   "appBundleName": "YourApp.app",
   "minMacOS": "13.0",
-  "arch": "arm64",
+  "arch": "universal",
   "categoryZh": "编程开发",
   "categoryEn": "Developer Tool",
   "taglineZh": "一句话介绍你的纯 Rust macOS 原生工具",
@@ -31,7 +31,7 @@
   "install": {
     "mode": "github-releases",
     "githubRepo": "your-org/your-app",
-    "assetRegex": "(?i)(arm64|aarch64|universal).*\\.(dmg|zip)$"
+    "assetRegex": "(?i)universal.*\\.(dmg|zip)$"
   },
   "residualPaths": [
     "Library/Application Support/YourApp",

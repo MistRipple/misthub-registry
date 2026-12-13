@@ -2,7 +2,9 @@
   "id": "capo",
   "name": "Capo",
   "author": "MistRipple",
-  "maintainers": ["MistRipple"],
+  "maintainers": [
+    "MistRipple"
+  ],
   "category": "media",
   "trustTier": "official",
   "license": "Free · Pure Rust",
@@ -10,7 +12,7 @@
   "bundleId": "dev.capo.app",
   "appBundleName": "Capo.app",
   "minMacOS": "13.0",
-  "arch": "arm64",
+  "arch": "universal",
   "categoryZh": "截图贴图 · 滚动长截图 · 录屏",
   "categoryEn": "Screenshot · Pin · Scroll · Recorder",
   "taglineZh": "纯 Rust 打造的 macOS 原生截图、贴图、长截图与录屏套件",
@@ -26,8 +28,8 @@
   "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
   "caskName": "capo",
-  "fallbackVersion": "0.1.0",
-  "fallbackSizeLabel": "1.6 MB",
+  "fallbackVersion": "0.1.6",
+  "fallbackSizeLabel": "3.2 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/capo-releases/releases/latest/download/latest.json",

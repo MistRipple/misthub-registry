@@ -2,7 +2,9 @@
   "id": "pano",
   "name": "Pano",
   "author": "MistRipple",
-  "maintainers": ["MistRipple"],
+  "maintainers": [
+    "MistRipple"
+  ],
   "category": "system",
   "trustTier": "official",
   "license": "Free · Pure Rust",
@@ -10,7 +12,7 @@
   "bundleId": "dev.pano.launcher",
   "appBundleName": "Pano.app",
   "minMacOS": "13.0",
-  "arch": "arm64",
+  "arch": "universal",
   "categoryZh": "经典启动台 · 液态玻璃",
   "categoryEn": "Classic Launchpad · Liquid Glass",
   "taglineZh": "把优雅的经典启动台，用纯 Rust 带回 macOS",
@@ -26,16 +28,15 @@
   "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
   "caskName": "pano",
-  "fallbackVersion": "0.1.7",
-  "fallbackSizeLabel": "2.8 MB",
+  "fallbackVersion": "0.1.15",
+  "fallbackSizeLabel": "3.2 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/pano-releases/releases/latest/download/latest.json",
     "signingPrefix": "pano-update-v1",
     "ed25519PublicKey": "d84223bcc28431385fad1c1f972be048f150e8a2033591b09515a7b9fcdada92",
     "allowedDownloadPrefixes": [
-      "https://github.com/MistRipple/pano-releases/releases/download/",
-      "https://dl.qulangya.com/pano/"
+      "https://github.com/MistRipple/pano-releases/releases/download/"
     ]
   },
   "residualPaths": [

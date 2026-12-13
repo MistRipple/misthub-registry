@@ -2,7 +2,9 @@
   "id": "velo",
   "name": "Velo",
   "author": "MistRipple",
-  "maintainers": ["MistRipple"],
+  "maintainers": [
+    "MistRipple"
+  ],
   "category": "media",
   "trustTier": "official",
   "license": "Free · Pure Rust",
@@ -10,7 +12,7 @@
   "bundleId": "dev.velo.viewer",
   "appBundleName": "Velo.app",
   "minMacOS": "13.0",
-  "arch": "arm64",
+  "arch": "universal",
   "categoryZh": "极速看图 · 常规视频",
   "categoryEn": "Photo & Video Viewer",
   "taglineZh": "双击一张图，方向键丝滑翻阅整目录",
@@ -26,16 +28,15 @@
   "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
   "caskName": "velo",
-  "fallbackVersion": "0.1.4",
-  "fallbackSizeLabel": "2.4 MB",
+  "fallbackVersion": "0.1.8",
+  "fallbackSizeLabel": "2.7 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/velo-releases/releases/latest/download/latest.json",
     "signingPrefix": "velo-update-v1",
     "ed25519PublicKey": "b1686d7d4e141115fc9670b5276a2d751e71f2829a80cdf1a1b381ba7d59e272",
     "allowedDownloadPrefixes": [
-      "https://github.com/MistRipple/velo-releases/releases/download/",
-      "https://dl.qulangya.com/velo/"
+      "https://github.com/MistRipple/velo-releases/releases/download/"
     ]
   },
   "residualPaths": [
