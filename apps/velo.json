@@ -28,7 +28,7 @@
   "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
   "caskName": "velo",
-  "fallbackVersion": "0.1.8",
+  "fallbackVersion": "0.1.9",
   "fallbackSizeLabel": "2.7 MB",
   "install": {
     "mode": "ed25519-manifest",

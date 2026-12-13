@@ -28,7 +28,7 @@
   "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
   "caskName": "zipo",
-  "fallbackVersion": "0.1.1",
+  "fallbackVersion": "0.1.2",
   "fallbackSizeLabel": "5.2 MB",
   "install": {
     "mode": "ed25519-manifest",
