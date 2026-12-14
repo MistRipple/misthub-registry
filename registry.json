@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-14T10:55:45Z",
+  "updatedAt": "2026-12-14T13:42:26Z",
   "apps": [
     {
       "id": "capo",
@@ -33,7 +33,7 @@
       "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
       "caskName": "capo",
-      "fallbackVersion": "0.1.9",
+      "fallbackVersion": "0.1.10",
       "fallbackSizeLabel": "3.2 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -221,7 +221,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 165
+        "downloads": 171
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 101
+        "downloads": 102
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 51
+        "downloads": 52
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -527,7 +527,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 62
+        "downloads": 65
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
