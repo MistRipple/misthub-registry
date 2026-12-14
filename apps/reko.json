@@ -28,7 +28,7 @@
   "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
   "caskName": "reko",
-  "fallbackVersion": "0.1.4",
+  "fallbackVersion": "0.1.5",
   "fallbackSizeLabel": "2.9 MB",
   "install": {
     "mode": "ed25519-manifest",

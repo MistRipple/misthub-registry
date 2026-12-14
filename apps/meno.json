@@ -28,7 +28,7 @@
   "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
   "caskName": "meno",
-  "fallbackVersion": "0.3.3",
+  "fallbackVersion": "0.3.4",
   "fallbackSizeLabel": "3.1 MB",
   "install": {
     "mode": "ed25519-manifest",

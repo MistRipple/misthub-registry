@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-14T05:46:58Z",
+  "updatedAt": "2026-12-14T08:58:27Z",
   "apps": [
     {
       "id": "capo",
@@ -33,7 +33,7 @@
       "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
       "caskName": "capo",
-      "fallbackVersion": "0.1.8",
+      "fallbackVersion": "0.1.9",
       "fallbackSizeLabel": "3.2 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -93,7 +93,7 @@
       "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
       "caskName": "meno",
-      "fallbackVersion": "0.3.3",
+      "fallbackVersion": "0.3.4",
       "fallbackSizeLabel": "3.1 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -177,7 +177,7 @@
       "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
       "caskName": "pano",
-      "fallbackVersion": "0.1.17",
+      "fallbackVersion": "0.1.18",
       "fallbackSizeLabel": "3.2 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -260,7 +260,7 @@
       "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
       "caskName": "reko",
-      "fallbackVersion": "0.1.4",
+      "fallbackVersion": "0.1.5",
       "fallbackSizeLabel": "2.9 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -319,7 +319,7 @@
       "releasesUrl": "https://github.com/MistRipple/tido-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/tido-releases/issues/new/choose",
       "caskName": "tido",
-      "fallbackVersion": "1.0.2",
+      "fallbackVersion": "1.0.3",
       "fallbackSizeLabel": "2.6 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -377,7 +377,7 @@
       "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
       "caskName": "velo",
-      "fallbackVersion": "0.1.9",
+      "fallbackVersion": "0.1.10",
       "fallbackSizeLabel": "2.7 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -482,8 +482,8 @@
       "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
       "caskName": "zipo",
-      "fallbackVersion": "0.1.2",
-      "fallbackSizeLabel": "5.2 MB",
+      "fallbackVersion": "0.1.3",
+      "fallbackSizeLabel": "5.3 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/zipo-releases/releases/latest/download/latest.json",
