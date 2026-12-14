@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-14T05:36:00Z",
+  "updatedAt": "2026-12-14T05:46:58Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 3,
-        "downloads": 89
+        "downloads": 90
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -138,7 +138,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 132
+        "downloads": 138
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 79
+        "downloads": 81
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 37
+        "downloads": 40
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -443,7 +443,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 98
+        "downloads": 100
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -527,7 +527,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 48
+        "downloads": 51
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
