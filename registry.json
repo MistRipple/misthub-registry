@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-15T13:11:32Z",
+  "updatedAt": "2026-12-15T13:12:31Z",
   "apps": [
     {
       "id": "capo",
@@ -53,8 +53,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 3,
-        "downloads": 126
+        "stars": 4,
+        "downloads": 139
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -138,7 +138,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 154
+        "downloads": 155
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -221,7 +221,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 175
+        "downloads": 178
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -278,8 +278,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 1,
-        "downloads": 109
+        "stars": 2,
+        "downloads": 112
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 57
+        "downloads": 58
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -443,7 +443,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 110
+        "downloads": 111
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -527,7 +527,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 72
+        "downloads": 74
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
