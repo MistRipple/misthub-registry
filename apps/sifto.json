@@ -1,0 +1,47 @@
+{
+  "id": "sifto",
+  "name": "Sifto",
+  "author": "MistRipple",
+  "maintainers": [
+    "MistRipple"
+  ],
+  "category": "system",
+  "trustTier": "official",
+  "license": "Free · Pure Rust",
+  "rustStack": "Rust · AppKit · mmap · LZ4 · FSEvents",
+  "bundleId": "dev.sifto.app",
+  "appBundleName": "Sifto.app",
+  "minMacOS": "13.0",
+  "arch": "universal",
+  "categoryZh": "全盘搜索 · 极速索引",
+  "categoryEn": "Instant File Search · Local Index",
+  "taglineZh": "纯粹 Rust 编写的轻量级 macOS 原生全盘极速文件名搜索工具",
+  "taglineEn": "Native macOS instant file search engine in pure Rust",
+  "summaryZh": "基于只读内存映射列式快照（v2）、LZ4 分块压缩与 FSEvents 有界增量同步，支持毫秒级全盘检索、中文拼音首字母与全拼匹配、路径/大小/时间/正则组合筛选、外接离线卷检索与详情预览。",
+  "summaryEn": "Pure-Rust native AppKit instant file search powered by memory-mapped columnar snapshots, LZ4 block compression, and bounded FSEvents incremental sync with Pinyin matching, rich filters, offline external volume search, and Quick Look inspection.",
+  "residencyZh": "菜单栏轻常驻（关窗释放视图与缓存）",
+  "residencyEn": "Lightweight menu bar resident (releases views on window close)",
+  "accentHex": "#0A84FF",
+  "iconUrl": "",
+  "homepageUrl": "https://github.com/MistRipple/sifto-releases",
+  "repoUrl": "https://github.com/MistRipple/sifto-releases",
+  "releasesUrl": "https://github.com/MistRipple/sifto-releases/releases/latest",
+  "issuesUrl": "https://github.com/MistRipple/sifto-releases/issues/new/choose",
+  "caskName": "sifto",
+  "fallbackVersion": "0.1.0",
+  "fallbackSizeLabel": "4.3 MB",
+  "install": {
+    "mode": "ed25519-manifest",
+    "manifestUrl": "https://github.com/MistRipple/sifto-releases/releases/latest/download/latest.json",
+    "signingPrefix": "sifto-update-v1",
+    "ed25519PublicKey": "95baa858c5f776de3583c3257b6edc6192d48b5f3d3bbefff3a2a1065d9e86a2",
+    "allowedDownloadPrefixes": [
+      "https://github.com/MistRipple/sifto-releases/releases/download/"
+    ]
+  },
+  "residualPaths": [
+    "Library/Application Support/Sifto",
+    "Library/Caches/dev.sifto.app",
+    "Library/Preferences/dev.sifto.app.plist"
+  ]
+}
