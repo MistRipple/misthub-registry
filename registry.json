@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-17T10:01:39Z",
+  "updatedAt": "2026-12-17T10:02:04Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 4,
-        "downloads": 152
+        "downloads": 153
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -138,7 +138,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 157
+        "downloads": 158
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -221,7 +221,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 180
+        "downloads": 181
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 127
+        "downloads": 130
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -313,7 +313,7 @@
       "residencyZh": "菜单栏轻常驻（关窗释放视图与缓存）",
       "residencyEn": "Lightweight menu bar resident (releases views on window close)",
       "accentHex": "#0A84FF",
-      "iconUrl": "",
+      "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/sifto.png",
       "homepageUrl": "https://github.com/MistRipple/sifto-releases",
       "repoUrl": "https://github.com/MistRipple/sifto-releases",
       "releasesUrl": "https://github.com/MistRipple/sifto-releases/releases/latest",
@@ -336,7 +336,17 @@
         "Library/Preferences/dev.sifto.app.plist"
       ],
       "auditedScripts": [],
-      "screenshots": []
+      "githubStats": {
+        "stars": 0,
+        "downloads": 0
+      },
+      "screenshots": [
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/02-filter-syntax-dark.png",
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/03-inspector-english-light.png",
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/04-settings-volumes-dark.png",
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/benchmarks/01-resource-comparison.png"
+      ]
     },
     {
       "id": "tido",
@@ -387,7 +397,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 63
+        "downloads": 66
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -492,7 +502,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 114
+        "downloads": 116
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -576,7 +586,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 80
+        "downloads": 84
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
