@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-17T10:02:04Z",
+  "updatedAt": "2026-12-17T10:50:34Z",
   "apps": [
     {
       "id": "capo",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 130
+        "downloads": 131
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,14 +338,14 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 0
+        "downloads": 5
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/02-filter-syntax-dark.png",
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/03-inspector-english-light.png",
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/04-settings-volumes-dark.png",
-        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/benchmarks/01-resource-comparison.png"
+        "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/benchmarks/01-resource-lifecycle.png"
       ]
     },
     {
@@ -397,7 +397,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 66
+        "downloads": 67
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -586,7 +586,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 84
+        "downloads": 85
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
