@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-18T21:24:02Z",
+  "updatedAt": "2026-12-19T02:56:36Z",
   "apps": [
     {
       "id": "capo",
@@ -138,7 +138,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 165
+        "downloads": 166
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -221,7 +221,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 190
+        "downloads": 191
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 145
+        "downloads": 146
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 0,
-        "downloads": 28
+        "downloads": 29
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
@@ -397,7 +397,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 82
+        "downloads": 83
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -586,7 +586,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 99
+        "downloads": 100
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
