@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-22T22:36:36Z",
+  "updatedAt": "2026-12-23T03:53:45Z",
   "apps": [
     {
       "id": "capo",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 183
+        "downloads": 184
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 56
+        "downloads": 58
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
@@ -397,7 +397,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 113
+        "downloads": 114
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
@@ -586,7 +586,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 131
+        "downloads": 132
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
