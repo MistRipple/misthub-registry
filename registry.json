@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-28T17:03:08Z",
+  "updatedAt": "2026-12-28T17:04:46Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 4,
-        "downloads": 213
+        "downloads": 215
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/capo-releases/main/assets/screenshots/01-smart-snap-loupe.png",
@@ -138,7 +138,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 220
+        "downloads": 224
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/meno-releases/main/screenshots/01-finder-context-menu.jpg",
@@ -221,13 +221,13 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 247
+        "downloads": 251
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/01-launchpad-overview.jpg",
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/02-liquid-glass-folder.jpg",
         "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/03-instant-search.jpg",
-        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/04-settings-and-hotcorner.jpg"
+        "https://raw.githubusercontent.com/MistRipple/pano-releases/main/screenshots/04-settings-background-blur.png"
       ]
     },
     {
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 225
+        "downloads": 232
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 98
+        "downloads": 105
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
@@ -397,13 +397,14 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 164
+        "downloads": 170
       },
       "screenshots": [
-        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-smart-clean.png",
-        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/02-space-treemap.png",
-        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/03-duplicates-dark.png",
-        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/04-settings-protected.png"
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-clean-liquid-glass.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/02-space-sunburst.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/03-brew-manager.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/04-monitor-timeline.png",
+        "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/05-settings-menubar.png"
       ]
     },
     {
@@ -502,7 +503,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 168
+        "downloads": 172
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/velo-releases/main/screenshots/01-photo-viewer.jpg",
@@ -586,7 +587,7 @@
       ],
       "githubStats": {
         "stars": 4,
-        "downloads": 181
+        "downloads": 187
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
