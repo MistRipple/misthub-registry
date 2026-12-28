@@ -28,8 +28,8 @@
   "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
   "caskName": "reko",
-  "fallbackVersion": "0.1.6",
-  "fallbackSizeLabel": "2.9 MB",
+  "fallbackVersion": "0.1.8",
+  "fallbackSizeLabel": "3.3 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/reko-releases/releases/latest/download/latest.json",

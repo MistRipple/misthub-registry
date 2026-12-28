@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-28T15:00:07Z",
+  "updatedAt": "2026-12-28T17:03:08Z",
   "apps": [
     {
       "id": "capo",
@@ -33,8 +33,8 @@
       "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
       "caskName": "capo",
-      "fallbackVersion": "0.1.13",
-      "fallbackSizeLabel": "3.2 MB",
+      "fallbackVersion": "0.1.14",
+      "fallbackSizeLabel": "3.8 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/capo-releases/releases/latest/download/latest.json",
@@ -93,8 +93,8 @@
       "releasesUrl": "https://github.com/MistRipple/meno-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/meno-releases/issues/new/choose",
       "caskName": "meno",
-      "fallbackVersion": "0.3.4",
-      "fallbackSizeLabel": "3.1 MB",
+      "fallbackVersion": "0.3.5",
+      "fallbackSizeLabel": "3.3 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/meno-releases/releases/latest/download/latest.json",
@@ -177,8 +177,8 @@
       "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
       "caskName": "pano",
-      "fallbackVersion": "0.1.19",
-      "fallbackSizeLabel": "3.2 MB",
+      "fallbackVersion": "0.1.20",
+      "fallbackSizeLabel": "3.5 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/pano-releases/releases/latest/download/latest.json",
@@ -260,8 +260,8 @@
       "releasesUrl": "https://github.com/MistRipple/reko-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/reko-releases/issues/new/choose",
       "caskName": "reko",
-      "fallbackVersion": "0.1.6",
-      "fallbackSizeLabel": "2.9 MB",
+      "fallbackVersion": "0.1.8",
+      "fallbackSizeLabel": "3.3 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/reko-releases/releases/latest/download/latest.json",
@@ -319,8 +319,8 @@
       "releasesUrl": "https://github.com/MistRipple/sifto-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/sifto-releases/issues/new/choose",
       "caskName": "sifto",
-      "fallbackVersion": "0.1.0",
-      "fallbackSizeLabel": "4.3 MB",
+      "fallbackVersion": "0.1.1",
+      "fallbackSizeLabel": "4.4 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/sifto-releases/releases/latest/download/latest.json",
@@ -378,8 +378,8 @@
       "releasesUrl": "https://github.com/MistRipple/tido-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/tido-releases/issues/new/choose",
       "caskName": "tido",
-      "fallbackVersion": "1.0.3",
-      "fallbackSizeLabel": "2.6 MB",
+      "fallbackVersion": "1.1.0",
+      "fallbackSizeLabel": "4.8 MB",
       "install": {
         "mode": "ed25519-manifest",
         "manifestUrl": "https://github.com/MistRipple/tido-releases/releases/latest/download/latest.json",
@@ -436,7 +436,7 @@
       "releasesUrl": "https://github.com/MistRipple/velo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/velo-releases/issues/new/choose",
       "caskName": "velo",
-      "fallbackVersion": "0.1.10",
+      "fallbackVersion": "0.1.11",
       "fallbackSizeLabel": "2.7 MB",
       "install": {
         "mode": "ed25519-manifest",
@@ -541,7 +541,7 @@
       "releasesUrl": "https://github.com/MistRipple/zipo-releases/releases/latest",
       "issuesUrl": "https://github.com/MistRipple/zipo-releases/issues/new/choose",
       "caskName": "zipo",
-      "fallbackVersion": "0.1.3",
+      "fallbackVersion": "0.1.4",
       "fallbackSizeLabel": "5.3 MB",
       "install": {
         "mode": "ed25519-manifest",

@@ -28,8 +28,8 @@
   "releasesUrl": "https://github.com/MistRipple/capo-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/capo-releases/issues/new/choose",
   "caskName": "capo",
-  "fallbackVersion": "0.1.13",
-  "fallbackSizeLabel": "3.2 MB",
+  "fallbackVersion": "0.1.14",
+  "fallbackSizeLabel": "3.8 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/capo-releases/releases/latest/download/latest.json",
