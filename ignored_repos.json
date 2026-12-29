@@ -1,0 +1,4 @@
+{
+  "notes": "Repositories excluded from automated MistHub discovery (non-desktop tools, rejected candidates, or incompatible packaging). Entries are lowercase 'owner/repo'. Note: closing an auto-discover PR without merging also automatically suppresses re-proposing that repository.",
+  "ignoredRepos": []
+}

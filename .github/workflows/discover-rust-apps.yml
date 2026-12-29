@@ -1,0 +1,70 @@
+name: Daily Discover Popular Rust macOS Apps
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC (09:00 Asia/Shanghai)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      min_stars:
+        description: 'Minimum GitHub stars threshold'
+        required: false
+        default: '1000'
+        type: string
+      max_candidates:
+        description: 'Maximum candidate PRs to open per run'
+        required: false
+        default: '3'
+        type: string
+      dry_run:
+        description: 'Inspect and log candidates without creating PRs'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discover-rust-apps
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run registry & discovery unit tests
+        run: |
+          python3 scripts/test_registry.py
+          python3 scripts/test_discover.py
+
+      - name: Configure git identity for discovery PRs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Discover popular Rust macOS tools & open review PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MIN_STARS="${{ inputs.min_stars || '1000' }}"
+          MAX_CANDIDATES="${{ inputs.max_candidates || '3' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/discover_rust_apps.py \
+              --min-stars "$MIN_STARS" \
+              --max-candidates "$MAX_CANDIDATES" \
+              --dry-run
+          else
+            python3 scripts/discover_rust_apps.py \
+              --min-stars "$MIN_STARS" \
+              --max-candidates "$MAX_CANDIDATES" \
+              --create-prs
+          fi
