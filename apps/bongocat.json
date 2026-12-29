@@ -1,0 +1,56 @@
+{
+  "id": "bongocat",
+  "name": "BongoCat",
+  "author": "ayangweb",
+  "maintainers": [
+    "mistripple"
+  ],
+  "category": "system",
+  "trustTier": "community",
+  "license": "Apache-2.0",
+  "rustStack": "Rust · Tauri",
+  "bundleId": "com.ayangweb.bongo-cat",
+  "appBundleName": "BongoCat.app",
+  "minMacOS": "12.0",
+  "arch": "multi",
+  "categoryZh": "系统工具",
+  "categoryEn": "System Utility",
+  "taglineZh": "开源 Rust 工具：🐱 BongoCat — A cross-platform interactive desktop pet that…",
+  "taglineEn": "🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 96%）。🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 96%). 🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#0D9488",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/bongocat.png",
+  "screenshots": [
+    "https://i0.hdslb.com/bfs/openplatform/56f72568579bb44284382fe1f9b9049a700282d3.png",
+    "https://i0.hdslb.com/bfs/openplatform/65129576aa3062f840d0640c060298c1d52b9be2.png",
+    "https://i0.hdslb.com/bfs/openplatform/09f56580397063e1819c4c2ed63d07dee12720e1.png",
+    "https://i0.hdslb.com/bfs/openplatform/d5ae8c5af6ae1d0a1f066705ee822d1287384cf6.png",
+    "https://i0.hdslb.com/bfs/openplatform/da55cc3ec1556580c91e59f589792866c998c7c6.png"
+  ],
+  "homepageUrl": "https://github.com/ayangweb/Awesome-BongoCat",
+  "repoUrl": "https://github.com/ayangweb/BongoCat",
+  "releasesUrl": "https://github.com/ayangweb/BongoCat/releases/latest",
+  "issuesUrl": "https://github.com/ayangweb/BongoCat/issues",
+  "caskName": "",
+  "fallbackVersion": "2.4.1",
+  "fallbackSizeLabel": "11 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "ayangweb/BongoCat",
+    "assetRegex": "(?i)(^BongoCat\\-.*\\-aarch64\\.dmg$|^BongoCat\\-.*\\-x64\\.dmg$)",
+    "assetRegexByArch": {
+      "arm64": "(?i)^BongoCat\\-.*\\-aarch64\\.dmg$",
+      "x86_64": "(?i)^BongoCat\\-.*\\-x64\\.dmg$"
+    }
+  },
+  "residualPaths": [
+    "Library/Application Support/com.ayangweb.bongo-cat",
+    "Library/Preferences/com.ayangweb.bongo-cat.plist",
+    "Library/Caches/com.ayangweb.bongo-cat",
+    "Library/Saved Application State/com.ayangweb.bongo-cat.savedState"
+  ],
+  "auditedScripts": []
+}
