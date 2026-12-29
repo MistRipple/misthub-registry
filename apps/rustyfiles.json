@@ -1,0 +1,47 @@
+{
+  "id": "rustyfiles",
+  "name": "RustyFiles",
+  "author": "Gelen Medya",
+  "maintainers": ["mistripple"],
+  "category": "system",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · GPUI · wgpu",
+  "bundleId": "com.rustyfiles.mac",
+  "appBundleName": "rustyfiles.app",
+  "minMacOS": "26.0",
+  "arch": "universal",
+  "categoryZh": "系统工具",
+  "categoryEn": "File Manager",
+  "taglineZh": "Rust + GPUI 打造的极速不卡顿多标签双栏文件管理器",
+  "taglineEn": "Fast pure-Rust GPUI file manager with tabs, dual panes & archive browsing",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。RustyFiles 采用 Rust 与 GPUI 硬件加速渲染，专注解决大目录卡顿痛点，支持多标签、双栏对照、极速搜索与压缩包直览。",
+  "summaryEn": "Community curated via official GitHub Releases. Built with Rust and GPUI for responsive, freeze-free file browsing with tabs, dual panes, instant filtering, and archive support.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#F97316",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/rustyfiles.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/gelenmedya/rustyfiles/main/docs/readme/cover.png",
+    "https://raw.githubusercontent.com/gelenmedya/rustyfiles/main/docs/readme/projects-light.png",
+    "https://raw.githubusercontent.com/gelenmedya/rustyfiles/main/docs/readme/grid.png"
+  ],
+  "homepageUrl": "https://rustyfiles.com",
+  "repoUrl": "https://github.com/gelenmedya/rustyfiles",
+  "releasesUrl": "https://github.com/gelenmedya/rustyfiles/releases/latest",
+  "issuesUrl": "https://github.com/gelenmedya/rustyfiles/issues",
+  "caskName": "",
+  "fallbackVersion": "1.3.5",
+  "fallbackSizeLabel": "21.9 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "gelenmedya/rustyfiles",
+    "assetRegex": "(?i)^rustyfiles-mac\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/com.rustyfiles.mac",
+    "Library/Preferences/com.rustyfiles.mac.plist",
+    "Library/Saved Application State/com.rustyfiles.mac.savedState"
+  ],
+  "auditedScripts": []
+}

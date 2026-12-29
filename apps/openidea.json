@@ -1,0 +1,48 @@
+{
+  "id": "openidea",
+  "name": "OpenIDEA",
+  "author": "l0ng-ai",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "Apache-2.0",
+  "rustStack": "Rust · Tauri · LSP",
+  "bundleId": "ai.l0ng.openidea",
+  "appBundleName": "OpenIDEA.app",
+  "minMacOS": "11.0",
+  "arch": "multi",
+  "categoryZh": "编程开发",
+  "categoryEn": "AI IDE",
+  "taglineZh": "Rust 驱动的开源 IDEA 风格多 Agent 并行编程 IDE",
+  "taglineEn": "Open-source Rust-powered IDEA-style IDE for parallel coding agents",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。OpenIDEA 以 Rust 重构代码索引、虚拟文件系统与 LSP/DAP 核心，还原熟悉的 IntelliJ IDEA 交互布局、快捷键与工具窗，并原生集成多 Coding Agent 并行工作区、Git 与数据库工具。",
+  "summaryEn": "Community curated via official GitHub Releases. Reimagines the IntelliJ IDEA layout and keymaps on a Rust core for fast indexing, LSP/DAP intelligence, Git, database tools, and parallel AI coding agents.",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#D94E1F",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/openidea.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/l0ng-ai/openidea/main/docs/images/ide-dark.webp",
+    "https://raw.githubusercontent.com/l0ng-ai/openidea/main/docs/images/remote-p2p/connect-p2p-dark.webp",
+    "https://raw.githubusercontent.com/l0ng-ai/openidea/main/docs/images/remote-p2p/connect-p2p-light.webp"
+  ],
+  "homepageUrl": "https://openidea.sh",
+  "repoUrl": "https://github.com/l0ng-ai/openidea",
+  "releasesUrl": "https://github.com/l0ng-ai/openidea/releases/latest",
+  "issuesUrl": "https://github.com/l0ng-ai/openidea/issues",
+  "caskName": "",
+  "fallbackVersion": "0.1.63",
+  "fallbackSizeLabel": "107 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "l0ng-ai/openidea",
+    "assetRegex": "(?i)^OpenIDEA_.*_(aarch64|x64)\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/ai.l0ng.openidea",
+    "Library/Preferences/ai.l0ng.openidea.plist",
+    "Library/Caches/ai.l0ng.openidea",
+    "Library/Saved Application State/ai.l0ng.openidea.savedState"
+  ],
+  "auditedScripts": []
+}

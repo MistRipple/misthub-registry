@@ -1,0 +1,42 @@
+{
+  "id": "zedis",
+  "name": "Zedis",
+  "author": "vicanso",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "Apache-2.0",
+  "rustStack": "Rust · GPUI · Metal",
+  "bundleId": "com.bigtree.zedis",
+  "appBundleName": "Zedis.app",
+  "minMacOS": "12.0",
+  "arch": "multi",
+  "categoryZh": "编程开发",
+  "categoryEn": "Redis Client",
+  "taglineZh": "Rust + GPUI 打造的百万级 Key 极速原生 Redis 桌面客户端",
+  "taglineEn": "Blazing-fast native Redis GUI built with pure Rust and GPUI",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Zedis 采用纯 Rust 与 GPUI 硬件加速渲染，专为高负载场景优化，支持虚拟滚动 SCAN 浏览百万级 Key 不卡顿、多数据结构编辑与内存占用分析。",
+  "summaryEn": "Community curated via official GitHub Releases. Built with Rust and GPUI for smooth virtual-scrolled SCAN across millions of Redis keys, typed value viewers, and memory inspection.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#1E293B",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/zedis.png",
+  "homepageUrl": "https://zedis.net/",
+  "repoUrl": "https://github.com/vicanso/zedis",
+  "releasesUrl": "https://github.com/vicanso/zedis/releases/latest",
+  "issuesUrl": "https://github.com/vicanso/zedis/issues",
+  "caskName": "",
+  "fallbackVersion": "0.21.0",
+  "fallbackSizeLabel": "20.0 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "vicanso/zedis",
+    "assetRegex": "(?i)^Zedis-(aarch64|x86_64)\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/com.bigtree.zedis",
+    "Library/Preferences/com.bigtree.zedis.plist",
+    "Library/Saved Application State/com.bigtree.zedis.savedState"
+  ],
+  "auditedScripts": []
+}

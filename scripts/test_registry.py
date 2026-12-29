@@ -23,6 +23,8 @@ class Releases(unittest.TestCase):
         self.assertLess(registry.asset_rank("Editor-aarch64.zip", "universal"), 0)
         self.assertLess(registry.asset_rank("Editor-arm64-x64.zip", "arm64"), 0)
         self.assertGreater(registry.asset_rank("Editor-universal2.zip", "x86_64"), 0)
+        self.assertGreater(registry.asset_rank("Sniffnet_macOS_AppleSilicon.dmg", "arm64"), 0)
+        self.assertLess(registry.asset_rank("Sniffnet_macOS_AppleSilicon.dmg", "x86_64"), 0)
 
     def test_cache_requires_matching_policy_and_download(self):
         def previous(entry):

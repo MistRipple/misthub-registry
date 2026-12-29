@@ -1,0 +1,41 @@
+{
+  "id": "rustdesk",
+  "name": "RustDesk",
+  "author": "RustDesk",
+  "maintainers": ["mistripple"],
+  "category": "system",
+  "trustTier": "community",
+  "license": "AGPL-3.0",
+  "rustStack": "Rust · Flutter",
+  "bundleId": "com.carriez.rustdesk",
+  "appBundleName": "RustDesk.app",
+  "minMacOS": "12.3",
+  "arch": "multi",
+  "categoryZh": "系统工具",
+  "categoryEn": "Remote Desktop",
+  "taglineZh": "开源可自托管的 Rust 跨平台高速远程桌面工具",
+  "taglineEn": "Open-source, self-hostable Rust remote desktop client",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。RustDesk 核心音视频编解码与网络传输采用 Rust 编写，开箱即用且支持完全自建中继服务器，端到端加密，是替代 TeamViewer / AnyDesk 的热门开源远程控制工具。",
+  "summaryEn": "Community curated via official GitHub Releases. Powered by a Rust core with end-to-end encryption, hardware-accelerated video streaming, and optional self-hosted relay servers.",
+  "residencyZh": "独立桌面 .app，支持按需连接或常驻被控",
+  "residencyEn": "Standalone desktop .app, on-demand or unattended access",
+  "accentHex": "#0284C7",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/rustdesk.png",
+  "homepageUrl": "https://rustdesk.com",
+  "repoUrl": "https://github.com/rustdesk/rustdesk",
+  "releasesUrl": "https://github.com/rustdesk/rustdesk/releases/latest",
+  "issuesUrl": "https://github.com/rustdesk/rustdesk/issues",
+  "caskName": "rustdesk",
+  "fallbackVersion": "1.5.5",
+  "fallbackSizeLabel": "30.0 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "rustdesk/rustdesk",
+    "assetRegex": "(?i)^rustdesk-.*-(aarch64|x86_64)\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Preferences/com.carriez.rustdesk.plist",
+    "Library/Saved Application State/com.carriez.rustdesk.savedState"
+  ],
+  "auditedScripts": []
+}

@@ -617,31 +617,40 @@ def extract_icon_from_latest_release_zip(owner_repo: str, app_id: str) -> str | 
         return None
 
 
-def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str], str | None]:
-    """Fetches GitHub stars, total release asset downloads, README screenshots, and repo icon."""
+def sync_github_metadata(owner_repo: str) -> tuple[dict | None, list[str], str | None, str | None]:
+    """Fetches GitHub stars, total release asset downloads, README screenshots, repo icon, and latest release timestamp."""
     try:
         repo_info = github_api_get_json(f"https://api.github.com/repos/{owner_repo}")
     except Exception:
-        return None, [], None
+        return None, [], None, None
 
     stars = int(repo_info.get("stargazers_count", 0) or 0)
     default_branch = str(repo_info.get("default_branch", "main") or "main")
 
     downloads = 0
+    latest_published_at: str | None = None
     try:
         releases = github_api_get_json(f"https://api.github.com/repos/{owner_repo}/releases?per_page=30")
         if isinstance(releases, list):
             for rel in releases:
+                if not latest_published_at and not rel.get("draft") and not rel.get("prerelease"):
+                    pub = str(rel.get("published_at") or rel.get("created_at") or "").strip()
+                    if pub:
+                        latest_published_at = pub
                 for asset in rel.get("assets", []):
                     name = str(asset.get("name", "")).lower()
                     if name.endswith((".dmg", ".zip", ".pkg")):
                         downloads += int(asset.get("download_count", 0) or 0)
+            if not latest_published_at and releases:
+                pub = str(releases[0].get("published_at") or releases[0].get("created_at") or "").strip()
+                if pub:
+                    latest_published_at = pub
     except Exception:
         pass
 
     shots = extract_readme_screenshots(owner_repo, default_branch)
     repo_icon = discover_repo_icon_url(owner_repo, default_branch)
-    return {"stars": stars, "downloads": downloads}, shots, repo_icon
+    return {"stars": stars, "downloads": downloads}, shots, repo_icon, latest_published_at
 
 
 def load_previous_cache() -> dict[str, dict]:
@@ -662,14 +671,14 @@ def load_previous_cache() -> dict[str, dict]:
 def asset_rank(name: str, arch: str) -> int:
     """Reject an explicitly incompatible asset regardless of API listing order."""
     labels = re.findall(
-        r"(?i)(?<![a-z0-9])(arm64|aarch64|x86[_-]64|x64|amd64|intel|universal2?)(?![a-z0-9])",
+        r"(?i)(?<![a-z0-9])(arm64|aarch64|apple[_-]?silicon|x86[_-]64|x64|amd64|intel|universal2?)(?![a-z0-9])",
         name.lower(),
     )
     cpu = set()
     for label in labels:
         if label.startswith("universal"):
             cpu.add("universal")
-        elif label in {"arm64", "aarch64"}:
+        elif label in {"arm64", "aarch64"} or label.startswith("apple"):
             cpu.add("arm64")
         else:
             cpu.add("x86_64")
@@ -682,11 +691,11 @@ def asset_rank(name: str, arch: str) -> int:
     return -1 if cpu else 0
 
 
-def _arch_regex_for(inst: dict, target_arch: str) -> str:
+def _arch_regex_for(inst: dict, target_arch: str) -> tuple[str, int]:
     by_arch = inst.get("assetRegexByArch")
     if isinstance(by_arch, dict) and isinstance(by_arch.get(target_arch), str) and by_arch[target_arch].strip():
-        return by_arch[target_arch]
-    return inst["assetRegex"]
+        return by_arch[target_arch], 0
+    return inst["assetRegex"], 1
 
 
 def _is_valid_cached_entry(
@@ -738,12 +747,13 @@ def eligible_cache(app: dict, previous: dict) -> dict | None:
         valid_map: dict[str, dict] = {}
         for target_arch in MULTI_TARGET_ARCHES:
             entry = raw_map.get(target_arch)
+            pattern, min_rank = _arch_regex_for(inst, target_arch)
             if _is_valid_cached_entry(
                 entry,
                 inst["githubRepo"],
                 target_arch,
-                _arch_regex_for(inst, target_arch),
-                min_rank=1,
+                pattern,
+                min_rank=min_rank,
             ):
                 valid_map[target_arch] = entry
         return valid_map if valid_map else None
@@ -825,7 +835,8 @@ def _resolve_arch_from_release(
 
     if api_size and api_size != size_bytes:
         raise RuntimeError(f"{repo}: release size changed while fetching {dl_url}")
-    return {
+    published_at = str(rel.get("published_at") or rel.get("created_at") or "").strip()
+    out = {
         "version": version,
         "assetId": asset_id,
         "downloadUrl": dl_url,
@@ -834,6 +845,9 @@ def _resolve_arch_from_release(
         "notes": notes,
         "syncedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if published_at:
+        out["publishedAt"] = published_at
+    return out
 
 
 def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
@@ -846,13 +860,14 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
         hashed_urls: dict[str, tuple[str, int]] = {}
         resolved_by_arch: dict[str, dict] = {}
         for target_arch in MULTI_TARGET_ARCHES:
+            pattern, min_rank = _arch_regex_for(inst, target_arch)
             entry = _resolve_arch_from_release(
                 app,
                 rel,
                 target_arch,
-                _arch_regex_for(inst, target_arch),
+                pattern,
                 prev_map.get(target_arch),
-                min_rank=1,
+                min_rank=min_rank,
                 hashed_urls=hashed_urls,
             )
             if entry is not None:
@@ -972,17 +987,31 @@ def main() -> None:
             else:
                 fail(f"{app['id']}: no matching archive in cache. Run with --sync-releases.")
 
-        # Sync GitHub stats (stars & total downloads), README screenshots, and auto-discovered icon
+        # Sync GitHub stats (stars & total downloads), README screenshots, latest release date, and auto-discovered icon
         owner_repo = extract_github_owner_repo(app.get("repoUrl", ""))
         has_explicit_shots = bool(app.get("screenshots"))
         has_explicit_icon = bool(str(app.get("iconUrl", "") or "").strip())
         local_extracted_icon = os.path.join(ICONS_DIR, f"{app['id']}.png")
+        resolved_pub = None
+        if inst.get("mode") == "github-releases":
+            if isinstance(inst.get("resolvedByArch"), dict) and inst["resolvedByArch"]:
+                first_ent = next(iter(inst["resolvedByArch"].values()))
+                if isinstance(first_ent, dict):
+                    resolved_pub = str(first_ent.get("publishedAt") or "").strip() or None
+            elif isinstance(inst.get("resolved"), dict):
+                resolved_pub = str(inst["resolved"].get("publishedAt") or "").strip() or None
+
         if args.sync_releases and owner_repo:
-            stats, readme_shots, repo_icon = sync_github_metadata(owner_repo)
+            stats, readme_shots, repo_icon, meta_pub = sync_github_metadata(owner_repo)
             if stats is not None:
                 app["githubStats"] = stats
             elif isinstance(prev_item.get("githubStats"), dict):
                 app["githubStats"] = prev_item["githubStats"]
+            latest_pub = resolved_pub or meta_pub or (
+                prev_item.get("latestReleasedAt") if isinstance(prev_item.get("latestReleasedAt"), str) else None
+            )
+            if latest_pub:
+                app["latestReleasedAt"] = latest_pub
             if not has_explicit_shots:
                 if readme_shots:
                     app["screenshots"] = readme_shots
@@ -1006,6 +1035,11 @@ def main() -> None:
         else:
             if isinstance(prev_item.get("githubStats"), dict):
                 app["githubStats"] = prev_item["githubStats"]
+            latest_pub = resolved_pub or (
+                prev_item.get("latestReleasedAt") if isinstance(prev_item.get("latestReleasedAt"), str) else None
+            )
+            if latest_pub:
+                app["latestReleasedAt"] = latest_pub
             if not has_explicit_shots:
                 app["screenshots"] = (
                     prev_item["screenshots"]

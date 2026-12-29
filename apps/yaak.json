@@ -1,0 +1,48 @@
+{
+  "id": "yaak",
+  "name": "Yaak",
+  "author": "Gregory Schier",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · Tauri",
+  "bundleId": "app.yaak.desktop",
+  "appBundleName": "Yaak.app",
+  "minMacOS": "13.0",
+  "arch": "multi",
+  "categoryZh": "编程开发",
+  "categoryEn": "API Client",
+  "taglineZh": "极速本地优先的 Rust API 调试工具（REST / GraphQL / gRPC）",
+  "taglineEn": "Fast, local-first Rust desktop API client for REST, GraphQL, SSE & gRPC",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。由 Insomnia 原作者基于 Rust 与 Tauri 打造的现代 API 客户端，支持 REST、GraphQL、gRPC、WebSocket 与 SSE，支持 Git 目录同步且无强制云登录。",
+  "summaryEn": "Community curated via official GitHub Releases. Built in Rust and Tauri by the creator of Insomnia—fast, offline-first API testing for REST, GraphQL, gRPC, WebSocket, and SSE with Git sync.",
+  "residencyZh": "独立桌面 .app，零后台常驻",
+  "residencyEn": "Standalone desktop .app, zero background daemon",
+  "accentHex": "#6366F1",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/yaak.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/mountain-loop/yaak/main/apps/yaak-client/web/og.png",
+    "https://raw.githubusercontent.com/mountain-loop/yaak/main/plugins/action-copy-curl/screenshot.png",
+    "https://raw.githubusercontent.com/mountain-loop/yaak/main/plugins/auth-oauth2/screenshot.png"
+  ],
+  "homepageUrl": "https://yaak.app",
+  "repoUrl": "https://github.com/mountain-loop/yaak",
+  "releasesUrl": "https://github.com/mountain-loop/yaak/releases/latest",
+  "issuesUrl": "https://github.com/mountain-loop/yaak/issues",
+  "caskName": "yaak",
+  "fallbackVersion": "2026.9.1",
+  "fallbackSizeLabel": "66.0 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "mountain-loop/yaak",
+    "assetRegex": "(?i)^Yaak_.*_(aarch64|x64)\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/app.yaak.desktop",
+    "Library/Preferences/app.yaak.desktop.plist",
+    "Library/Caches/app.yaak.desktop",
+    "Library/Saved Application State/app.yaak.desktop.savedState"
+  ],
+  "auditedScripts": []
+}

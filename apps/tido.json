@@ -28,8 +28,8 @@
   "releasesUrl": "https://github.com/MistRipple/tido-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/tido-releases/issues/new/choose",
   "caskName": "tido",
-  "fallbackVersion": "1.1.0",
-  "fallbackSizeLabel": "4.8 MB",
+  "fallbackVersion": "1.1.1",
+  "fallbackSizeLabel": "4.4 MB",
   "install": {
     "mode": "ed25519-manifest",
     "manifestUrl": "https://github.com/MistRipple/tido-releases/releases/latest/download/latest.json",

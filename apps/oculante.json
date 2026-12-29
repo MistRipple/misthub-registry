@@ -1,0 +1,46 @@
+{
+  "id": "oculante",
+  "name": "Oculante",
+  "author": "Johann Woelper",
+  "maintainers": ["mistripple"],
+  "category": "media",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · egui · wgpu",
+  "bundleId": "com.github.woelper.oculante",
+  "appBundleName": "oculante.app",
+  "minMacOS": "13.0",
+  "arch": "multi",
+  "categoryZh": "媒体影像",
+  "categoryEn": "Image Viewer",
+  "taglineZh": "极速轻量的纯 Rust 多格式看图与基础图像编辑工具",
+  "taglineEn": "Fast, lightweight pure-Rust image viewer and basic editor",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Oculante 采用纯 Rust 与 egui/wgpu 构建，支持 PNG、WebP、AVIF、EXR、PSD、RAW 等丰富图像格式，具备像素级放大、直方图分析与无损基础调色裁剪。",
+  "summaryEn": "Community curated via official GitHub Releases. Built with pure Rust and egui/wgpu, supporting AVIF, WebP, EXR, PSD, RAW and more with fast zoom, histograms, and lightweight editing.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#334155",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/oculante.png",
+  "homepageUrl": "https://github.com/woelper/oculante",
+  "repoUrl": "https://github.com/woelper/oculante",
+  "releasesUrl": "https://github.com/woelper/oculante/releases/latest",
+  "issuesUrl": "https://github.com/woelper/oculante/issues",
+  "caskName": "",
+  "fallbackVersion": "0.9.6",
+  "fallbackSizeLabel": "21.5 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "woelper/oculante",
+    "assetRegex": "(?i)^oculante_mac(_intel)?\\.zip$",
+    "assetRegexByArch": {
+      "arm64": "(?i)^oculante_mac\\.zip$",
+      "x86_64": "(?i)^oculante_mac_intel\\.zip$"
+    }
+  },
+  "residualPaths": [
+    "Library/Application Support/oculante",
+    "Library/Preferences/com.github.woelper.oculante.plist",
+    "Library/Saved Application State/com.github.woelper.oculante.savedState"
+  ],
+  "auditedScripts": []
+}

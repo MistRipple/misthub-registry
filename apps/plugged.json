@@ -1,0 +1,46 @@
+{
+  "id": "plugged",
+  "name": "Plugged",
+  "author": "TriptoAfsin",
+  "maintainers": ["mistripple"],
+  "category": "system",
+  "trustTier": "community",
+  "license": "AGPL-3.0",
+  "rustStack": "Rust · GPUI",
+  "bundleId": "io.github.TriptoAfsin.Plugged",
+  "appBundleName": "Plugged.app",
+  "minMacOS": "13.0",
+  "arch": "multi",
+  "categoryZh": "系统工具",
+  "categoryEn": "USB & Device Inspector",
+  "taglineZh": "一眼看清 Mac 所有 USB / 雷电外设连接拓扑与是否跑满速率",
+  "taglineEn": "See every USB/Thunderbolt device plugged into your Mac and its link speed",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Plugged 使用纯 Rust 与 GPUI 构建，实时列出接入 Mac 的 USB、雷电与扩展坞外设拓扑结构、协商速率与供电信息，快速排查劣质线材导致的降速问题。",
+  "summaryEn": "Community curated via official GitHub Releases. Built with Rust and GPUI to inspect connected USB and Thunderbolt devices, hub topology, and negotiated link speeds at a glance.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#7C6FF6",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/plugged.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/TriptoAfsin/plugged/main/docs/screenshots/main-dark-cards.png",
+    "https://raw.githubusercontent.com/TriptoAfsin/plugged/main/docs/screenshots/main-light-cards.png",
+    "https://raw.githubusercontent.com/TriptoAfsin/plugged/main/docs/screenshots/main-dark-table.png"
+  ],
+  "homepageUrl": "https://plugged.t21.dev",
+  "repoUrl": "https://github.com/TriptoAfsin/plugged",
+  "releasesUrl": "https://github.com/TriptoAfsin/plugged/releases/latest",
+  "issuesUrl": "https://github.com/TriptoAfsin/plugged/issues",
+  "caskName": "",
+  "fallbackVersion": "0.9.9",
+  "fallbackSizeLabel": "4.8 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "TriptoAfsin/plugged",
+    "assetRegex": "(?i)^Plugged_.*_(aarch64|x86_64)\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Preferences/io.github.TriptoAfsin.Plugged.plist",
+    "Library/Saved Application State/io.github.TriptoAfsin.Plugged.savedState"
+  ],
+  "auditedScripts": []
+}
