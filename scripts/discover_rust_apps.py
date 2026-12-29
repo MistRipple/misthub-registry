@@ -1143,7 +1143,7 @@ def render_pr_body(c: DiscoveredCandidate) -> str:
     return (
         f"<!-- misthub-discover:{c.owner_repo.lower()} -->\n"
         f"## 每日热门 Rust macOS 工具自动发现候选\n\n"
-        f"已在 `macos-latest` Runner 完成实包下载、`.app` 结构检查、`Info.plist` 读取、`lipo` 真实架构校验、`codesign --verify --deep --strict --all-architectures` 验证与 5 维查重。\n\n"
+        f"已在 `macos-15` Runner 完成实包下载、`.app` 结构检查、`Info.plist` 读取、`lipo` 真实架构校验、`codesign --verify --deep --strict --all-architectures` 验证与 5 维查重。\n\n"
         f"| 字段 | 实测结果 |\n"
         f"| --- | --- |\n"
         f"| 仓库 | [{c.owner_repo}](https://github.com/{c.owner_repo}) |\n"
