@@ -972,9 +972,13 @@ def build_candidate_manifest(
         }
     )
 
-    # Validate generated manifest with the real registry validator
+    # Validate generated manifest with the real registry validator (skip only this candidate on failure)
     fake_path = os.path.join(APPS_DIR, f"{app_id}.json")
-    registry.validate_app(dict(manifest), fake_path)
+    try:
+        registry.validate_app(dict(manifest), fake_path)
+    except SystemExit:
+        print(f"    [skip] Generated manifest failed validate_app for {owner_repo}")
+        return None
 
     return DiscoveredCandidate(
         app_id=app_id,
