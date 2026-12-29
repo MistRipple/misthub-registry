@@ -227,6 +227,11 @@ def validate_app(data: dict, file_path: str) -> dict:
                 f"(must be 'Library/<allowed_subdir>/<item>' without '..')"
             )
 
+    if "featuredRank" in data and data["featuredRank"] is not None:
+        fr = data["featuredRank"]
+        if isinstance(fr, bool) or not isinstance(fr, int) or not (1 <= fr <= 999):
+            fail(f"{file_path}: featuredRank must be an integer between 1 and 999")
+
     raw_maintainers = data.get("maintainers")
     if not isinstance(raw_maintainers, list) or not raw_maintainers:
         fail(f"{file_path}: maintainers must be a non-empty array of GitHub usernames")
