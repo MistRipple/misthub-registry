@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-29T05:17:30Z",
+  "updatedAt": "2026-12-29T05:18:18Z",
   "apps": [
     {
       "id": "capo",
@@ -279,7 +279,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 237
+        "downloads": 239
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/reko-releases/main/screenshots/01-vertical-split-dark.jpg",
@@ -338,7 +338,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 111
+        "downloads": 112
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/sifto-releases/main/docs/screenshots/01-search-pinyin-light.png",
@@ -397,7 +397,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 175
+        "downloads": 176
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/tido-releases/main/docs/screenshots/01-clean-liquid-glass.png",
@@ -587,7 +587,7 @@
       ],
       "githubStats": {
         "stars": 4,
-        "downloads": 193
+        "downloads": 195
       },
       "screenshots": [
         "https://raw.githubusercontent.com/MistRipple/zipo-releases/main/docs/screenshots/01-welcome.png",
@@ -642,7 +642,7 @@
           "sha256": "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620",
           "sizeBytes": 6136240,
           "notes": "### Packaging\r\n\r\n- Fixed invalid logo SVG attributes\r\n- New `alacritty-escapes(7)` manpage\r\n- Removed broken flash capability from terminfo\r\n\r\n### Added\r\n\r\n- Ability to bind `WheelUp` and `WheelDown` in `mouse.bindings`\r\n- Support TOML 1.1 syntax\r\n- `window.resize_increments` support on Wayland\r\n\r\n### Changed\r\n\r\n- Don't highlight hints on hover when the mouse cursor is hidden\r\n- IME is disabled in Vi mode on X11\r\n- Require explicit tap to enable IME with touch input\r\n- Use built-in font for block elements symbols from `U+1FB82` to `U+1FB8B`\r\n\r\n### Fixed\r\n\r\n- Brief error popup when saving the config file with some editors\r\n- Subprocesses on OpenBSD now run with their CWD set to that of the shell's foreground process.\r\n- Crash when OpenGL context resets\r\n- Crash when committing text with some IMEs on macOS\r\n- Signal termination skipping resource cleanup",
-          "syncedAt": "2026-12-29T04:51:05Z"
+          "syncedAt": "2026-12-29T05:18:03Z"
         }
       },
       "residualPaths": [
@@ -651,8 +651,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 66736,
-        "downloads": 1128727
+        "stars": 66737,
+        "downloads": 1128742
       }
     },
     {
@@ -701,7 +701,7 @@
           "sha256": "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5",
           "sizeBytes": 45483653,
           "notes": "### Features/Changes\r\n\r\n- Add `.har` file extension as recognised JSON language (<https://github.com/lapce/lapce/pull/3853>)\r\n- Remove builds for Ubuntu Oracular, add Ubuntu Plucky (<https://github.com/lapce/lapce/pull/3808>)\r\n\r\n### Bug Fixes\r\n\r\n- Fix mouse wheel scrolling when viewing diff (<https://github.com/lapce/lapce/issues/3821>)\r\n- Fix editor tabs not selectable while appearing selectable (<https://github.com/lapce/lapce/pull/3818>)\r\n- Fix flickering when reordering editor tabs (<https://github.com/lapce/lapce/pull/3818>)\r\n- Fix diff viewer to scroll using mouse (<https://github.com/lapce/lapce/issues/3821>)\r\n- Fix updating window scale when it changes via settings tab (<https://github.com/lapce/lapce/issues/3832>)\r\n- Fix vendor tarball not being included in GitHub release\r\n- Fix cursor style inconsistencies (<https://github.com/lapce/lapce/pull/3819>)",
-          "syncedAt": "2026-12-29T04:51:14Z"
+          "syncedAt": "2026-12-29T05:18:05Z"
         }
       },
       "residualPaths": [
@@ -712,7 +712,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 39304,
-        "downloads": 300340
+        "downloads": 300348
       }
     },
     {
@@ -762,7 +762,7 @@
             "sha256": "58c48de2d87d2ee396ee119d11b14e29259d9395cd609128613ce3fc2191be84",
             "sizeBytes": 9769248,
             "notes": "## What's Changed\r\n\r\n* fix: avoid stdin hanging on linux desktop launchers by @falcucci in https://github.com/neovide/neovide/pull/3666\r\n\r\nNeovide will always be free and open-source.\r\n\r\n[Sponsorship](https://github.com/sponsors/neovide) is highly appreciated.\r\n\r\n\r\n**Full Changelog**: https://github.com/neovide/neovide/compare/0.17.6...0.17.7",
-            "syncedAt": "2026-12-29T04:51:21Z"
+            "syncedAt": "2026-12-29T05:18:08Z"
           },
           "x86_64": {
             "version": "0.17.7",
@@ -771,7 +771,7 @@
             "sha256": "10a2b79461e3f28fa8deffbfa11c9eb5a001c7843921f516156eb6364945f0a4",
             "sizeBytes": 10227218,
             "notes": "## What's Changed\r\n\r\n* fix: avoid stdin hanging on linux desktop launchers by @falcucci in https://github.com/neovide/neovide/pull/3666\r\n\r\nNeovide will always be free and open-source.\r\n\r\n[Sponsorship](https://github.com/sponsors/neovide) is highly appreciated.\r\n\r\n\r\n**Full Changelog**: https://github.com/neovide/neovide/compare/0.17.6...0.17.7",
-            "syncedAt": "2026-12-29T04:51:23Z"
+            "syncedAt": "2026-12-29T05:18:08Z"
           }
         }
       },
@@ -782,7 +782,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 15386,
-        "downloads": 325306
+        "downloads": 325321
       }
     },
     {
@@ -832,7 +832,7 @@
           "sha256": "ff143dd9432e7009efdf9c6952a5a779fd40afc2a8f19a9a7359e60253bd8769",
           "sizeBytes": 19038849,
           "notes": "**Full Changelog**: https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md",
-          "syncedAt": "2026-12-29T04:51:50Z"
+          "syncedAt": "2026-12-29T05:18:13Z"
         }
       },
       "residualPaths": [
@@ -842,7 +842,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 7866,
-        "downloads": 46366
+        "downloads": 46369
       }
     },
     {
@@ -889,7 +889,7 @@
             "sha256": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
             "sizeBytes": 96082832,
             "notes": "This week's release adds experimental controls for when Zed can automatically download npm packages and run npm commands. It also includes macOS Quick Look in the Project Panel, a way to open terminal output in an editor tab, support for more Mermaid diagrams in Markdown preview, and faster editing in multibuffers.\n\n## Features\n\n### AI\n\n- Added the `agent.terminal_output_limit_bytes` setting to control how much output the agent's terminal tool returns. ([#62956](https://github.com/zed-industries/zed/pull/62956); thanks [lepalepa](https://github.com/lepalepa))\n- Added the `agents sidebar: import threads` command to open the agent thread import dialog. ([#67781](https://github.com/zed-industries/zed/pull/67781); thanks [seongheum-choi](https://github.com/seongheum-choi))\n- Improved safeguards for prompts imported via `zed://agent`. Zed now collapses consecutive blank lines and requires you to scroll to the end of long prompts before sending them. ([#68235](https://github.com/zed-industries/zed/pull/68235))\n- Improved performance while inline assists stream changes that replace existing lines. ([#67832](https://github.com/zed-industries/zed/pull/67832); thanks [ptweezy](https://github.com/ptweezy))\n\n### Git\n\n- Improved redraw performance in the Git Panel for large, fully expanded flat lists. ([#67822](https://github.com/zed-industries/zed/pull/67822); thanks [Yugveer06](https://github.com/Yugveer06))\n- Improved redraw performance in the Uncommitted Changes view with many changed",
-            "syncedAt": "2026-12-29T04:52:09Z"
+            "syncedAt": "2026-12-29T05:18:16Z"
           },
           "x86_64": {
             "version": "1.33.0",
@@ -898,7 +898,7 @@
             "sha256": "41f993a702f64ade9d17f717faa7ea9888b9586d5d35f493834937c889017695",
             "sizeBytes": 105911144,
             "notes": "This week's release adds experimental controls for when Zed can automatically download npm packages and run npm commands. It also includes macOS Quick Look in the Project Panel, a way to open terminal output in an editor tab, support for more Mermaid diagrams in Markdown preview, and faster editing in multibuffers.\n\n## Features\n\n### AI\n\n- Added the `agent.terminal_output_limit_bytes` setting to control how much output the agent's terminal tool returns. ([#62956](https://github.com/zed-industries/zed/pull/62956); thanks [lepalepa](https://github.com/lepalepa))\n- Added the `agents sidebar: import threads` command to open the agent thread import dialog. ([#67781](https://github.com/zed-industries/zed/pull/67781); thanks [seongheum-choi](https://github.com/seongheum-choi))\n- Improved safeguards for prompts imported via `zed://agent`. Zed now collapses consecutive blank lines and requires you to scroll to the end of long prompts before sending them. ([#68235](https://github.com/zed-industries/zed/pull/68235))\n- Improved performance while inline assists stream changes that replace existing lines. ([#67832](https://github.com/zed-industries/zed/pull/67832); thanks [ptweezy](https://github.com/ptweezy))\n\n### Git\n\n- Improved redraw performance in the Git Panel for large, fully expanded flat lists. ([#67822](https://github.com/zed-industries/zed/pull/67822); thanks [Yugveer06](https://github.com/Yugveer06))\n- Improved redraw performance in the Uncommitted Changes view with many changed",
-            "syncedAt": "2026-12-29T04:52:25Z"
+            "syncedAt": "2026-12-29T05:18:16Z"
           }
         }
       },
@@ -911,8 +911,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 97781,
-        "downloads": 3702613
+        "stars": 97782,
+        "downloads": 3703030
       },
       "screenshots": [
         "https://raw.githubusercontent.com/zed-industries/zed/main/assets/readme/screenshot.png"
