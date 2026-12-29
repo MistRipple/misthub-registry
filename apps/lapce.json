@@ -1,0 +1,45 @@
+{
+  "id": "lapce",
+  "name": "Lapce",
+  "author": "Lapce",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "Apache-2.0",
+  "rustStack": "Rust · Floem · wgpu",
+  "bundleId": "io.lapce",
+  "appBundleName": "Lapce.app",
+  "minMacOS": "13.0",
+  "arch": "universal",
+  "categoryZh": "编程开发",
+  "categoryEn": "Code Editor",
+  "taglineZh": "纯 Rust 原生界面的轻量级极速代码编辑器",
+  "taglineEn": "Lightning-fast and powerful code editor written in pure Rust",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Lapce 基于纯 Rust 与 Floem/wgpu 原生渲染打造，内置模态编辑、LSP、内置终端、远程开发与 WASI 插件体系，告别 Electron 内存开销。",
+  "summaryEn": "Community curated via official GitHub Releases. Written in pure Rust with Floem/wgpu native rendering, offering built-in LSP, modal editing, remote development, and WASI plugins.",
+  "residencyZh": "独立原生 .app，零 Electron",
+  "residencyEn": "Standalone native .app, zero Electron",
+  "accentHex": "#2563EB",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/lapce.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/lapce/lapce/master/extra/images/screenshot.png?raw=true"
+  ],
+  "homepageUrl": "https://lap.dev/lapce/",
+  "repoUrl": "https://github.com/lapce/lapce",
+  "releasesUrl": "https://github.com/lapce/lapce/releases/latest",
+  "issuesUrl": "https://github.com/lapce/lapce/issues",
+  "caskName": "lapce",
+  "fallbackVersion": "0.4.6",
+  "fallbackSizeLabel": "43.4 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "lapce/lapce",
+    "assetRegex": "(?i)^Lapce-macos\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/dev.lapce.Lapce-Stable",
+    "Library/Preferences/io.lapce.plist",
+    "Library/Saved Application State/io.lapce.savedState"
+  ],
+  "auditedScripts": []
+}

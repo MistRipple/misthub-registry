@@ -34,7 +34,8 @@ OUT_PATH = os.path.join(ROOT, "registry.json")
 
 ALLOWED_CATEGORIES = {"system", "media", "developer"}
 ALLOWED_TIERS = {"official", "community"}
-ALLOWED_ARCHES = {"arm64", "x86_64", "universal"}
+ALLOWED_ARCHES = {"arm64", "x86_64", "universal", "multi"}
+MULTI_TARGET_ARCHES = ("arm64", "x86_64")
 ALLOWED_MODES = {"ed25519-manifest", "github-releases", "verified-archive"}
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,30}$")
@@ -166,6 +167,19 @@ def validate_app(data: dict, file_path: str) -> dict:
             re.compile(pattern)
         except re.error as exc:
             fail(f"{file_path}: invalid install.assetRegex: {exc}")
+        by_arch = install.get("assetRegexByArch")
+        if by_arch is not None:
+            if not isinstance(by_arch, dict) or not by_arch:
+                fail(f"{file_path}: install.assetRegexByArch must be a non-empty object")
+            for k, v in by_arch.items():
+                if k not in MULTI_TARGET_ARCHES:
+                    fail(f"{file_path}: install.assetRegexByArch key '{k}' must be in {MULTI_TARGET_ARCHES}")
+                if not isinstance(v, str) or not v.strip():
+                    fail(f"{file_path}: install.assetRegexByArch['{k}'] must be a non-empty regex string")
+                try:
+                    re.compile(v)
+                except re.error as exc:
+                    fail(f"{file_path}: invalid install.assetRegexByArch['{k}']: {exc}")
     else:
         dl = install.get("downloadUrl", "")
         require_https(dl, "install.downloadUrl", file_path)
@@ -320,7 +334,7 @@ def github_api_get_json(url: str) -> dict:
 def download_and_sha256(
     url: str,
     expected_bundle_id: str | None = None,
-    max_bytes: int = 120 * 1024 * 1024,
+    max_bytes: int = 512 * 1024 * 1024,
 ) -> tuple[str, int]:
     req = urllib.request.Request(url, headers={"User-Agent": "misthub-registry-sync/1.0"})
     h = hashlib.sha256()
@@ -595,7 +609,7 @@ def extract_icon_from_latest_release_zip(owner_repo: str, app_id: str) -> str | 
                 if not chunk:
                     break
                 total += len(chunk)
-                if total > 120 * 1024 * 1024:
+                if total > 512 * 1024 * 1024:
                     return None
                 buf.write(chunk)
         return extract_icon_from_zip_buffer(buf, app_id)
@@ -668,37 +682,92 @@ def asset_rank(name: str, arch: str) -> int:
     return -1 if cpu else 0
 
 
+def _arch_regex_for(inst: dict, target_arch: str) -> str:
+    by_arch = inst.get("assetRegexByArch")
+    if isinstance(by_arch, dict) and isinstance(by_arch.get(target_arch), str) and by_arch[target_arch].strip():
+        return by_arch[target_arch]
+    return inst["assetRegex"]
+
+
+def _is_valid_cached_entry(
+    result: object,
+    github_repo: str,
+    target_arch: str,
+    pattern: str,
+    min_rank: int = 0,
+) -> bool:
+    if not isinstance(result, dict):
+        return False
+    url = result.get("downloadUrl")
+    if not isinstance(url, str) or not url.startswith(
+        f"https://github.com/{github_repo}/releases/download/"
+    ):
+        return False
+    if (
+        not isinstance(result.get("sha256"), str)
+        or not HEX64_RE.fullmatch(result["sha256"])
+        or not result.get("version")
+        or not isinstance(result.get("sizeBytes"), int)
+        or result["sizeBytes"] <= 0
+    ):
+        return False
+    name = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])
+    if (
+        not name.lower().endswith((".zip", ".dmg"))
+        or asset_rank(name, target_arch) < min_rank
+        or not re.search(pattern, name)
+    ):
+        return False
+    return True
+
+
 def eligible_cache(app: dict, previous: dict) -> dict | None:
     inst = app["install"]
     old = previous.get("install", {})
     if previous.get("arch") != app["arch"] or previous.get("bundleId") != app["bundleId"]:
         return None
-    if any(old.get(key) != inst.get(key) for key in ("mode", "githubRepo", "assetRegex")):
-        return None
-    result = old.get("resolved")
-    if not isinstance(result, dict):
-        return None
-    url = result.get("downloadUrl")
-    if not isinstance(url, str) or not url.startswith(
-        f"https://github.com/{inst['githubRepo']}/releases/download/"
+    if any(
+        old.get(key) != inst.get(key)
+        for key in ("mode", "githubRepo", "assetRegex", "assetRegexByArch")
     ):
         return None
-    if (not isinstance(result.get("sha256"), str) or not HEX64_RE.fullmatch(result["sha256"])
-            or not result.get("version") or not isinstance(result.get("sizeBytes"), int)
-            or result["sizeBytes"] <= 0):
-        return None
-    name = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])
-    if (not name.lower().endswith((".zip", ".dmg")) or asset_rank(name, app["arch"]) < 0
-            or not re.search(inst["assetRegex"], name)):
+    if app["arch"] == "multi":
+        raw_map = old.get("resolvedByArch")
+        if not isinstance(raw_map, dict):
+            return None
+        valid_map: dict[str, dict] = {}
+        for target_arch in MULTI_TARGET_ARCHES:
+            entry = raw_map.get(target_arch)
+            if _is_valid_cached_entry(
+                entry,
+                inst["githubRepo"],
+                target_arch,
+                _arch_regex_for(inst, target_arch),
+                min_rank=1,
+            ):
+                valid_map[target_arch] = entry
+        return valid_map if valid_map else None
+
+    result = old.get("resolved")
+    if not _is_valid_cached_entry(
+        result, inst["githubRepo"], app["arch"], inst["assetRegex"], min_rank=0
+    ):
         return None
     return result
 
 
-def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
+def _resolve_arch_from_release(
+    app: dict,
+    rel: dict,
+    target_arch: str,
+    pattern: str,
+    prev_resolved: dict | None,
+    min_rank: int = 0,
+    hashed_urls: dict[str, tuple[str, int]] | None = None,
+) -> dict | None:
     inst = app["install"]
     repo = inst["githubRepo"].strip()
-    regex = re.compile(inst["assetRegex"])
-    rel = github_api_get_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    regex = re.compile(pattern)
     tag = str(rel.get("tag_name", "")).strip()
     version = tag.lstrip("vV")
     if not version:
@@ -708,14 +777,26 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
     for asset in rel.get("assets", []):
         name = str(asset.get("name", ""))
         url = str(asset.get("browser_download_url", ""))
-        rank = asset_rank(name, app["arch"])
-        if (rank >= 0 and name.lower().endswith((".dmg", ".zip")) and regex.search(name)
-                and url.startswith(f"https://github.com/{repo}/releases/download/")):
-            candidates.append((rank, name.lower().endswith(".zip"), name, url,
-                               int(asset.get("size") or 0), int(asset.get("id") or 0)))
+        rank = asset_rank(name, target_arch)
+        if (
+            rank >= min_rank
+            and name.lower().endswith((".dmg", ".zip"))
+            and regex.search(name)
+            and url.startswith(f"https://github.com/{repo}/releases/download/")
+        ):
+            candidates.append(
+                (
+                    rank,
+                    name.lower().endswith(".zip"),
+                    name,
+                    url,
+                    int(asset.get("size") or 0),
+                    int(asset.get("id") or 0),
+                )
+            )
     matched = max(candidates)[2:] if candidates else None
     if not matched:
-        raise RuntimeError(f"{repo} ({tag}): no .dmg/.zip asset matched regex {inst['assetRegex']!r}")
+        return None
 
     _, dl_url, api_size, asset_id = matched
     notes = str(rel.get("body", "") or "").strip()[:1500]
@@ -725,14 +806,22 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
         prev_resolved
         and prev_resolved.get("version") == version
         and prev_resolved.get("downloadUrl") == dl_url
-        and asset_id > 0 and prev_resolved.get("assetId") == asset_id
-        and api_size > 0 and prev_resolved.get("sizeBytes") == api_size
+        and asset_id > 0
+        and prev_resolved.get("assetId") == asset_id
+        and api_size > 0
+        and prev_resolved.get("sizeBytes") == api_size
     ):
         sha = prev_resolved["sha256"]
         size_bytes = api_size
+    elif hashed_urls is not None and dl_url in hashed_urls:
+        sha, size_bytes = hashed_urls[dl_url]
     else:
-        print(f"  -> Hashing & verifying Bundle ID for {app['id']} v{version} from {dl_url}...")
+        print(
+            f"  -> Hashing & verifying Bundle ID for {app['id']} ({target_arch}) v{version} from {dl_url}..."
+        )
         sha, size_bytes = download_and_sha256(dl_url, expected_bundle_id=app.get("bundleId"))
+        if hashed_urls is not None:
+            hashed_urls[dl_url] = (sha, size_bytes)
 
     if api_size and api_size != size_bytes:
         raise RuntimeError(f"{repo}: release size changed while fetching {dl_url}")
@@ -745,6 +834,43 @@ def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
         "notes": notes,
         "syncedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+
+
+def sync_github_release_entry(app: dict, prev_resolved: dict | None) -> dict:
+    inst = app["install"]
+    repo = inst["githubRepo"].strip()
+    rel = github_api_get_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    tag = str(rel.get("tag_name", "")).strip()
+    if app["arch"] == "multi":
+        prev_map = prev_resolved if isinstance(prev_resolved, dict) else {}
+        hashed_urls: dict[str, tuple[str, int]] = {}
+        resolved_by_arch: dict[str, dict] = {}
+        for target_arch in MULTI_TARGET_ARCHES:
+            entry = _resolve_arch_from_release(
+                app,
+                rel,
+                target_arch,
+                _arch_regex_for(inst, target_arch),
+                prev_map.get(target_arch),
+                min_rank=1,
+                hashed_urls=hashed_urls,
+            )
+            if entry is not None:
+                resolved_by_arch[target_arch] = entry
+        if not resolved_by_arch:
+            raise RuntimeError(
+                f"{repo} ({tag}): no arch-specific .dmg/.zip asset matched regex {inst['assetRegex']!r}"
+            )
+        return resolved_by_arch
+
+    resolved = _resolve_arch_from_release(
+        app, rel, app["arch"], inst["assetRegex"], prev_resolved, min_rank=0
+    )
+    if not resolved:
+        raise RuntimeError(
+            f"{repo} ({tag}): no .dmg/.zip asset matched regex {inst['assetRegex']!r}"
+        )
+    return resolved
 
 
 def main() -> None:
@@ -826,18 +952,23 @@ def main() -> None:
 
         inst = app["install"]
         if inst.get("mode") == "github-releases":
+            resolved_key = "resolvedByArch" if app["arch"] == "multi" else "resolved"
             if args.sync_releases:
                 try:
                     resolved = sync_github_release_entry(app, prev_resolved)
-                    inst["resolved"] = resolved
-                    app["fallbackVersion"] = resolved["version"]
+                    inst[resolved_key] = resolved
+                    if app["arch"] == "multi":
+                        first_entry = next(iter(resolved.values()))
+                        app["fallbackVersion"] = first_entry["version"]
+                    else:
+                        app["fallbackVersion"] = resolved["version"]
                 except Exception as exc:
                     print(f"WARN: sync failed for {app['id']}: {exc}", file=sys.stderr)
                     if not prev_resolved:
                         raise
-                    inst["resolved"] = prev_resolved
+                    inst[resolved_key] = prev_resolved
             elif prev_resolved:
-                inst["resolved"] = prev_resolved
+                inst[resolved_key] = prev_resolved
             else:
                 fail(f"{app['id']}: no matching archive in cache. Run with --sync-releases.")
 

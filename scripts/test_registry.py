@@ -54,6 +54,50 @@ class Releases(unittest.TestCase):
                 self.assertEqual(hash_file.call_count, count)
                 self.assertEqual(doc["sha256"], ("a" if count else "b") * 64)
 
+    def test_multi_arch_resolves_split_assets_and_partial_arch_release(self):
+        multi_app = {
+            "id": "zed-like", "bundleId": "dev.example.zed", "arch": "multi",
+            "install": {
+                "mode": "github-releases",
+                "assetRegex": r"(?i)^Zed-(aarch64|x86_64)\.dmg$",
+                "githubRepo": "example/zed",
+            },
+        }
+        base = "https://github.com/example/zed/releases/download/v1.33.0/"
+        arm_asset = {"name": "Zed-aarch64.dmg", "id": 101, "size": 90,
+                     "browser_download_url": base + "Zed-aarch64.dmg"}
+        x64_asset = {"name": "Zed-x86_64.dmg", "id": 102, "size": 100,
+                     "browser_download_url": base + "Zed-x86_64.dmg"}
+        release = {"tag_name": "v1.33.0", "assets": [arm_asset, x64_asset]}
+
+        def fake_hash(url, expected_bundle_id=None):
+            return ("1" * 64, 90) if "aarch64" in url else ("2" * 64, 100)
+
+        with patch.object(registry, "github_api_get_json", return_value=release), \
+                patch.object(registry, "download_and_sha256", side_effect=fake_hash) as hash_file:
+            resolved = registry.sync_github_release_entry(multi_app, None)
+            self.assertEqual(set(resolved.keys()), {"arm64", "x86_64"})
+            self.assertEqual(resolved["arm64"]["downloadUrl"], base + "Zed-aarch64.dmg")
+            self.assertEqual(resolved["x86_64"]["downloadUrl"], base + "Zed-x86_64.dmg")
+            self.assertEqual(hash_file.call_count, 2)
+
+        # Cache reuse when neither upload changed
+        prev_doc = dict(multi_app, install=dict(multi_app["install"], resolvedByArch=resolved))
+        cached = registry.eligible_cache(multi_app, prev_doc)
+        self.assertEqual(set(cached.keys()), {"arm64", "x86_64"})
+        with patch.object(registry, "github_api_get_json", return_value=release), \
+                patch.object(registry, "download_and_sha256", side_effect=fake_hash) as hash_file:
+            again = registry.sync_github_release_entry(multi_app, cached)
+            self.assertEqual(hash_file.call_count, 0)
+            self.assertEqual(again["arm64"]["sha256"], "1" * 64)
+
+        # Arm64-only release under arch=multi emits only arm64 (Intel client disables install)
+        arm_only = {"tag_name": "v1.34.0", "assets": [arm_asset]}
+        with patch.object(registry, "github_api_get_json", return_value=arm_only), \
+                patch.object(registry, "download_and_sha256", return_value=("3" * 64, 90)):
+            partial = registry.sync_github_release_entry(multi_app, None)
+            self.assertEqual(list(partial.keys()), ["arm64"])
+
 
 if __name__ == "__main__":
     unittest.main()

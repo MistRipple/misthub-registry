@@ -1,0 +1,44 @@
+{
+  "id": "neovide",
+  "name": "Neovide",
+  "author": "Neovide",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · Skia · winit",
+  "bundleId": "com.neovide.neovide",
+  "appBundleName": "Neovide.app",
+  "minMacOS": "12.0",
+  "arch": "multi",
+  "categoryZh": "编程开发",
+  "categoryEn": "Neovim GUI",
+  "taglineZh": "带丝滑物理光标动画的纯 Rust Neovim 原生客户端",
+  "taglineEn": "No-nonsense pure-Rust Neovim GUI with smooth GPU animations",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Neovide 用纯 Rust 与 Skia 为 Neovim 提供高帧率原生桌面界面，支持平滑滚动、物理光标拖尾、连字渲染与直连远程 Neovim 实例。",
+  "summaryEn": "Community curated via official GitHub Releases. A pure-Rust, Skia-rendered desktop frontend for Neovim featuring smooth scrolling, animated cursor trails, ligatures, and remote attach.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#16A34A",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/neovide.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/neovide/neovide/main/website/docs/assets/BasicScreenCap.png"
+  ],
+  "homepageUrl": "https://neovide.dev",
+  "repoUrl": "https://github.com/neovide/neovide",
+  "releasesUrl": "https://github.com/neovide/neovide/releases/latest",
+  "issuesUrl": "https://github.com/neovide/neovide/issues",
+  "caskName": "neovide",
+  "fallbackVersion": "0.17.7",
+  "fallbackSizeLabel": "9.3 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "neovide/neovide",
+    "assetRegex": "(?i)^Neovide-(aarch64|x86_64)-apple-darwin\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Preferences/com.neovide.neovide.plist",
+    "Library/Saved Application State/com.neovide.neovide.savedState"
+  ],
+  "auditedScripts": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "alacritty",
+  "name": "Alacritty",
+  "author": "Alacritty",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "Apache-2.0",
+  "rustStack": "Rust · OpenGL · winit",
+  "bundleId": "org.alacritty",
+  "appBundleName": "Alacritty.app",
+  "minMacOS": "13.0",
+  "arch": "universal",
+  "categoryZh": "编程开发",
+  "categoryEn": "Terminal Emulator",
+  "taglineZh": "极简低延迟的纯 Rust GPU 加速终端模拟器",
+  "taglineEn": "Fast, cross-platform, GPU-accelerated terminal emulator in Rust",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Alacritty 专注极致帧率与极低输入延迟，采用纯 Rust 编写并基于 GPU 渲染，以 TOML 声明式配置实现轻量、纯粹的终端体验。",
+  "summaryEn": "Community curated via official GitHub Releases. A minimalist, GPU-accelerated pure-Rust terminal emulator focused on simplicity, responsiveness, and TOML configuration.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#EA580C",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/alacritty.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/alacritty/alacritty/master/extra/promo/alacritty-readme.png"
+  ],
+  "homepageUrl": "https://alacritty.org",
+  "repoUrl": "https://github.com/alacritty/alacritty",
+  "releasesUrl": "https://github.com/alacritty/alacritty/releases/latest",
+  "issuesUrl": "https://github.com/alacritty/alacritty/issues",
+  "caskName": "alacritty",
+  "fallbackVersion": "0.17.0",
+  "fallbackSizeLabel": "5.9 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "alacritty/alacritty",
+    "assetRegex": "(?i)^Alacritty-v.*\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Preferences/org.alacritty.plist",
+    "Library/Saved Application State/org.alacritty.savedState"
+  ],
+  "auditedScripts": []
+}

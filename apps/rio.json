@@ -1,0 +1,45 @@
+{
+  "id": "rio",
+  "name": "Rio",
+  "author": "Raphael Amorim",
+  "maintainers": ["mistripple"],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · wgpu · Sugarloaf",
+  "bundleId": "com.raphaelamorim.rio",
+  "appBundleName": "rio.app",
+  "minMacOS": "11.0",
+  "arch": "universal",
+  "categoryZh": "编程开发",
+  "categoryEn": "Terminal Emulator",
+  "taglineZh": "基于 wgpu 硬件加速的现代纯 Rust 终端模拟器",
+  "taglineEn": "Hardware-accelerated pure-Rust terminal built on wgpu",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Rio 采用纯 Rust 与自研 Sugarloaf/wgpu 渲染引擎，支持 Metal 硬件加速、多窗口分屏、Kitty/Sixel 图形协议与超链接点击。",
+  "summaryEn": "Community curated via official GitHub Releases. Built in pure Rust with the Sugarloaf/wgpu Metal engine, supporting splits, tabs, Kitty/Sixel image protocols, and fast text rendering.",
+  "residencyZh": "独立原生 .app，零后台常驻",
+  "residencyEn": "Standalone native .app, zero background daemon",
+  "accentHex": "#EC4899",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/rio.png",
+  "screenshots": [
+    "https://rioterm.com/assets/posts/0.2.0/demo-rio.png",
+    "https://rioterm.com/assets/demos/demos-nixos-blur.png"
+  ],
+  "homepageUrl": "https://rioterm.com",
+  "repoUrl": "https://github.com/raphamorim/rio",
+  "releasesUrl": "https://github.com/raphamorim/rio/releases/latest",
+  "issuesUrl": "https://github.com/raphamorim/rio/issues",
+  "caskName": "rio",
+  "fallbackVersion": "0.6.0",
+  "fallbackSizeLabel": "18.2 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "raphamorim/rio",
+    "assetRegex": "(?i)^rio\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Preferences/com.raphaelamorim.rio.plist",
+    "Library/Saved Application State/com.raphaelamorim.rio.savedState"
+  ],
+  "auditedScripts": []
+}
