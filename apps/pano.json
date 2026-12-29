@@ -28,7 +28,7 @@
   "releasesUrl": "https://github.com/MistRipple/pano-releases/releases/latest",
   "issuesUrl": "https://github.com/MistRipple/pano-releases/issues",
   "caskName": "pano",
-  "fallbackVersion": "0.1.20",
+  "fallbackVersion": "0.1.21",
   "fallbackSizeLabel": "3.5 MB",
   "install": {
     "mode": "ed25519-manifest",
