@@ -2,7 +2,7 @@
   "id": "openidea",
   "name": "OpenIDEA",
   "author": "l0ng-ai",
-  "maintainers": ["mistripple"],
+  "maintainers": ["l0ng-ai"],
   "category": "developer",
   "trustTier": "community",
   "license": "Apache-2.0",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-30T03:59:25Z",
+  "updatedAt": "2026-12-30T04:43:07Z",
   "apps": [
     {
       "id": "capo",
@@ -608,7 +608,7 @@
       "name": "Alacritty",
       "author": "Alacritty",
       "maintainers": [
-        "mistripple"
+        "alacritty"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -669,7 +669,7 @@
       "name": "CC Switch",
       "author": "farion1231",
       "maintainers": [
-        "mistripple"
+        "farion1231"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -735,7 +735,7 @@
       "name": "Handy",
       "author": "CJ Pais",
       "maintainers": [
-        "mistripple"
+        "cjpais"
       ],
       "category": "system",
       "trustTier": "community",
@@ -812,7 +812,7 @@
       "name": "Lapce",
       "author": "Lapce",
       "maintainers": [
-        "mistripple"
+        "lapce"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -874,7 +874,7 @@
       "name": "Neovide",
       "author": "Neovide",
       "maintainers": [
-        "mistripple"
+        "neovide"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -947,7 +947,7 @@
       "name": "Oculante",
       "author": "Johann Woelper",
       "maintainers": [
-        "mistripple"
+        "woelper"
       ],
       "category": "media",
       "trustTier": "community",
@@ -1029,7 +1029,7 @@
       "name": "OpenIDEA",
       "author": "l0ng-ai",
       "maintainers": [
-        "mistripple"
+        "l0ng-ai"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -1059,7 +1059,7 @@
       "releasesUrl": "https://github.com/l0ng-ai/openidea/releases/latest",
       "issuesUrl": "https://github.com/l0ng-ai/openidea/issues",
       "caskName": "",
-      "fallbackVersion": "0.1.64",
+      "fallbackVersion": "0.1.63",
       "fallbackSizeLabel": "107 MB",
       "install": {
         "mode": "github-releases",
@@ -1106,7 +1106,7 @@
       "name": "Plugged",
       "author": "TriptoAfsin",
       "maintainers": [
-        "mistripple"
+        "TriptoAfsin"
       ],
       "category": "system",
       "trustTier": "community",
@@ -1136,7 +1136,7 @@
       "releasesUrl": "https://github.com/TriptoAfsin/plugged/releases/latest",
       "issuesUrl": "https://github.com/TriptoAfsin/plugged/issues",
       "caskName": "",
-      "fallbackVersion": "0.9.10",
+      "fallbackVersion": "0.9.9",
       "fallbackSizeLabel": "4.8 MB",
       "install": {
         "mode": "github-releases",
@@ -1181,7 +1181,7 @@
       "name": "Rio",
       "author": "Raphael Amorim",
       "maintainers": [
-        "mistripple"
+        "raphamorim"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -1210,7 +1210,7 @@
       "releasesUrl": "https://github.com/raphamorim/rio/releases/latest",
       "issuesUrl": "https://github.com/raphamorim/rio/issues",
       "caskName": "rio",
-      "fallbackVersion": "0.6.1",
+      "fallbackVersion": "0.6.0",
       "fallbackSizeLabel": "18.2 MB",
       "install": {
         "mode": "github-releases",
@@ -1243,7 +1243,7 @@
       "name": "RustDesk",
       "author": "RustDesk",
       "maintainers": [
-        "mistripple"
+        "rustdesk"
       ],
       "category": "system",
       "trustTier": "community",
@@ -1316,7 +1316,7 @@
       "name": "RustyFiles",
       "author": "Gelen Medya",
       "maintainers": [
-        "mistripple"
+        "gelenmedya"
       ],
       "category": "system",
       "trustTier": "community",
@@ -1380,7 +1380,7 @@
       "name": "Yaak",
       "author": "Gregory Schier",
       "maintainers": [
-        "mistripple"
+        "mountain-loop"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -1457,7 +1457,7 @@
       "name": "Zed",
       "author": "Zed Industries",
       "maintainers": [
-        "mistripple"
+        "zed-industries"
       ],
       "category": "developer",
       "trustTier": "community",
@@ -1533,7 +1533,7 @@
       "name": "Zedis",
       "author": "vicanso",
       "maintainers": [
-        "mistripple"
+        "vicanso"
       ],
       "category": "developer",
       "trustTier": "community",

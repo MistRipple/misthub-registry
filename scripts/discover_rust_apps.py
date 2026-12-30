@@ -930,7 +930,7 @@ def build_candidate_manifest(
         "id": app_id,
         "name": primary_info.display_name,
         "author": owner_login,
-        "maintainers": ["mistripple"],
+        "maintainers": [owner_login],
         "category": category,
         "trustTier": "community",
         "license": license_label,

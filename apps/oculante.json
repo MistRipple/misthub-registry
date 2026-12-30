@@ -2,7 +2,7 @@
   "id": "oculante",
   "name": "Oculante",
   "author": "Johann Woelper",
-  "maintainers": ["mistripple"],
+  "maintainers": ["woelper"],
   "category": "media",
   "trustTier": "community",
   "license": "MIT",

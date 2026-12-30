@@ -2,7 +2,7 @@
   "id": "zed",
   "name": "Zed",
   "author": "Zed Industries",
-  "maintainers": ["mistripple"],
+  "maintainers": ["zed-industries"],
   "category": "developer",
   "trustTier": "community",
   "license": "GPL-3.0 / Apache-2.0",

@@ -2,7 +2,7 @@
   "id": "alacritty",
   "name": "Alacritty",
   "author": "Alacritty",
-  "maintainers": ["mistripple"],
+  "maintainers": ["alacritty"],
   "category": "developer",
   "trustTier": "community",
   "license": "Apache-2.0",

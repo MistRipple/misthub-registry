@@ -2,7 +2,7 @@
   "id": "handy",
   "name": "Handy",
   "author": "CJ Pais",
-  "maintainers": ["mistripple"],
+  "maintainers": ["cjpais"],
   "category": "system",
   "trustTier": "community",
   "license": "MIT",

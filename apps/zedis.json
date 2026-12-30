@@ -2,7 +2,7 @@
   "id": "zedis",
   "name": "Zedis",
   "author": "vicanso",
-  "maintainers": ["mistripple"],
+  "maintainers": ["vicanso"],
   "category": "developer",
   "trustTier": "community",
   "license": "Apache-2.0",
