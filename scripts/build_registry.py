@@ -421,6 +421,23 @@ def is_likely_screenshot_url(url: str) -> bool:
     if "/actions/workflows/" in low or "/badge" in low or "badge.svg" in low:
         return False
     clean_path = low.split("?")[0].split("#")[0]
+    if any(
+        k in clean_path
+        for k in (
+            "sponsor",
+            "wechat",
+            "alipay",
+            "qq-group",
+            "qq_group",
+            "qrcode",
+            "qr-code",
+            "donate",
+            "patreon",
+            "ko-fi",
+            "buymeacoffee",
+        )
+    ):
+        return False
     if clean_path.endswith(".svg") or clean_path.endswith(".ico"):
         return False
     # Accept standard image extensions OR GitHub user-attachments / camo assets
@@ -994,7 +1011,7 @@ def main() -> None:
 
         # Sync GitHub stats (stars & total downloads), README screenshots, latest release date, and auto-discovered icon
         owner_repo = extract_github_owner_repo(app.get("repoUrl", ""))
-        has_explicit_shots = bool(app.get("screenshots"))
+        has_explicit_shots = "screenshots" in app
         has_explicit_icon = bool(str(app.get("iconUrl", "") or "").strip())
         local_extracted_icon = os.path.join(ICONS_DIR, f"{app['id']}.png")
         resolved_pub = None

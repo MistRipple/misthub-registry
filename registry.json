@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-30T04:44:21Z",
+  "updatedAt": "2026-12-30T09:22:00Z",
   "apps": [
     {
       "id": "capo",
@@ -1059,7 +1059,7 @@
       "releasesUrl": "https://github.com/l0ng-ai/openidea/releases/latest",
       "issuesUrl": "https://github.com/l0ng-ai/openidea/issues",
       "caskName": "",
-      "fallbackVersion": "0.1.64",
+      "fallbackVersion": "0.1.63",
       "fallbackSizeLabel": "107 MB",
       "install": {
         "mode": "github-releases",
@@ -1136,7 +1136,7 @@
       "releasesUrl": "https://github.com/TriptoAfsin/plugged/releases/latest",
       "issuesUrl": "https://github.com/TriptoAfsin/plugged/issues",
       "caskName": "",
-      "fallbackVersion": "0.9.10",
+      "fallbackVersion": "0.9.9",
       "fallbackSizeLabel": "4.8 MB",
       "install": {
         "mode": "github-releases",
@@ -1210,7 +1210,7 @@
       "releasesUrl": "https://github.com/raphamorim/rio/releases/latest",
       "issuesUrl": "https://github.com/raphamorim/rio/issues",
       "caskName": "rio",
-      "fallbackVersion": "0.6.1",
+      "fallbackVersion": "0.6.0",
       "fallbackSizeLabel": "18.2 MB",
       "install": {
         "mode": "github-releases",
@@ -1374,6 +1374,79 @@
         "downloads": 95336
       },
       "latestReleasedAt": "2026-12-28T08:03:19Z"
+    },
+    {
+      "id": "winc",
+      "name": "Winc",
+      "author": "DEEIX-AI",
+      "maintainers": [
+        "DEEIX-AI"
+      ],
+      "category": "developer",
+      "trustTier": "community",
+      "license": "GPL-3.0",
+      "rustStack": "Rust · CPUI",
+      "bundleId": "com.deeix.winc",
+      "appBundleName": "winc.app",
+      "minMacOS": "11.0",
+      "arch": "multi",
+      "categoryZh": "编程开发",
+      "categoryEn": "Code Editor",
+      "taglineZh": "Rust 与自研 CPUI 打造的 95ms 极速桌面代码编辑器",
+      "taglineEn": "Ultra-fast Rust desktop code editor powered by CPUI (95 ms cold start)",
+      "summaryZh": "社区收录 · 官方 GitHub Releases 直链。Winc 采用纯 Rust（97.1%）与自研跨平台界面库 CPUI 构建，冷启动至首帧仅约 95 ms，打开超大文件依然保持低内存与 0.6 ms 丝滑滚动，内置终端、Git 与现代代码编辑能力。",
+      "summaryEn": "Community curated via official GitHub Releases. Built with Rust (97.1%) and the custom CPUI toolkit for ~95 ms cold start, ultra-low memory footprint on huge files, instant keystroke latency, built-in terminal, and Git integration.",
+      "residencyZh": "独立原生 .app，零 Electron",
+      "residencyEn": "Standalone native .app, zero Electron",
+      "accentHex": "#4F7DF3",
+      "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/winc.png",
+      "screenshots": [],
+      "homepageUrl": "https://winc.si",
+      "repoUrl": "https://github.com/DEEIX-AI/Winc",
+      "releasesUrl": "https://github.com/DEEIX-AI/Winc/releases/latest",
+      "issuesUrl": "https://github.com/DEEIX-AI/Winc/issues",
+      "caskName": "",
+      "fallbackVersion": "0.4.0",
+      "fallbackSizeLabel": "13.3 MB",
+      "install": {
+        "mode": "github-releases",
+        "githubRepo": "DEEIX-AI/Winc",
+        "assetRegex": "(?i)^Winc-.*-macos-(arm64|x64)\\.dmg$",
+        "resolvedByArch": {
+          "arm64": {
+            "version": "0.4.0",
+            "assetId": 953324983,
+            "downloadUrl": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-macos-arm64.dmg",
+            "sha256": "2d034bec7fb9b2d186405eba2094951dbef5a4366c9d8721bf5aafadaa7d5885",
+            "sizeBytes": 13921255,
+            "notes": "### ✨ Feature\r\n\r\n- Add `editor.indentGuides` (\"Indent Guides\") setting (`true`, `\"active\"`, or `false`) to control vertical indentation guide lines in the editor (#2449)\r\n- Add `editor.mouseWheelScrollSensitivity` (\"Mouse Wheel Speed\") under \"Settings › Appearance\" to scale mouse-wheel scroll distance from 0.25 to 5 (#2874)\r\n- Add `editor.tabBarNavigation` to show \"Back\" and \"Forward\" navigation buttons on the left of the editor tab bar (#2589)\r\n- Add `editor.tabActionCloseVisibility` (\"Tab Close Button\") under \"Settings › Files › Tabs\" to hide close buttons on editor tabs (#2755)\r\n- Add \"Compare Selected Files\" to the tab context menu when two text tabs are selected, including unsaved edits (#2505)\r\n- Add \"Copy to New Window\" to the tab context menu and command palette to clone selected tabs into a new window (#2846)\r\n- Add \"Go to Last Tab\" (`selectLastTab`) action with VS Code keymap import support (#2675)\r\n- Add \"Scroll Line Up\" and \"Scroll Line Down\" commands across editors, diff views, uncommitted changes, and editable Markdown preview, bound to `Ctrl+Up` and `Ctrl+Down` in the VS Code keymap on Windows and Linux (#2509)\r\n- Support code completion across multiple cursors in a single undo step (#2940)\r\n- Support folding multi-line block comments and consecutive line comments (#2732)\r\n- Support language server folding ranges and linked tag editing (#1941)\r\n- Reuse attached language servers for manual and on-save formatting and `source.fixAll` when no external formatter, fi",
+            "syncedAt": "2026-12-30T09:17:52Z",
+            "publishedAt": "2026-12-27T16:51:45Z"
+          },
+          "x86_64": {
+            "version": "0.4.0",
+            "assetId": 953325035,
+            "downloadUrl": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-macos-x64.dmg",
+            "sha256": "f850dc4611394b562cbfa059549c512dc2bdebbf5eea2d36b28c29dd01e35271",
+            "sizeBytes": 15294770,
+            "notes": "### ✨ Feature\r\n\r\n- Add `editor.indentGuides` (\"Indent Guides\") setting (`true`, `\"active\"`, or `false`) to control vertical indentation guide lines in the editor (#2449)\r\n- Add `editor.mouseWheelScrollSensitivity` (\"Mouse Wheel Speed\") under \"Settings › Appearance\" to scale mouse-wheel scroll distance from 0.25 to 5 (#2874)\r\n- Add `editor.tabBarNavigation` to show \"Back\" and \"Forward\" navigation buttons on the left of the editor tab bar (#2589)\r\n- Add `editor.tabActionCloseVisibility` (\"Tab Close Button\") under \"Settings › Files › Tabs\" to hide close buttons on editor tabs (#2755)\r\n- Add \"Compare Selected Files\" to the tab context menu when two text tabs are selected, including unsaved edits (#2505)\r\n- Add \"Copy to New Window\" to the tab context menu and command palette to clone selected tabs into a new window (#2846)\r\n- Add \"Go to Last Tab\" (`selectLastTab`) action with VS Code keymap import support (#2675)\r\n- Add \"Scroll Line Up\" and \"Scroll Line Down\" commands across editors, diff views, uncommitted changes, and editable Markdown preview, bound to `Ctrl+Up` and `Ctrl+Down` in the VS Code keymap on Windows and Linux (#2509)\r\n- Support code completion across multiple cursors in a single undo step (#2940)\r\n- Support folding multi-line block comments and consecutive line comments (#2732)\r\n- Support language server folding ranges and linked tag editing (#1941)\r\n- Reuse attached language servers for manual and on-save formatting and `source.fixAll` when no external formatter, fi",
+            "syncedAt": "2026-12-30T09:17:54Z",
+            "publishedAt": "2026-12-27T16:51:45Z"
+          }
+        }
+      },
+      "residualPaths": [
+        "Library/Application Support/com.deeix.winc",
+        "Library/Preferences/com.deeix.winc.plist",
+        "Library/Caches/com.deeix.winc",
+        "Library/Saved Application State/com.deeix.winc.savedState"
+      ],
+      "auditedScripts": [],
+      "githubStats": {
+        "stars": 9020,
+        "downloads": 26653
+      },
+      "latestReleasedAt": "2026-12-27T16:51:45Z"
     },
     {
       "id": "yaak",
