@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "registryRepo": "MistRipple/misthub-registry",
-  "updatedAt": "2026-12-31T14:36:14Z",
+  "updatedAt": "2026-12-31T22:56:36Z",
   "apps": [
     {
       "id": "capo",
@@ -54,7 +54,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 4,
-        "downloads": 244
+        "downloads": 252
       },
       "latestReleasedAt": "2026-12-28T16:47:58Z",
       "screenshots": [
@@ -139,7 +139,7 @@
       ],
       "githubStats": {
         "stars": 2,
-        "downloads": 243
+        "downloads": 245
       },
       "latestReleasedAt": "2026-12-28T16:49:59Z",
       "screenshots": [
@@ -223,7 +223,7 @@
       ],
       "githubStats": {
         "stars": 3,
-        "downloads": 280
+        "downloads": 283
       },
       "latestReleasedAt": "2026-12-29T15:44:41Z",
       "screenshots": [
@@ -282,7 +282,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2,
-        "downloads": 278
+        "downloads": 282
       },
       "latestReleasedAt": "2026-12-28T16:49:06Z",
       "screenshots": [
@@ -342,7 +342,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 146
+        "downloads": 153
       },
       "latestReleasedAt": "2026-12-28T16:51:32Z",
       "screenshots": [
@@ -402,7 +402,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 1,
-        "downloads": 221
+        "downloads": 228
       },
       "latestReleasedAt": "2026-12-29T06:42:08Z",
       "screenshots": [
@@ -508,7 +508,7 @@
       ],
       "githubStats": {
         "stars": 1,
-        "downloads": 189
+        "downloads": 190
       },
       "latestReleasedAt": "2026-12-28T16:50:46Z",
       "screenshots": [
@@ -593,7 +593,7 @@
       ],
       "githubStats": {
         "stars": 4,
-        "downloads": 227
+        "downloads": 233
       },
       "latestReleasedAt": "2026-12-28T16:47:02Z",
       "screenshots": [
@@ -649,7 +649,7 @@
           "sha256": "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620",
           "sizeBytes": 6136240,
           "notes": "### Packaging\r\n\r\n- Fixed invalid logo SVG attributes\r\n- New `alacritty-escapes(7)` manpage\r\n- Removed broken flash capability from terminfo\r\n\r\n### Added\r\n\r\n- Ability to bind `WheelUp` and `WheelDown` in `mouse.bindings`\r\n- Support TOML 1.1 syntax\r\n- `window.resize_increments` support on Wayland\r\n\r\n### Changed\r\n\r\n- Don't highlight hints on hover when the mouse cursor is hidden\r\n- IME is disabled in Vi mode on X11\r\n- Require explicit tap to enable IME with touch input\r\n- Use built-in font for block elements symbols from `U+1FB82` to `U+1FB8B`\r\n\r\n### Fixed\r\n\r\n- Brief error popup when saving the config file with some editors\r\n- Subprocesses on OpenBSD now run with their CWD set to that of the shell's foreground process.\r\n- Crash when OpenGL context resets\r\n- Crash when committing text with some IMEs on macOS\r\n- Signal termination skipping resource cleanup",
-          "syncedAt": "2026-12-31T14:35:22Z",
+          "syncedAt": "2026-12-31T22:55:34Z",
           "publishedAt": "2026-04-06T19:24:18Z"
         }
       },
@@ -659,8 +659,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 66779,
-        "downloads": 1131169
+        "stars": 66791,
+        "downloads": 1131499
       },
       "latestReleasedAt": "2026-04-06T19:24:18Z"
     },
@@ -713,7 +713,7 @@
           "sha256": "d0b47823c823302048cdf2b75304cc06a5579efdf47949f81fe5458119237a0e",
           "sizeBytes": 231830353,
           "notes": "## New\n\n- **Links can switch to a tab you already have open.** Set \"Switch to existing tabs\" in Settings › Tabs › Links to reuse the open tab in this profile. Peek and Little Ardia still come first. Thanks, [@narasaka](https://github.com/ardia-browser/ardia/pull/10276).\n- **A compact command bar for new tabs.** With \"New tab opens\" set to Command bar, choose Compact in Settings › Appearance › New tabs › \"Command bar style\" to open just the search field. \"Show pinned tab suggestions\" lists your pinned tabs before you type. Thanks, [@Trixmas](https://github.com/ardia-browser/ardia/pull/12059).\n- **Mix a profile's theme on a color pad.** In Settings › Profiles, drag the theme's colors around and watch the window change, then set the intensity and grain. Double-click a color to set its lightness, exact value, blur and direction. Thanks, [@santissimoo](https://github.com/ardia-browser/ardia/pull/12311).\n- **Pages have slim scroll bars on Mac, even with a mouse.** They show only while you scroll. If macOS is set to always show scroll bars, or you chose the system style in Settings, they stay as they were.\n- **Choose whether the command bar leads with open tabs.** Turn off \"Switch to open tabs first\" in Settings › General › Search and Return opens the page you typed. ⌘T followed by the address of the tab you're on now opens a new tab either way.\n- **Little Ardia can stay behind other windows, and opens from any app on Windows and Linux.** Turn off \"Keep Little Ardia on top of other ",
-          "syncedAt": "2026-12-31T14:35:26Z",
+          "syncedAt": "2026-12-31T22:55:36Z",
           "publishedAt": "2026-12-24T13:13:07Z"
         }
       },
@@ -725,8 +725,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 6417,
-        "downloads": 100
+        "stars": 6429,
+        "downloads": 1434
       },
       "latestReleasedAt": "2026-12-24T13:13:07Z"
     },
@@ -785,7 +785,7 @@
             "sha256": "8e20de129db6f10521e480cc9240d990b91de5b9d44b600158fdfa5866cecd7c",
             "sizeBytes": 11066133,
             "notes": "## Changelog\n\n### 🐛 Bug Fixes\n\n- Prevented temporary macOS rendering errors during sleep and wake transitions from leaving the model window frozen.\n- Fixed the recorder for \"Hold a modifier key to interact\" extending past the edge of the settings window.\n- Fixed imported keyboard models ignoring keys whose artwork belongs to the other hand.\n\n### 🎨 Interface\n\n- Renamed the shortcut groups and their switches to clearly describe the window, input, motion, and expression shortcuts they control.\n\n## Downloads\n\n- **Windows 10+**: [x64](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat_2.4.2_x64.exe) | ARM64 (runs the x64 build through emulation)\n- **macOS 12+**: [Apple Silicon](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat-2.4.2-aarch64.dmg) | [Intel](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat-2.4.2-x64.dmg) | [Homebrew](https://github.com/ayangweb/Homebrew-BongoCat)\n\n## More models\n\n- [Awesome-BongoCat](https://github.com/ayangweb/Awesome-BongoCat)\n\n## Sponsors\n\n- [NexaRelay](https://api.nexarelay.com)\n- [ChooseC API](https://api.choosec.cn)\n\n---\n\n## 更新日志\n\n### 🐛 问题修复\n\n- 修复 macOS 睡眠和唤醒期间的短暂渲染错误可能导致模型窗口一直卡住的问题。\n- 修复「按住修饰键进行交互」的录制框超出设置窗口边缘的问题。\n- 修复导入键盘模型中，按键图片位于另一只手目录时按键无响应的问题。\n\n### 🎨 界面\n\n- 优化快捷键页面的分组和开关名称，让窗口、输入、动作和表情快捷键的归属更清晰。\n\n## 下载地址\n\n- **Windows 10+**: [x64](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat_2.4.2_x64.exe) | ARM64（通过仿真运行 x64 版本）\n- **macOS 12+**: [Apple Silicon](https://",
-            "syncedAt": "2026-12-31T14:35:28Z",
+            "syncedAt": "2026-12-31T22:55:39Z",
             "publishedAt": "2026-12-29T15:42:18Z"
           },
           "x86_64": {
@@ -795,7 +795,7 @@
             "sha256": "b037269fbc757cbf0f9d6a41efaedc61027b624b34e049c0123cb642ac2f4e2c",
             "sizeBytes": 13249441,
             "notes": "## Changelog\n\n### 🐛 Bug Fixes\n\n- Prevented temporary macOS rendering errors during sleep and wake transitions from leaving the model window frozen.\n- Fixed the recorder for \"Hold a modifier key to interact\" extending past the edge of the settings window.\n- Fixed imported keyboard models ignoring keys whose artwork belongs to the other hand.\n\n### 🎨 Interface\n\n- Renamed the shortcut groups and their switches to clearly describe the window, input, motion, and expression shortcuts they control.\n\n## Downloads\n\n- **Windows 10+**: [x64](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat_2.4.2_x64.exe) | ARM64 (runs the x64 build through emulation)\n- **macOS 12+**: [Apple Silicon](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat-2.4.2-aarch64.dmg) | [Intel](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat-2.4.2-x64.dmg) | [Homebrew](https://github.com/ayangweb/Homebrew-BongoCat)\n\n## More models\n\n- [Awesome-BongoCat](https://github.com/ayangweb/Awesome-BongoCat)\n\n## Sponsors\n\n- [NexaRelay](https://api.nexarelay.com)\n- [ChooseC API](https://api.choosec.cn)\n\n---\n\n## 更新日志\n\n### 🐛 问题修复\n\n- 修复 macOS 睡眠和唤醒期间的短暂渲染错误可能导致模型窗口一直卡住的问题。\n- 修复「按住修饰键进行交互」的录制框超出设置窗口边缘的问题。\n- 修复导入键盘模型中，按键图片位于另一只手目录时按键无响应的问题。\n\n### 🎨 界面\n\n- 优化快捷键页面的分组和开关名称，让窗口、输入、动作和表情快捷键的归属更清晰。\n\n## 下载地址\n\n- **Windows 10+**: [x64](https://github.com/ayangweb/BongoCat/releases/download/v2.4.2/BongoCat_2.4.2_x64.exe) | ARM64（通过仿真运行 x64 版本）\n- **macOS 12+**: [Apple Silicon](https://",
-            "syncedAt": "2026-12-31T14:35:28Z",
+            "syncedAt": "2026-12-31T22:55:39Z",
             "publishedAt": "2026-12-29T15:42:18Z"
           }
         }
@@ -808,8 +808,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 25423,
-        "downloads": 131875
+        "stars": 25424,
+        "downloads": 132034
       },
       "latestReleasedAt": "2026-12-29T15:42:18Z"
     },
@@ -849,21 +849,21 @@
       "releasesUrl": "https://github.com/farion1231/cc-switch/releases/latest",
       "issuesUrl": "https://github.com/farion1231/cc-switch/issues",
       "caskName": "",
-      "fallbackVersion": "4.0.66",
+      "fallbackVersion": "4.0.67",
       "fallbackSizeLabel": "50.4 MB",
       "install": {
         "mode": "github-releases",
         "githubRepo": "farion1231/cc-switch",
         "assetRegex": "(?i)^CC-Switch-.*-macOS\\.dmg$",
         "resolved": {
-          "version": "4.0.66",
-          "assetId": 972688544,
-          "downloadUrl": "https://github.com/farion1231/cc-switch/releases/download/v4.0.66/CC-Switch-v4.0.66-macOS.dmg",
-          "sha256": "6dc876370874f6ad435491219482ed624df88b048915112735372e376618cdc8",
-          "sizeBytes": 53245083,
-          "notes": "# CC Switch v4.0.66\n\nWindows 上现在可以从会话管理里一键恢复会话；隐私过滤可以添加自己的关键词和正则规则；请求显示「未定价」时，点一下就能补上价格。界面新增巴西葡萄牙语。\n\nClaude Code 经路由使用时，上游中途报错被当成正常回答、数据库损坏后 CC Switch 打不开、OpenCode 的历史用量越算越多，也都修好了。\n\n**[English →](https://github.com/farion1231/cc-switch/blob/main/docs/release-notes/v4.0.66-en.md) | [日本語版 →](https://github.com/farion1231/cc-switch/blob/main/docs/release-notes/v4.0.66-ja.md)**\n\n## 升级前请看\n\n这一条只和已经添加了 **Kimi For Coding** 的用户有关。Kimi 正在下线旧模型，而更新不会改动已经保存的供应商，请自己改一次：\n\n- **Claude Desktop**：Kimi 官方说明，从 2026 年 12 月 31 日起，不认识的模型名不再自动换成 Kimi 的模型，旧卡片可能报错。请编辑供应商，把「模型映射」里 Sonnet、Opus、Haiku 的「实际请求模型」都改成 `k3.2-flash`。\n- **其他应用**：`kimi-for-coding` 将在 2027 年 1 月 12 日下线。模型名填的是它的，请在这之前改成 `k3.2-flash`；Claude Code 里带 `[1m]` 后缀的，改成 `k3.2-flash[1m]`。\n\n新添加的 Kimi For Coding 默认就是 `k3.2-flash`，不用改。\n\n---\n\n## 会话与隐私过滤\n\n- **Windows 上一键恢复会话**（[#9338](https://github.com/farion1231/cc-switch/pull/9338)，实现 [#9208](https://github.com/farion1231/cc-switch/issues/9208)）：以前只能复制命令，再自己打开终端粘贴。现在点恢复按钮，就会在会话所在的目录打开终端并继续会话。支持 Windows Terminal、PowerShell 和命令提示符，用哪一个取决于设置里的首选终端。Linux 仍然是复制命令。\n- **自定义隐私过滤规则**（[#11111](https://github.com/farion1231/cc-switch/pull/11111)、[#11118](https://github.com/farion1231/cc-switch/pull/11118)，实现 [#11087](https://github.com/farion1231/cc-switch/issues/11087)）：在「设置 → 数据 → 隐私过滤器」里点「管理规则」，可以添加关键词或正则，用来保护项目名称、特殊格式的密钥等内容，每条规则都能设置自己的占位符，并当场预览效果。内置规则也可以逐条查看和停用。隐私过滤只在路由和聚合模式下生效。\n\n## 用量与额度\n\n- **「未定价」可以直接补价格**（[#11089](https://github.com/farion1231/cc-switch/pull/11089)，见 [#9200](https://github.com/far",
-          "syncedAt": "2026-12-31T14:35:31Z",
-          "publishedAt": "2026-12-30T16:15:01Z"
+          "version": "4.0.67",
+          "assetId": 978654586,
+          "downloadUrl": "https://github.com/farion1231/cc-switch/releases/download/v4.0.67/CC-Switch-v4.0.67-macOS.dmg",
+          "sha256": "ecbd8626c80b88962cf1178eea88654a99b7a9109313ad081f61ca8b49167465",
+          "sizeBytes": 53446266,
+          "notes": "# CC Switch v4.0.67\n\n年底了，CC Switch 可以为你生成一份年度报告，回顾这一年用 AI 编程的情况，还能存成海报分享。供应商也可以单独设置代理了，需要代理的走代理，其他的不受影响。\n\nQoder CLI 的缓存命中率只显示一半、费用偏高，Codex 压缩时切换模型后用量记错模型，以及 Skill 导入失败后留下不完整的文件，也都修好了。\n\n**[English →](https://github.com/farion1231/cc-switch/blob/main/docs/release-notes/v4.0.67-en.md) | [日本語版 →](https://github.com/farion1231/cc-switch/blob/main/docs/release-notes/v4.0.67-ja.md)**\n\n---\n\n## 年度报告\n\n[#11190](https://github.com/farion1231/cc-switch/pull/11190)，实现 [#10676](https://github.com/farion1231/cc-switch/issues/10676)\n\n- **在哪里打开**：「设置 → 关于」里的「年度报告」。更新后弹出的更新摘要里也有入口。\n- **能看到什么**：全年的 Token 总量、每天的活跃情况、一天里最忙的时段、常用的工具和模型，还有 AI 替你跑了多少条命令、提交了多少次代码。最后会根据使用习惯点亮徽章、生成一段画像，语气可以选「中性」或「锐评」。\n- **分享海报**：可以保存成 PNG 或直接复制图片，有浅色和深色两种。\n- **数据只来自本机，不上传**：命令只统计类别和次数，不保存内容。\n- **统计范围**：命令、提交、MCP、Skill 等次数只包含 Claude Code 和 Codex，并且只能从还在本机的会话日志里统计。更新后第一次统计要读完这些日志，日志多时需要等一会儿。\n\n## 供应商单独设置代理\n\n[#9348](https://github.com/farion1231/cc-switch/pull/9348)、[#11197](https://github.com/farion1231/cc-switch/pull/11197)，见 [#9673](https://github.com/farion1231/cc-switch/issues/9673)\n\n编辑第三方供应商，在「代理地址」里填这家要走的代理，支持 http、https、socks5 和 socks5h，用户名和密码可选。Claude Code、Codex、Grok Build 和 Antigravity 的这一项在「高级选项」里。使用前请注意：\n\n- **全局代理优先**：「设置 → 网络」里填了全局出站代理，各家单独设置的代理就不生效。想按供应商区分，请先清空全局代理。没有单独设置的供应商跟随系统代理。\n- **直连模式下，对话不走这个代理**：它只对 CC Switch 发出的请求生效，包括经路由或聚合转发的请求、测速、获取模型列表和用量查询。直连时，Claude Code、Codex 等应用自己连接供应商；想让对话也走代理，请使用路由或聚合模式。\n\n## 用量统计\n\n- **Qoder CLI 的缓存命中率只有实际的一半，费用偏高**（见 [#11187](https://github.com/farion1231/cc-switch/issues/11",
+          "syncedAt": "2026-12-31T22:55:42Z",
+          "publishedAt": "2026-12-31T15:02:47Z"
         }
       },
       "residualPaths": [
@@ -874,10 +874,10 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 165500,
-        "downloads": 1510587
+        "stars": 165538,
+        "downloads": 1489195
       },
-      "latestReleasedAt": "2026-12-30T16:15:01Z"
+      "latestReleasedAt": "2026-12-31T15:02:47Z"
     },
     {
       "id": "handy",
@@ -928,7 +928,7 @@
             "sha256": "b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83",
             "sizeBytes": 15363329,
             "notes": "bugfixes and Cohere 2.0 is out, give it a go!!\r\n\r\n## What's Changed\r\n* fix: honor remote-control flags on a cold start by @nemofq in https://github.com/cjpais/Handy/pull/2557\r\n* fix: stable tray icon ID so Linux desktops remember tray settings by @cjpais in https://github.com/cjpais/Handy/pull/2563\r\n* build(linux): drop the OpenBLAS dependency by @cjpais in https://github.com/cjpais/Handy/pull/2565\r\n* Update dev docs to reflect cmake being required on macOS by @pdavies in https://github.com/cjpais/Handy/pull/2567\r\n* chore: update transcribe-cpp to 0.5.0 by @cjpais in https://github.com/cjpais/Handy/pull/2573\r\n* fix(linux): bump pulseaudio to 0.3.2 so streams carry application.process.id by @cjpais in https://github.com/cjpais/Handy/pull/2579\r\n* fix: connect directly to loopback post-processing providers by @cjpais in https://github.com/cjpais/Handy/pull/2580\r\n* fix: localize the recording overlay cancel button label by @johnjheejin in https://github.com/cjpais/Handy/pull/2591\r\n* fix(macos): mute faster through CoreAudio instead of osascript by @thatlev in https://github.com/cjpais/Handy/pull/2443\r\n* fix(overlay): fall back when color-mix() is unsupported (macOS 10.15-12) by @profgustavoreis in https://github.com/cjpais/Handy/pull/2608\r\n* fix: fall back to the default WASAPI buffer when 500 ms is rejected by @cjpais in https://github.com/cjpais/Handy/pull/2613\r\n* concrete decisions over tray icon and open at startup by @cjpais in https://github.com/cjpais/Handy/pull/2614\r\n* ch",
-            "syncedAt": "2026-12-31T14:35:33Z",
+            "syncedAt": "2026-12-31T22:55:45Z",
             "publishedAt": "2026-12-07T15:52:37Z"
           },
           "x86_64": {
@@ -938,7 +938,7 @@
             "sha256": "db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6",
             "sizeBytes": 15609035,
             "notes": "bugfixes and Cohere 2.0 is out, give it a go!!\r\n\r\n## What's Changed\r\n* fix: honor remote-control flags on a cold start by @nemofq in https://github.com/cjpais/Handy/pull/2557\r\n* fix: stable tray icon ID so Linux desktops remember tray settings by @cjpais in https://github.com/cjpais/Handy/pull/2563\r\n* build(linux): drop the OpenBLAS dependency by @cjpais in https://github.com/cjpais/Handy/pull/2565\r\n* Update dev docs to reflect cmake being required on macOS by @pdavies in https://github.com/cjpais/Handy/pull/2567\r\n* chore: update transcribe-cpp to 0.5.0 by @cjpais in https://github.com/cjpais/Handy/pull/2573\r\n* fix(linux): bump pulseaudio to 0.3.2 so streams carry application.process.id by @cjpais in https://github.com/cjpais/Handy/pull/2579\r\n* fix: connect directly to loopback post-processing providers by @cjpais in https://github.com/cjpais/Handy/pull/2580\r\n* fix: localize the recording overlay cancel button label by @johnjheejin in https://github.com/cjpais/Handy/pull/2591\r\n* fix(macos): mute faster through CoreAudio instead of osascript by @thatlev in https://github.com/cjpais/Handy/pull/2443\r\n* fix(overlay): fall back when color-mix() is unsupported (macOS 10.15-12) by @profgustavoreis in https://github.com/cjpais/Handy/pull/2608\r\n* fix: fall back to the default WASAPI buffer when 500 ms is rejected by @cjpais in https://github.com/cjpais/Handy/pull/2613\r\n* concrete decisions over tray icon and open at startup by @cjpais in https://github.com/cjpais/Handy/pull/2614\r\n* ch",
-            "syncedAt": "2026-12-31T14:35:33Z",
+            "syncedAt": "2026-12-31T22:55:45Z",
             "publishedAt": "2026-12-07T15:52:37Z"
           }
         }
@@ -951,8 +951,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 44441,
-        "downloads": 976320
+        "stars": 44464,
+        "downloads": 977752
       },
       "latestReleasedAt": "2026-12-07T15:52:37Z"
     },
@@ -1003,7 +1003,7 @@
           "sha256": "f5b8b9ea991d14a2d23e3df613ea1f73983e5f59642463fa598a1a4c4f8010e5",
           "sizeBytes": 49829743,
           "notes": "## Hex 3.9.1\n\n> mac: 3.9.0 quit at launch on macOS 15 before Hex could open, and so did every `hex` command. 3.9.1 launches again there. if you're stuck on 3.9.0 on macOS 15, download 3.9.1 from anoma.ly/hex or run `brew upgrade --cask hex`\n\n### fixes\n\n- mac: Hex and the `hex` CLI launch on macOS 15 again. 3.9.0 required a macOS 26 screenshot API at load time; it's now optional and macOS 15 uses the older capture path (#4144, #4145)\n- windows: transcribe on the CPU when the Vulkan loader lists no GPU, instead of hanging on \"Enabling…\" (#4174)\n- meetings: wait about 20 seconds before treating Slack desktop microphone use as a huddle, and split remote lines that hold several quick speaker turns in Labs › Speaker diarization (#4168, #4142)\n- mac: hide a stranded dictation HUD once its dictation ends (#4159)\n- annotate: accept tiny screenshots and text selections and snap recording bounds (#4152)\n\n### new\n\n- meetings: pause the recording and mute your microphone from the recording capsule on mac, and recognize Blood Slack huddles as Slack huddles (#4162, #4141)\n\n### labs (off by default)\n\n- Read text from screen: read text from the focused window with local OCR and use it as dictation context. everything stays on your device after a one-time model download (#4148, #4157)\n- meetings import: import an audio file from the CLI with `hex meetings import` on mac (#4170)\n- New settings window: lists the available keyboard shortcuts (#4164)",
-          "syncedAt": "2026-12-31T14:35:36Z",
+          "syncedAt": "2026-12-31T22:55:48Z",
           "publishedAt": "2026-12-19T02:27:07Z"
         }
       },
@@ -1015,8 +1015,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 12694,
-        "downloads": 154482
+        "stars": 12738,
+        "downloads": 156748
       },
       "latestReleasedAt": "2026-12-19T02:27:07Z"
     },
@@ -1071,7 +1071,7 @@
             "sha256": "58d78bf6812a1513d78989d3e9ec1815bcf248fdbbbd20fed7cdc4d2ae4be193",
             "sizeBytes": 60941264,
             "notes": "## Featured: GPU Support (Beta), Faster macOS bind mounts, Nested Virtualization, Built-in Keychain Helper and Docker API 1.48\n- **GPU passthrough (Beta) across macOS, Windows, and Linux.** Pass host GPUs into containers with `--gpus` or CDI (`--device vendor/class=name`): native Apple Silicon Metal compute bridge and local OpenAI-compatible inference proxy (Ollama, llama.cpp/MLX, LM Studio, vLLM) on macOS, WSL2 DirectX/CUDA GPU passthrough on Windows, and hook-free CDI specs with `sudo kiri gpu setup` on Linux. Includes the `kiri gpu` CLI, built-in Kubernetes 1.37 DRA kubelet plugin (`kiri gpu dra-plugin` / `dra-manifest`), a **Settings → GPU (Beta)** tab with live self-test and inference auto-detection, and a composable **GPU** filter and inline badges in **Containers** and **Compose**.\n- **Faster macOS bind mounts with persistent ownership and POSIX ACL fixes.** Guest kernel virtiofs improvements cut redundant requests with an FSEvents-backed 15-second cache lease (`0020`), persist file ownership across VM restarts (`0019`), keep shared-folder caches warm when other containers stop, and refuse inert `system.posix_acl_*` writes with `EOPNOTSUPP` (`0022`) so GNU `cp -p`, `cp -a`, and `sed -i` preserve file modes.\n- **Opt-in nested virtualization (`/dev/kvm`) and native Hypervisor.framework engine on macOS.** Enable nested virtualization on Apple silicon M3+ (macOS 15+) in **Settings → Resources**, try the opt-in native Hypervisor.framework backend that returns freed memory t",
-            "syncedAt": "2026-12-31T14:35:38Z",
+            "syncedAt": "2026-12-31T22:55:50Z",
             "publishedAt": "2026-12-22T10:11:50Z"
           },
           "x86_64": {
@@ -1081,7 +1081,7 @@
             "sha256": "efcf4f030eb16b19ec91051e150bc9d7e1e76fed7c03f6825da2824207d434e9",
             "sizeBytes": 72920184,
             "notes": "## Featured: GPU Support (Beta), Faster macOS bind mounts, Nested Virtualization, Built-in Keychain Helper and Docker API 1.48\n- **GPU passthrough (Beta) across macOS, Windows, and Linux.** Pass host GPUs into containers with `--gpus` or CDI (`--device vendor/class=name`): native Apple Silicon Metal compute bridge and local OpenAI-compatible inference proxy (Ollama, llama.cpp/MLX, LM Studio, vLLM) on macOS, WSL2 DirectX/CUDA GPU passthrough on Windows, and hook-free CDI specs with `sudo kiri gpu setup` on Linux. Includes the `kiri gpu` CLI, built-in Kubernetes 1.37 DRA kubelet plugin (`kiri gpu dra-plugin` / `dra-manifest`), a **Settings → GPU (Beta)** tab with live self-test and inference auto-detection, and a composable **GPU** filter and inline badges in **Containers** and **Compose**.\n- **Faster macOS bind mounts with persistent ownership and POSIX ACL fixes.** Guest kernel virtiofs improvements cut redundant requests with an FSEvents-backed 15-second cache lease (`0020`), persist file ownership across VM restarts (`0019`), keep shared-folder caches warm when other containers stop, and refuse inert `system.posix_acl_*` writes with `EOPNOTSUPP` (`0022`) so GNU `cp -p`, `cp -a`, and `sed -i` preserve file modes.\n- **Opt-in nested virtualization (`/dev/kvm`) and native Hypervisor.framework engine on macOS.** Enable nested virtualization on Apple silicon M3+ (macOS 15+) in **Settings → Resources**, try the opt-in native Hypervisor.framework backend that returns freed memory t",
-            "syncedAt": "2026-12-31T14:35:38Z",
+            "syncedAt": "2026-12-31T22:55:50Z",
             "publishedAt": "2026-12-22T10:11:50Z"
           }
         }
@@ -1094,8 +1094,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 19914,
-        "downloads": 20701
+        "stars": 19936,
+        "downloads": 20768
       },
       "latestReleasedAt": "2026-12-22T10:11:50Z"
     },
@@ -1147,7 +1147,7 @@
             "sha256": "648f819c822daf5f6622d54830dd3cbb1f42cd8d7f281d982b5d852ce6fff531",
             "sizeBytes": 17329324,
             "notes": "## What's Changed\n* Peer version exchange by @feschber in https://github.com/feschber/lan-mouse/pull/458\n* Update reis to 0.7.0 by @ids1024 in https://github.com/feschber/lan-mouse/pull/462\n* fix(ci): bust stale Homebrew glib cache on macOS runners by @tyvsmith in https://github.com/feschber/lan-mouse/pull/449\n* fix(input-capture/layer_shell): Call read() on guard only once by @ids1024 in https://github.com/feschber/lan-mouse/pull/485\n* fix(libei): only restart the capture session on device change under GNOME by @mrcha033 in https://github.com/feschber/lan-mouse/pull/480\n* nix(chore): set nixpkgs to nixos-26.05, update flake.lock by @onelocked in https://github.com/feschber/lan-mouse/pull/495\n* fix(wlroots): share one virtual keyboard across clients by @0xFlo in https://github.com/feschber/lan-mouse/pull/491\n* fix(macos): Handle @rpath references in dylib bundling script by @dodidev in https://github.com/feschber/lan-mouse/pull/468\n* update to cargo-bundle 0.12.0 by @feschber in https://github.com/feschber/lan-mouse/pull/505\n* feat: add leave_hook symmetric to enter_hook by @tyvsmith in https://github.com/feschber/lan-mouse/pull/448\n* feat: single-instance application support by @tyvsmith in https://github.com/feschber/lan-mouse/pull/407\n* macos: map Print Screen / Scroll Lock / Pause to F13/F14/F15 by @tyvsmith in https://github.com/feschber/lan-mouse/pull/445\n* docs: correct the log level env var in AGENTS.md by @0xFlo in https://github.com/feschber/lan-mouse/pull/490\n* doc",
-            "syncedAt": "2026-12-31T14:35:40Z",
+            "syncedAt": "2026-12-31T22:55:52Z",
             "publishedAt": "2026-12-24T15:46:57Z"
           },
           "x86_64": {
@@ -1157,7 +1157,7 @@
             "sha256": "5ddf81ac20ffcc0c6fd7be02f9aa5176cf81ee0479abc487b9bee8f4118a4496",
             "sizeBytes": 19195013,
             "notes": "## What's Changed\n* Peer version exchange by @feschber in https://github.com/feschber/lan-mouse/pull/458\n* Update reis to 0.7.0 by @ids1024 in https://github.com/feschber/lan-mouse/pull/462\n* fix(ci): bust stale Homebrew glib cache on macOS runners by @tyvsmith in https://github.com/feschber/lan-mouse/pull/449\n* fix(input-capture/layer_shell): Call read() on guard only once by @ids1024 in https://github.com/feschber/lan-mouse/pull/485\n* fix(libei): only restart the capture session on device change under GNOME by @mrcha033 in https://github.com/feschber/lan-mouse/pull/480\n* nix(chore): set nixpkgs to nixos-26.05, update flake.lock by @onelocked in https://github.com/feschber/lan-mouse/pull/495\n* fix(wlroots): share one virtual keyboard across clients by @0xFlo in https://github.com/feschber/lan-mouse/pull/491\n* fix(macos): Handle @rpath references in dylib bundling script by @dodidev in https://github.com/feschber/lan-mouse/pull/468\n* update to cargo-bundle 0.12.0 by @feschber in https://github.com/feschber/lan-mouse/pull/505\n* feat: add leave_hook symmetric to enter_hook by @tyvsmith in https://github.com/feschber/lan-mouse/pull/448\n* feat: single-instance application support by @tyvsmith in https://github.com/feschber/lan-mouse/pull/407\n* macos: map Print Screen / Scroll Lock / Pause to F13/F14/F15 by @tyvsmith in https://github.com/feschber/lan-mouse/pull/445\n* docs: correct the log level env var in AGENTS.md by @0xFlo in https://github.com/feschber/lan-mouse/pull/490\n* doc",
-            "syncedAt": "2026-12-31T14:35:41Z",
+            "syncedAt": "2026-12-31T22:55:52Z",
             "publishedAt": "2026-12-24T15:46:57Z"
           }
         }
@@ -1170,8 +1170,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 5632,
-        "downloads": 28331
+        "stars": 5633,
+        "downloads": 28044
       },
       "latestReleasedAt": "2026-12-24T15:46:57Z",
       "screenshots": []
@@ -1222,7 +1222,7 @@
           "sha256": "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5",
           "sizeBytes": 45483653,
           "notes": "### Features/Changes\r\n\r\n- Add `.har` file extension as recognised JSON language (<https://github.com/lapce/lapce/pull/3853>)\r\n- Remove builds for Ubuntu Oracular, add Ubuntu Plucky (<https://github.com/lapce/lapce/pull/3808>)\r\n\r\n### Bug Fixes\r\n\r\n- Fix mouse wheel scrolling when viewing diff (<https://github.com/lapce/lapce/issues/3821>)\r\n- Fix editor tabs not selectable while appearing selectable (<https://github.com/lapce/lapce/pull/3818>)\r\n- Fix flickering when reordering editor tabs (<https://github.com/lapce/lapce/pull/3818>)\r\n- Fix diff viewer to scroll using mouse (<https://github.com/lapce/lapce/issues/3821>)\r\n- Fix updating window scale when it changes via settings tab (<https://github.com/lapce/lapce/issues/3832>)\r\n- Fix vendor tarball not being included in GitHub release\r\n- Fix cursor style inconsistencies (<https://github.com/lapce/lapce/pull/3819>)",
-          "syncedAt": "2026-12-31T14:35:43Z",
+          "syncedAt": "2026-12-31T22:55:54Z",
           "publishedAt": "2026-01-21T21:44:37Z"
         }
       },
@@ -1233,8 +1233,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 39313,
-        "downloads": 301607
+        "stars": 39312,
+        "downloads": 301772
       },
       "latestReleasedAt": "2026-01-21T21:44:37Z"
     },
@@ -1293,7 +1293,7 @@
             "sha256": "ca80791a798d38ac5fdbd873afa88eb45fb40ba91da8f4c6416cbdf583d4d110",
             "sizeBytes": 119553960,
             "notes": "Beta 2 makes Flectar Mail feel at home on each system, with looks for Windows, macOS, iOS and Android. It brings event reminders and a full event editor, sign-in to Outlook and Microsoft 365 without your own app keys, contacts and calendars over JMAP, and a long list of fixes in reading, writing and syncing mail. It also starts about three times as fast.\n\nThis release includes 2,738 commits since beta 1. Here are the changes you'll notice most.\n\n## Looks\n\n- **A look for your system.** On Windows, macOS, iOS and Android, **Look** in Settings now offers the style of that system, with its font, icons, menus and dialogs. Flectar Mail's own look stays the default. A new choice shows the next time the app starts.\n- **A full menu bar on a Mac**, with the app's commands and their shortcuts. The icon in the Dock has a menu too, to write an email or check for new mail.\n- **Light or Dark goes all the way.** When you choose one of them, title bars and menus on a Mac, the window's frame on Windows and the keyboard on an iPhone follow.\n- **Omarchy colors.** On Omarchy 3.3 or later, Flectar Mail can follow the colors of your theme, except in the Flatpak.\n\n## Speed\n\n- **Starts about three times as fast.** On our Linux test computer, your mail shows about 0.3 seconds after the first start since a reboot, where beta 1 took 0.9. Later starts take about 0.1 seconds instead of 0.4.\n- **A third less memory** of its own with a message open: about 14 MB instead of 21. On Linux, far less of the progr",
-            "syncedAt": "2026-12-31T14:35:46Z",
+            "syncedAt": "2026-12-31T22:55:57Z",
             "publishedAt": "2026-12-24T20:31:50Z"
           },
           "x86_64": {
@@ -1303,7 +1303,7 @@
             "sha256": "933c10991488ff29b4abba883541d7f115c1099c66cd8e39ff95cf52ef11cd21",
             "sizeBytes": 134349840,
             "notes": "Beta 2 makes Flectar Mail feel at home on each system, with looks for Windows, macOS, iOS and Android. It brings event reminders and a full event editor, sign-in to Outlook and Microsoft 365 without your own app keys, contacts and calendars over JMAP, and a long list of fixes in reading, writing and syncing mail. It also starts about three times as fast.\n\nThis release includes 2,738 commits since beta 1. Here are the changes you'll notice most.\n\n## Looks\n\n- **A look for your system.** On Windows, macOS, iOS and Android, **Look** in Settings now offers the style of that system, with its font, icons, menus and dialogs. Flectar Mail's own look stays the default. A new choice shows the next time the app starts.\n- **A full menu bar on a Mac**, with the app's commands and their shortcuts. The icon in the Dock has a menu too, to write an email or check for new mail.\n- **Light or Dark goes all the way.** When you choose one of them, title bars and menus on a Mac, the window's frame on Windows and the keyboard on an iPhone follow.\n- **Omarchy colors.** On Omarchy 3.3 or later, Flectar Mail can follow the colors of your theme, except in the Flatpak.\n\n## Speed\n\n- **Starts about three times as fast.** On our Linux test computer, your mail shows about 0.3 seconds after the first start since a reboot, where beta 1 took 0.9. Later starts take about 0.1 seconds instead of 0.4.\n- **A third less memory** of its own with a message open: about 14 MB instead of 21. On Linux, far less of the progr",
-            "syncedAt": "2026-12-31T14:35:48Z",
+            "syncedAt": "2026-12-31T22:55:57Z",
             "publishedAt": "2026-12-24T20:31:50Z"
           }
         }
@@ -1316,8 +1316,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 6161,
-        "downloads": 11415
+        "stars": 6179,
+        "downloads": 11899
       },
       "latestReleasedAt": "2026-12-24T20:31:50Z"
     },
@@ -1358,21 +1358,21 @@
       "releasesUrl": "https://github.com/thtbee/nectarlink/releases/latest",
       "issuesUrl": "https://github.com/thtbee/nectarlink/issues",
       "caskName": "",
-      "fallbackVersion": "0.1.7",
+      "fallbackVersion": "0.1.8",
       "fallbackSizeLabel": "70 MB",
       "install": {
         "mode": "github-releases",
         "githubRepo": "thtbee/nectarlink",
         "assetRegex": "(?i)^Nectarlink\\-.*\\-macos\\-universal\\.dmg$",
         "resolved": {
-          "version": "0.1.7",
-          "assetId": 877310275,
-          "downloadUrl": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-macos-universal.dmg",
-          "sha256": "535dd254b9982cb4315e3d497ebb3c9397bc4d175979e98ffcb06d1f4bca2c7a",
-          "sizeBytes": 73569112,
-          "notes": "The Shelf is now your clipboard history, with pins, search and Incognito, and you can arrange Home on the PC and on the phone. Your phone's stylus draws on a Windows or Linux PC, a Windows PC can share a single app with the phone, and files go by QR code to any phone or computer nearby, with no app on it. Settings are rebuilt on both apps. The PC can browse the phone's files and back up its texts and calls, and NectarLink can run on a server with no screen. The Mac app now runs on Intel Macs too, with Nectar Island in the menu bar and macOS's own notifications, and Linux gets downloads for 64-bit ARM. Connections use post-quantum encryption and updates are signed. NectarLink now also speaks French, Traditional Chinese, Korean and Arabic.\n\n**Mac users need macOS 14.4 or newer.** When updating from 0.1.6, macOS may ask for Keychain access again. Choose **Always Allow** for NectarLink to use your existing pairings. If you declined, reopen NectarLink and try again. If a permission stops working, turn it off and back on in **System Settings › Privacy & Security**.\n\n### Downloads\n\n| Download | For | Needs |\n|---|---|---|\n| [Nectarlink-0.1.7-x64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-x64-setup.exe) | Windows | Windows 10 (2004+) or 11, 64-bit Intel or AMD |\n| [Nectarlink-0.1.7-arm64-setup.exe](https://github.com/thtbee/nectarlink/releases/download/v0.1.7/Nectarlink-0.1.7-arm64-setup.exe) | Windows on ARM | Windows 11 on ARM (Snapdra",
-          "syncedAt": "2026-12-31T14:35:50Z",
-          "publishedAt": "2026-12-14T07:40:56Z"
+          "version": "0.1.8",
+          "assetId": 978652441,
+          "downloadUrl": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-macos-universal.dmg",
+          "sha256": "945589379c82dc6e01d0b838c0dacb541a251ffb22fe178846fa5b1d1bb324e0",
+          "sizeBytes": 81713171,
+          "notes": "See another Android phone's screen on your phone or tablet, or another PC's screen on this one, and use a laptop as one more monitor. Arrange phones, tablets and PCs around your monitors, and the mouse and keyboard of a Windows PC, and now of a Mac too, go over to them.\n\nControl PC takes your own buttons, pages and gestures, and the gamepad is redesigned. Your phone and PC can share a Wi-Fi network, calls can play on a speaker of their own on Windows and a Mac, and chat notes wait until the other device is back. There's a widget for KDE Plasma 6, and NectarLink now also speaks Persian.\n\nWith USB debugging set up, the connection moves onto a USB cable when you plug it in, and back to the network when you unplug it. Files go faster over Wi-Fi, and updates still arrive when GitHub can't be reached. The PC app has one slim bar at the top and smoother animations, and the texts of both apps are shorter.\n\n**Update both your PC and your phone.** What's new between two devices needs 0.1.8 on both.\n\n**Before you update:** on Windows, the update needs up to 400 MB of free space. The PC app keeps a copy of its database for up to 30 days, which you need to [go back to 0.1.7](https://github.com/thtbee/nectarlink/blob/main/docs/guide/troubleshooting.md#going-back-to-an-older-version). Unpairing a device or **Clear everything** deletes that copy.\n\n**After you update:** if you look at your PC's folders from your phone (**Your PC in your pocket**), turn on **See this PC's folders** for that ph",
+          "syncedAt": "2026-12-31T22:56:00Z",
+          "publishedAt": "2026-12-31T18:08:56Z"
         }
       },
       "residualPaths": [
@@ -1383,10 +1383,10 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 11528,
-        "downloads": 4816
+        "stars": 11576,
+        "downloads": 4833
       },
-      "latestReleasedAt": "2026-12-14T07:40:56Z"
+      "latestReleasedAt": "2026-12-31T18:08:56Z"
     },
     {
       "id": "neovide",
@@ -1435,7 +1435,7 @@
             "sha256": "58c48de2d87d2ee396ee119d11b14e29259d9395cd609128613ce3fc2191be84",
             "sizeBytes": 9769248,
             "notes": "## What's Changed\r\n\r\n* fix: avoid stdin hanging on linux desktop launchers by @falcucci in https://github.com/neovide/neovide/pull/3666\r\n\r\nNeovide will always be free and open-source.\r\n\r\n[Sponsorship](https://github.com/sponsors/neovide) is highly appreciated.\r\n\r\n\r\n**Full Changelog**: https://github.com/neovide/neovide/compare/0.17.6...0.17.7",
-            "syncedAt": "2026-12-31T14:35:52Z",
+            "syncedAt": "2026-12-31T22:56:02Z",
             "publishedAt": "2026-12-06T20:04:29Z"
           },
           "x86_64": {
@@ -1445,7 +1445,7 @@
             "sha256": "10a2b79461e3f28fa8deffbfa11c9eb5a001c7843921f516156eb6364945f0a4",
             "sizeBytes": 10227218,
             "notes": "## What's Changed\r\n\r\n* fix: avoid stdin hanging on linux desktop launchers by @falcucci in https://github.com/neovide/neovide/pull/3666\r\n\r\nNeovide will always be free and open-source.\r\n\r\n[Sponsorship](https://github.com/sponsors/neovide) is highly appreciated.\r\n\r\n\r\n**Full Changelog**: https://github.com/neovide/neovide/compare/0.17.6...0.17.7",
-            "syncedAt": "2026-12-31T14:35:52Z",
+            "syncedAt": "2026-12-31T22:56:02Z",
             "publishedAt": "2026-12-06T20:04:29Z"
           }
         }
@@ -1456,8 +1456,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 15389,
-        "downloads": 326230
+        "stars": 15390,
+        "downloads": 326355
       },
       "latestReleasedAt": "2026-12-06T20:04:29Z"
     },
@@ -1509,7 +1509,7 @@
             "sha256": "8ddf2bf85bd804d6648ea82ded24d7f40e1040e00d78e0863f4ef9c1a9de810a",
             "sizeBytes": 22501816,
             "notes": "# refs/tags/0.9.6 (2026-10-05)\n\n### :beetle: Bug Fixes\n\n* Intel Mac build no longer fails when the library paths do not fit (96d1079d)\n\n### :green_apple: Chore\n\n* Sign and notarise the Mac app in the release (7bc3d647)\n\n\n## Changes from 0.9.5\n\n0.9.5 was tagged but never published. Its changes are part of this release:\n\n### :beetle: Bug Fixes\n\n* Touchpad scrolling in the UI is no longer ten times too slow (5fe3a5ad)\n* Slider handle stays filled, section carets are centered (68a54730)\n* Perspective crop works when added again, measure section is tidy (a05f9679)\n* Changing the UI scale no longer runs away or ignores the display scale (b7aed01a)\n* \"Update position\" in the compare list works again (96c2bd4b)\n* Perspective crop shows its handles and outline again (51e59cf7)\n* Measure tool draws its rectangle again (bc03a14f)\n* Slider value stays inside narrow panels (7f2f6eb5)\n* Mac app no longer needs liblcms2 from Homebrew (01a4193b)\n* Starting no longer hangs when stdin is an open pipe (a291920f)\n* Custom sliders have a handle and rail again (e3ed1f18)\n* Window no longer turns see-through around half transparent pixels (02d14c6a)\n* Shortcuts work again after the notan 0.14 update (6853e3cb)\n\n### :green_apple: Chore\n\n* Releases are published as pre-release, crates.io is a separate step (8e447d33)\n* Compare list test cycles through three items (65c9052f)\n* UI test covers adding a perspective crop a second time (2f4b01b3)\n* UI test for the perspective crop (ab7f9ae6)\n* UI test for ",
-            "syncedAt": "2026-12-31T14:35:53Z",
+            "syncedAt": "2026-12-31T22:56:05Z",
             "publishedAt": "2026-10-05T06:57:16Z"
           },
           "x86_64": {
@@ -1519,7 +1519,7 @@
             "sha256": "e318a582d91da6af8d818fdc6152cff2080e99a64302d198e88678add8be3b53",
             "sizeBytes": 24942811,
             "notes": "# refs/tags/0.9.6 (2026-10-05)\n\n### :beetle: Bug Fixes\n\n* Intel Mac build no longer fails when the library paths do not fit (96d1079d)\n\n### :green_apple: Chore\n\n* Sign and notarise the Mac app in the release (7bc3d647)\n\n\n## Changes from 0.9.5\n\n0.9.5 was tagged but never published. Its changes are part of this release:\n\n### :beetle: Bug Fixes\n\n* Touchpad scrolling in the UI is no longer ten times too slow (5fe3a5ad)\n* Slider handle stays filled, section carets are centered (68a54730)\n* Perspective crop works when added again, measure section is tidy (a05f9679)\n* Changing the UI scale no longer runs away or ignores the display scale (b7aed01a)\n* \"Update position\" in the compare list works again (96c2bd4b)\n* Perspective crop shows its handles and outline again (51e59cf7)\n* Measure tool draws its rectangle again (bc03a14f)\n* Slider value stays inside narrow panels (7f2f6eb5)\n* Mac app no longer needs liblcms2 from Homebrew (01a4193b)\n* Starting no longer hangs when stdin is an open pipe (a291920f)\n* Custom sliders have a handle and rail again (e3ed1f18)\n* Window no longer turns see-through around half transparent pixels (02d14c6a)\n* Shortcuts work again after the notan 0.14 update (6853e3cb)\n\n### :green_apple: Chore\n\n* Releases are published as pre-release, crates.io is a separate step (8e447d33)\n* Compare list test cycles through three items (65c9052f)\n* UI test covers adding a perspective crop a second time (2f4b01b3)\n* UI test for the perspective crop (ab7f9ae6)\n* UI test for ",
-            "syncedAt": "2026-12-31T14:35:53Z",
+            "syncedAt": "2026-12-31T22:56:05Z",
             "publishedAt": "2026-10-05T06:57:16Z"
           }
         }
@@ -1531,8 +1531,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 1830,
-        "downloads": 4651
+        "stars": 1832,
+        "downloads": 4656
       },
       "latestReleasedAt": "2026-10-05T06:57:16Z",
       "screenshots": [
@@ -1598,7 +1598,7 @@
             "sha256": "90982c46f0ace1203f3652396deca218c53a0bdf9d16290d10a1a2c7f6dd82b2",
             "sizeBytes": 97959305,
             "notes": "## What's new in v1.0.5\n\nSee and control another PC on your network, let your AI work on it, and keep a project the same on both computers. This version also fixes the black window some people got in 1.0.4, brings back the sound of videos saved without it, and no longer uses hidden PowerShell scripts to control windows and read the clipboard, the most likely reason for the antivirus alerts on Windows.\n\n### New\n- **Control another PC**: open the same screen on two computers of your network, click Control and allow it on the other one. You get its screen, sound, mouse and keyboard. The two computers talk directly, with no account, no server in the middle and no time limit.\n- **In the session**: every monitor, picture quality, the resolution of the other screen, full screen, shortcuts, chat, drawing on the other screen, recording, saved pictures, switching sides, and more than one computer at a time.\n- **Files between computers**: two folders side by side, copy and paste of text, images and files from one to the other, and printing here a file that is there.\n- **When nobody is there**: get in with a password and a code from your phone, or always allow your own computers. Turn the other one on, lock it, restart it or turn it off from here.\n- **Privacy**: turn the other screen black or block its mouse and keyboard while you work. The owner sees everything that is done and stops it with one click.\n- **Full control (Windows)**: choose which of your own computers can also reach the l",
-            "syncedAt": "2026-12-31T14:35:54Z",
+            "syncedAt": "2026-12-31T22:56:07Z",
             "publishedAt": "2026-12-26T06:08:23Z"
           },
           "x86_64": {
@@ -1608,7 +1608,7 @@
             "sha256": "8c7943f2ca41facd7ec8596e222e3cb6ba6ca9c8dd40afc98f60b2d3dc5b9d5c",
             "sizeBytes": 102144728,
             "notes": "## What's new in v1.0.5\n\nSee and control another PC on your network, let your AI work on it, and keep a project the same on both computers. This version also fixes the black window some people got in 1.0.4, brings back the sound of videos saved without it, and no longer uses hidden PowerShell scripts to control windows and read the clipboard, the most likely reason for the antivirus alerts on Windows.\n\n### New\n- **Control another PC**: open the same screen on two computers of your network, click Control and allow it on the other one. You get its screen, sound, mouse and keyboard. The two computers talk directly, with no account, no server in the middle and no time limit.\n- **In the session**: every monitor, picture quality, the resolution of the other screen, full screen, shortcuts, chat, drawing on the other screen, recording, saved pictures, switching sides, and more than one computer at a time.\n- **Files between computers**: two folders side by side, copy and paste of text, images and files from one to the other, and printing here a file that is there.\n- **When nobody is there**: get in with a password and a code from your phone, or always allow your own computers. Turn the other one on, lock it, restart it or turn it off from here.\n- **Privacy**: turn the other screen black or block its mouse and keyboard while you work. The owner sees everything that is done and stops it with one click.\n- **Full control (Windows)**: choose which of your own computers can also reach the l",
-            "syncedAt": "2026-12-31T14:35:54Z",
+            "syncedAt": "2026-12-31T22:56:07Z",
             "publishedAt": "2026-12-26T06:08:23Z"
           }
         }
@@ -1621,8 +1621,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 15160,
-        "downloads": 22781
+        "stars": 15164,
+        "downloads": 22827
       },
       "latestReleasedAt": "2026-12-26T06:08:23Z"
     },
@@ -1675,7 +1675,7 @@
             "sha256": "e1166189e14caa847c61d7bcfd316fe2bdaa0ee958daf1c2a1a0e1ab20e6b034",
             "sizeBytes": 120184330,
             "notes": "OpenIDEA 0.1.64 brings command completion to the terminal, inline review of agent edits, MongoDB browsing and gRPC requests in the HTTP Client. This release also expands Python and Django support, improves Maven builds across linked projects, and adds Italian to the interface languages.\n\n### Download\n\n| Architecture | Windows | macOS | Linux |\n|---|---|---|---|\n| x86-64 (64-bit) | [EXE](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64-setup.exe) &nbsp; [MSI](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64_en-US.msi) &nbsp; [Portable](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_windows_x64_portable.zip) | [Intel](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64.dmg) | [AppImage](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_amd64.AppImage) &nbsp; [DEB](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_amd64.deb) &nbsp; [RPM](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA-0.1.64-1.x86_64.rpm) |\n| AArch64 (ARM64) | [EXE](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_arm64-setup.exe) &nbsp; [MSI](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_arm64_en-US.msi) &nbsp; [Portable](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_windows_arm64_portable.zip) | [Apple Silicon](https",
-            "syncedAt": "2026-12-31T14:35:56Z",
+            "syncedAt": "2026-12-31T22:56:10Z",
             "publishedAt": "2026-12-29T14:38:47Z"
           },
           "x86_64": {
@@ -1685,7 +1685,7 @@
             "sha256": "29522318b4e4c99ca06eac4d7bf691998337903dc6a25cbbb6825fe6bcbe8cab",
             "sizeBytes": 133075963,
             "notes": "OpenIDEA 0.1.64 brings command completion to the terminal, inline review of agent edits, MongoDB browsing and gRPC requests in the HTTP Client. This release also expands Python and Django support, improves Maven builds across linked projects, and adds Italian to the interface languages.\n\n### Download\n\n| Architecture | Windows | macOS | Linux |\n|---|---|---|---|\n| x86-64 (64-bit) | [EXE](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64-setup.exe) &nbsp; [MSI](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64_en-US.msi) &nbsp; [Portable](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_windows_x64_portable.zip) | [Intel](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_x64.dmg) | [AppImage](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_amd64.AppImage) &nbsp; [DEB](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_amd64.deb) &nbsp; [RPM](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA-0.1.64-1.x86_64.rpm) |\n| AArch64 (ARM64) | [EXE](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_arm64-setup.exe) &nbsp; [MSI](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_arm64_en-US.msi) &nbsp; [Portable](https://github.com/l0ng-ai/openidea/releases/download/v0.1.64/OpenIDEA_0.1.64_windows_arm64_portable.zip) | [Apple Silicon](https",
-            "syncedAt": "2026-12-31T14:35:56Z",
+            "syncedAt": "2026-12-31T22:56:10Z",
             "publishedAt": "2026-12-29T14:38:47Z"
           }
         }
@@ -1698,8 +1698,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 18315,
-        "downloads": 89019
+        "stars": 18338,
+        "downloads": 88951
       },
       "latestReleasedAt": "2026-12-29T14:38:47Z"
     },
@@ -1752,7 +1752,7 @@
             "sha256": "97671c763a3e20d19957e34fc2b45e31ef66b5e71b06ccdfc5bd64f647845ed4",
             "sizeBytes": 5353632,
             "notes": "### Added\n- **Scrollbars**: the device list, table, tree, board, details panel, Settings and the command palette show one when there's more below. Drag it, or click the track to jump there.\n- **Port names you can find**: \"Rear USB · port 3\" instead of an ID, grouped by where they are (F03).\n- **A faster free port**: when a device is slow because of its port, the advice names a free one that's faster (F21).\n- **\"Safe to unplug\"** fills the details panel after Safe eject, and the tray menu lists the drives you can eject (F33).\n- **Device history** in the details panel: when it was connected, ejected or dropped out in the last 30 days. Kept only on this computer; turn it off in Settings › Log and data (F43).\n- **Right-click menu** on devices, and **Copy details** (Ctrl+C), without serial numbers.\n- **Keyboard**: Tab reaches every control, with a visible ring. `?` lists the shortcuts.\n- **Sort the table** by clicking a column.\n- **Start when I sign in**, hidden in the tray. Off by default (F61). If you uninstall Plugged while it's on, the Windows uninstaller tells you how to remove the startup shortcut; the install scripts and Scoop remove it for you.\n- **Quiet hours** for notifications, **density** (Dense, Compact, Standard, F62) and an **Animations** switch that follows your system's reduced-motion setting.\n- **Hub power warning** on Linux, when the devices on a hub without its own power supply may ask for more than it gets (F23).\n\n### Changed\n- While Plugged starts, and while ",
-            "syncedAt": "2026-12-31T14:35:58Z",
+            "syncedAt": "2026-12-31T22:56:13Z",
             "publishedAt": "2026-12-30T13:17:44Z"
           },
           "x86_64": {
@@ -1762,7 +1762,7 @@
             "sha256": "fbeb10dffe32ffa717930e5abd5d979724d5458fc10469150c122b02eee61dc4",
             "sizeBytes": 5794410,
             "notes": "### Added\n- **Scrollbars**: the device list, table, tree, board, details panel, Settings and the command palette show one when there's more below. Drag it, or click the track to jump there.\n- **Port names you can find**: \"Rear USB · port 3\" instead of an ID, grouped by where they are (F03).\n- **A faster free port**: when a device is slow because of its port, the advice names a free one that's faster (F21).\n- **\"Safe to unplug\"** fills the details panel after Safe eject, and the tray menu lists the drives you can eject (F33).\n- **Device history** in the details panel: when it was connected, ejected or dropped out in the last 30 days. Kept only on this computer; turn it off in Settings › Log and data (F43).\n- **Right-click menu** on devices, and **Copy details** (Ctrl+C), without serial numbers.\n- **Keyboard**: Tab reaches every control, with a visible ring. `?` lists the shortcuts.\n- **Sort the table** by clicking a column.\n- **Start when I sign in**, hidden in the tray. Off by default (F61). If you uninstall Plugged while it's on, the Windows uninstaller tells you how to remove the startup shortcut; the install scripts and Scoop remove it for you.\n- **Quiet hours** for notifications, **density** (Dense, Compact, Standard, F62) and an **Animations** switch that follows your system's reduced-motion setting.\n- **Hub power warning** on Linux, when the devices on a hub without its own power supply may ask for more than it gets (F23).\n\n### Changed\n- While Plugged starts, and while ",
-            "syncedAt": "2026-12-31T14:35:58Z",
+            "syncedAt": "2026-12-31T22:56:13Z",
             "publishedAt": "2026-12-30T13:17:44Z"
           }
         }
@@ -1773,8 +1773,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 1296,
-        "downloads": 4825
+        "stars": 1308,
+        "downloads": 4930
       },
       "latestReleasedAt": "2026-12-30T13:17:44Z"
     },
@@ -1825,7 +1825,7 @@
           "sha256": "06e8873ffb34a49ee3c15aa845702dcc05c2d0171c279a3415769dae8f6cb742",
           "sizeBytes": 18287245,
           "notes": "**Full Changelog**: https://github.com/raphamorim/rio/blob/v0.6.1/CHANGELOG.md",
-          "syncedAt": "2026-12-31T14:36:00Z",
+          "syncedAt": "2026-12-31T22:56:16Z",
           "publishedAt": "2026-12-29T23:52:36Z"
         }
       },
@@ -1835,8 +1835,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 7877,
-        "downloads": 47684
+        "stars": 7878,
+        "downloads": 47826
       },
       "latestReleasedAt": "2026-12-29T23:52:36Z"
     },
@@ -1884,7 +1884,7 @@
             "sha256": "9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a",
             "sizeBytes": 31416044,
             "notes": "![image](https://github.com/rustdesk/rustdesk/assets/71636191/83754a64-31b8-47f0-8570-da22207759a9)\r\n\r\n| Architecture | Windows | Ubuntu | Mac | Android | Flatpak | iOS | Web |\r\n|--------------|---------|--------|-----|----------|---------|---------|---------|\r\n| x86-64 (64-bit) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.dmg) | [Universal](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-universal-signed.apk) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.flatpak) |  | [Go](https://rustdesk.com/web) |\r\n| AArch64 (ARM64) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64-signed.apk) | [Download](https://github.com/rus",
-            "syncedAt": "2026-12-31T14:36:02Z",
+            "syncedAt": "2026-12-31T22:56:18Z",
             "publishedAt": "2026-12-08T11:40:02Z"
           },
           "x86_64": {
@@ -1894,7 +1894,7 @@
             "sha256": "394f9951c073bc5c6e26a99fe91da84f97287fb4ba933f626bd1afeb90a0120c",
             "sizeBytes": 38140478,
             "notes": "![image](https://github.com/rustdesk/rustdesk/assets/71636191/83754a64-31b8-47f0-8570-da22207759a9)\r\n\r\n| Architecture | Windows | Ubuntu | Mac | Android | Flatpak | iOS | Web |\r\n|--------------|---------|--------|-----|----------|---------|---------|---------|\r\n| x86-64 (64-bit) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.dmg) | [Universal](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-universal-signed.apk) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.flatpak) |  | [Go](https://rustdesk.com/web) |\r\n| AArch64 (ARM64) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64.dmg) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64-signed.apk) | [Download](https://github.com/rus",
-            "syncedAt": "2026-12-31T14:36:02Z",
+            "syncedAt": "2026-12-31T22:56:18Z",
             "publishedAt": "2026-12-08T11:40:02Z"
           }
         }
@@ -1905,8 +1905,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 138877,
-        "downloads": 11211628
+        "stars": 138940,
+        "downloads": 11219121
       },
       "latestReleasedAt": "2026-12-08T11:40:02Z",
       "screenshots": [
@@ -1961,7 +1961,7 @@
           "sha256": "5d96e4262d9853b3aa594ea08cb69fc6297093b9869c040b706127a2e25a4980",
           "sizeBytes": 22954400,
           "notes": "**Already have rustyfiles? It updates itself.** New here? Get it for [Windows](https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Setup.exe) or [Mac](https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-mac.dmg), or see [all downloads](#downloads).\n\nThe biggest update so far: more than 650 pull requests from contributors since 1.3.4.\n\n**Please update.** This version also closes about twenty security problems that people reported to us privately, some of them serious.\n\n## Highlights\n\n### Settings you can find your way in\n\nSettings opens on an Overview with what people ask for most and what you changed last. The search understands questions, forgives typos and says why a result matches. **Changed** lists everything you set differently, and two risky switches undo themselves unless you keep them.\n\n### A Dock on any edge, in one piece if you like\n\nThe Dock can stand on every edge of the screen (@pham-noah, #4402), be one island instead of three (@SonAndE14, #5051), and have its own size on the other monitors (@envyxyz, #5018). The selected window in Alt+Tab is marked by a piece of glass that slides from card to card.\n\n*Find them: search for \"Dock position\" and \"Dock style\" in Settings.*\n\n### Copying, unpacking and sorting take less time\n\nA 4.3 GB file copies between two NVMe drives in about a second on our test PC. Sorting a big folder is up to 4.8 times faster than in 1.3.4 (@IGModify, #5706), and filtering one uses all of yo",
-          "syncedAt": "2026-12-31T14:36:03Z",
+          "syncedAt": "2026-12-31T22:56:20Z",
           "publishedAt": "2026-12-28T08:03:19Z"
         }
       },
@@ -1972,8 +1972,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 28095,
-        "downloads": 100041
+        "stars": 28333,
+        "downloads": 101013
       },
       "latestReleasedAt": "2026-12-28T08:03:19Z"
     },
@@ -2022,7 +2022,7 @@
             "sha256": "2d034bec7fb9b2d186405eba2094951dbef5a4366c9d8721bf5aafadaa7d5885",
             "sizeBytes": 13921255,
             "notes": "### ✨ Feature\r\n\r\n- Add `editor.indentGuides` (\"Indent Guides\") setting (`true`, `\"active\"`, or `false`) to control vertical indentation guide lines in the editor (#2449)\r\n- Add `editor.mouseWheelScrollSensitivity` (\"Mouse Wheel Speed\") under \"Settings › Appearance\" to scale mouse-wheel scroll distance from 0.25 to 5 (#2874)\r\n- Add `editor.tabBarNavigation` to show \"Back\" and \"Forward\" navigation buttons on the left of the editor tab bar (#2589)\r\n- Add `editor.tabActionCloseVisibility` (\"Tab Close Button\") under \"Settings › Files › Tabs\" to hide close buttons on editor tabs (#2755)\r\n- Add \"Compare Selected Files\" to the tab context menu when two text tabs are selected, including unsaved edits (#2505)\r\n- Add \"Copy to New Window\" to the tab context menu and command palette to clone selected tabs into a new window (#2846)\r\n- Add \"Go to Last Tab\" (`selectLastTab`) action with VS Code keymap import support (#2675)\r\n- Add \"Scroll Line Up\" and \"Scroll Line Down\" commands across editors, diff views, uncommitted changes, and editable Markdown preview, bound to `Ctrl+Up` and `Ctrl+Down` in the VS Code keymap on Windows and Linux (#2509)\r\n- Support code completion across multiple cursors in a single undo step (#2940)\r\n- Support folding multi-line block comments and consecutive line comments (#2732)\r\n- Support language server folding ranges and linked tag editing (#1941)\r\n- Reuse attached language servers for manual and on-save formatting and `source.fixAll` when no external formatter, fi",
-            "syncedAt": "2026-12-31T14:36:05Z",
+            "syncedAt": "2026-12-31T22:56:23Z",
             "publishedAt": "2026-12-27T16:51:45Z"
           },
           "x86_64": {
@@ -2032,7 +2032,7 @@
             "sha256": "f850dc4611394b562cbfa059549c512dc2bdebbf5eea2d36b28c29dd01e35271",
             "sizeBytes": 15294770,
             "notes": "### ✨ Feature\r\n\r\n- Add `editor.indentGuides` (\"Indent Guides\") setting (`true`, `\"active\"`, or `false`) to control vertical indentation guide lines in the editor (#2449)\r\n- Add `editor.mouseWheelScrollSensitivity` (\"Mouse Wheel Speed\") under \"Settings › Appearance\" to scale mouse-wheel scroll distance from 0.25 to 5 (#2874)\r\n- Add `editor.tabBarNavigation` to show \"Back\" and \"Forward\" navigation buttons on the left of the editor tab bar (#2589)\r\n- Add `editor.tabActionCloseVisibility` (\"Tab Close Button\") under \"Settings › Files › Tabs\" to hide close buttons on editor tabs (#2755)\r\n- Add \"Compare Selected Files\" to the tab context menu when two text tabs are selected, including unsaved edits (#2505)\r\n- Add \"Copy to New Window\" to the tab context menu and command palette to clone selected tabs into a new window (#2846)\r\n- Add \"Go to Last Tab\" (`selectLastTab`) action with VS Code keymap import support (#2675)\r\n- Add \"Scroll Line Up\" and \"Scroll Line Down\" commands across editors, diff views, uncommitted changes, and editable Markdown preview, bound to `Ctrl+Up` and `Ctrl+Down` in the VS Code keymap on Windows and Linux (#2509)\r\n- Support code completion across multiple cursors in a single undo step (#2940)\r\n- Support folding multi-line block comments and consecutive line comments (#2732)\r\n- Support language server folding ranges and linked tag editing (#1941)\r\n- Reuse attached language servers for manual and on-save formatting and `source.fixAll` when no external formatter, fi",
-            "syncedAt": "2026-12-31T14:36:05Z",
+            "syncedAt": "2026-12-31T22:56:23Z",
             "publishedAt": "2026-12-27T16:51:45Z"
           }
         }
@@ -2045,8 +2045,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 9922,
-        "downloads": 30015
+        "stars": 10035,
+        "downloads": 30402
       },
       "latestReleasedAt": "2026-12-27T16:51:45Z"
     },
@@ -2099,7 +2099,7 @@
             "sha256": "9e33bd239292fca9645a4ee6c29ced1cd40ca7a741d9dbcc18a3b1e142594ee8",
             "sizeBytes": 69188323,
             "notes": "![Yaak 2026.9.1](https://yaak.app/changelog-og/2026.9.1/banner.png?v=3)\n\nThe [changelog for 2026.9.1](https://yaak.app/changelog/2026.9.1) has the full write-up, with screenshots of the headline features. Here's everything that changed.\n\n### 🛠️ Fixed\n\n- Update the bundled Node.js runtime and the HTTP engine to patch the Brotli decoder vulnerability (CVE-2026-111497) ([feedback](https://yaak.app/feedback/posts/yaaknode-exe-contains-critical-vulnerability-cve-2026-111497))\n\n<br>\n\n> *These binaries follow Yaak's [pricing terms](https://yaak.app/pricing): free for personal use, license required for commercial use. The source is MIT licensed and can be built and run for free, for both personal and commercial use.*\n\n<!-- generated-by-yaak-releases -->",
-            "syncedAt": "2026-12-31T14:36:06Z",
+            "syncedAt": "2026-12-31T22:56:26Z",
             "publishedAt": "2026-11-01T17:03:45Z"
           },
           "x86_64": {
@@ -2109,7 +2109,7 @@
             "sha256": "82793a5635db3f996a757b52f0f9c49461c6f45c9c36492c07c867ad09ed6ce7",
             "sizeBytes": 72671466,
             "notes": "![Yaak 2026.9.1](https://yaak.app/changelog-og/2026.9.1/banner.png?v=3)\n\nThe [changelog for 2026.9.1](https://yaak.app/changelog/2026.9.1) has the full write-up, with screenshots of the headline features. Here's everything that changed.\n\n### 🛠️ Fixed\n\n- Update the bundled Node.js runtime and the HTTP engine to patch the Brotli decoder vulnerability (CVE-2026-111497) ([feedback](https://yaak.app/feedback/posts/yaaknode-exe-contains-critical-vulnerability-cve-2026-111497))\n\n<br>\n\n> *These binaries follow Yaak's [pricing terms](https://yaak.app/pricing): free for personal use, license required for commercial use. The source is MIT licensed and can be built and run for free, for both personal and commercial use.*\n\n<!-- generated-by-yaak-releases -->",
-            "syncedAt": "2026-12-31T14:36:06Z",
+            "syncedAt": "2026-12-31T22:56:26Z",
             "publishedAt": "2026-11-01T17:03:45Z"
           }
         }
@@ -2122,8 +2122,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 19718,
-        "downloads": 160995
+        "stars": 19720,
+        "downloads": 161175
       },
       "latestReleasedAt": "2026-11-01T17:03:45Z"
     },
@@ -2173,7 +2173,7 @@
           "sha256": "38e1859978379b2fe06f790f7e6b221ba78c8257175901bd422b0936424cdfed",
           "sizeBytes": 81339021,
           "notes": "ZapFast 0.23.0 fixes videos that phones refused to open, and adds a lot to daily use: draw on a picture before you send it, change a caption after you sent it, pause a voice message and listen back, send a contact card, and join a private group from its invitation. The whole window can now be read from right to left, with new Arabic, Hebrew, Czech and Ukrainian translations.\n\n![ZapFast 0.23.0 in the light theme](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-0.23.0-light.png)\n\n![ZapFast 0.23.0 in the dark theme](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-0.23.0-dark.png)\n\n**Download ZapFast:** [Mac](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-macos-universal.dmg) · [Windows](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-x86_64-pc-windows-msvc.msi) · [Windows ARM](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-aarch64-pc-windows-msvc.msi) · [Linux](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-x86_64-unknown-linux-gnu.tar.gz) · [Linux ARM](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-aarch64-unknown-linux-gnu.tar.gz) · [AppImage](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-0.23.0-x86_64.AppImage) · [AppImage ARM](https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-0.23.0-aarch64.AppImage) · [Flatpak](https://github.com/crmne/zapfast/releases/download/v",
-          "syncedAt": "2026-12-31T14:36:08Z",
+          "syncedAt": "2026-12-31T22:56:29Z",
           "publishedAt": "2026-12-28T06:32:34Z"
         }
       },
@@ -2185,8 +2185,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 6988,
-        "downloads": 54475
+        "stars": 7006,
+        "downloads": 54673
       },
       "latestReleasedAt": "2026-12-28T06:32:34Z"
     },
@@ -2234,7 +2234,7 @@
             "sha256": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938",
             "sizeBytes": 96082832,
             "notes": "This week's release adds experimental controls for when Zed can automatically download npm packages and run npm commands. It also includes macOS Quick Look in the Project Panel, a way to open terminal output in an editor tab, support for more Mermaid diagrams in Markdown preview, and faster editing in multibuffers.\n\n## Features\n\n### AI\n\n- Added the `agent.terminal_output_limit_bytes` setting to control how much output the agent's terminal tool returns. ([#62956](https://github.com/zed-industries/zed/pull/62956); thanks [lepalepa](https://github.com/lepalepa))\n- Added the `agents sidebar: import threads` command to open the agent thread import dialog. ([#67781](https://github.com/zed-industries/zed/pull/67781); thanks [seongheum-choi](https://github.com/seongheum-choi))\n- Improved safeguards for prompts imported via `zed://agent`. Zed now collapses consecutive blank lines and requires you to scroll to the end of long prompts before sending them. ([#68235](https://github.com/zed-industries/zed/pull/68235))\n- Improved performance while inline assists stream changes that replace existing lines. ([#67832](https://github.com/zed-industries/zed/pull/67832); thanks [ptweezy](https://github.com/ptweezy))\n\n### Git\n\n- Improved redraw performance in the Git Panel for large, fully expanded flat lists. ([#67822](https://github.com/zed-industries/zed/pull/67822); thanks [Yugveer06](https://github.com/Yugveer06))\n- Improved redraw performance in the Uncommitted Changes view with many changed",
-            "syncedAt": "2026-12-31T14:36:10Z",
+            "syncedAt": "2026-12-31T22:56:31Z",
             "publishedAt": "2026-12-16T17:49:42Z"
           },
           "x86_64": {
@@ -2244,7 +2244,7 @@
             "sha256": "41f993a702f64ade9d17f717faa7ea9888b9586d5d35f493834937c889017695",
             "sizeBytes": 105911144,
             "notes": "This week's release adds experimental controls for when Zed can automatically download npm packages and run npm commands. It also includes macOS Quick Look in the Project Panel, a way to open terminal output in an editor tab, support for more Mermaid diagrams in Markdown preview, and faster editing in multibuffers.\n\n## Features\n\n### AI\n\n- Added the `agent.terminal_output_limit_bytes` setting to control how much output the agent's terminal tool returns. ([#62956](https://github.com/zed-industries/zed/pull/62956); thanks [lepalepa](https://github.com/lepalepa))\n- Added the `agents sidebar: import threads` command to open the agent thread import dialog. ([#67781](https://github.com/zed-industries/zed/pull/67781); thanks [seongheum-choi](https://github.com/seongheum-choi))\n- Improved safeguards for prompts imported via `zed://agent`. Zed now collapses consecutive blank lines and requires you to scroll to the end of long prompts before sending them. ([#68235](https://github.com/zed-industries/zed/pull/68235))\n- Improved performance while inline assists stream changes that replace existing lines. ([#67832](https://github.com/zed-industries/zed/pull/67832); thanks [ptweezy](https://github.com/ptweezy))\n\n### Git\n\n- Improved redraw performance in the Git Panel for large, fully expanded flat lists. ([#67822](https://github.com/zed-industries/zed/pull/67822); thanks [Yugveer06](https://github.com/Yugveer06))\n- Improved redraw performance in the Uncommitted Changes view with many changed",
-            "syncedAt": "2026-12-31T14:36:10Z",
+            "syncedAt": "2026-12-31T22:56:31Z",
             "publishedAt": "2026-12-16T17:49:42Z"
           }
         }
@@ -2258,8 +2258,8 @@
       ],
       "auditedScripts": [],
       "githubStats": {
-        "stars": 97957,
-        "downloads": 3775550
+        "stars": 97972,
+        "downloads": 3784637
       },
       "latestReleasedAt": "2026-12-16T17:49:42Z",
       "screenshots": [
@@ -2310,7 +2310,7 @@
             "sha256": "99fb57e76713a55741494c2fdd095390eb208ba0835efacf0077f8db7e82f6e2",
             "sizeBytes": 23877362,
             "notes": "## [0.22.0](https://github.com/vicanso/zedis/compare/v0.21.0..v0.22.0) - 2026-12-31\r\n\r\n### ⛰️  Features\r\n\r\n- *(bridge,web)* Support Sentinel administration in web build - ([0598256](https://github.com/vicanso/zedis/commit/059825603c64ebe721a3e950fc2d6240e2f362d8))\r\n- *(codec,editor)* Support write-back for reversible compression and base64 wrappers - ([c85d230](https://github.com/vicanso/zedis/commit/c85d2302d76012060f225b2595b514d8d09f3c49))\r\n- *(connection)* Support multi-hop SSH ProxyJump chains up to 4 hops - ([0fc5112](https://github.com/vicanso/zedis/commit/0fc51121573df41f79000d88cc80b7f5b4307e41))\r\n- *(connection)* Preserve hash field TTLs during cross-server logical copy - ([9010cee](https://github.com/vicanso/zedis/commit/9010cee8602896b14729944efed27e5b2544099b))\r\n- *(connection)* Use SET IFDEQ digest CAS baseline for large strings - ([1f2cf76](https://github.com/vicanso/zedis/commit/1f2cf76f7e944d950c9872436ed87496b84a4e72))\r\n- *(connection)* Use Redis 8.4 DIGEST for fast string compare and copy verification - ([c28d6e0](https://github.com/vicanso/zedis/commit/c28d6e0997578157e5c81a296c049390677620fe))\r\n- *(connection,editor)* Guard open string key deletion with DELEX IFDEQ - ([9b0c7e6](https://github.com/vicanso/zedis/commit/9b0c7e6c261edb6d7131178a7bf903db68d34b60))\r\n- *(connection,stream)* Support XDELEX reference policy when deleting stream entries - ([b5bf5e7](https://github.com/vicanso/zedis/commit/b5bf5e7c5ba06ae38525db0652742c53de3c4bee))\r\n- *(i18n)* Add T",
-            "syncedAt": "2026-12-31T14:36:12Z",
+            "syncedAt": "2026-12-31T22:56:34Z",
             "publishedAt": "2026-12-31T13:41:21Z"
           }
         }
@@ -2323,7 +2323,7 @@
       "auditedScripts": [],
       "githubStats": {
         "stars": 2329,
-        "downloads": 18499
+        "downloads": 18677
       },
       "latestReleasedAt": "2026-12-31T13:41:21Z",
       "screenshots": [
