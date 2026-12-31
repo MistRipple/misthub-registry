@@ -1,0 +1,49 @@
+{
+  "id": "lan-mouse",
+  "name": "Lan Mouse",
+  "author": "feschber",
+  "maintainers": [
+    "feschber"
+  ],
+  "category": "system",
+  "trustTier": "community",
+  "license": "GPL-3.0",
+  "rustStack": "Rust · 99%",
+  "bundleId": "de.feschber.LanMouse",
+  "appBundleName": "Lan Mouse.app",
+  "minMacOS": "11.0",
+  "arch": "multi",
+  "categoryZh": "系统工具",
+  "categoryEn": "System Utility",
+  "taglineZh": "开源 Rust 工具：mouse & keyboard sharing via LAN",
+  "taglineEn": "mouse & keyboard sharing via LAN",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 99%）。mouse & keyboard sharing via LAN",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 99%). mouse & keyboard sharing via LAN",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#0D9488",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/lan-mouse.png",
+  "homepageUrl": "https://github.com/feschber/lan-mouse",
+  "repoUrl": "https://github.com/feschber/lan-mouse",
+  "releasesUrl": "https://github.com/feschber/lan-mouse/releases/latest",
+  "issuesUrl": "https://github.com/feschber/lan-mouse/issues",
+  "caskName": "",
+  "fallbackVersion": "0.12.0",
+  "fallbackSizeLabel": "17 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "feschber/lan-mouse",
+    "assetRegex": "(?i)(^lan\\-mouse\\-macos\\-arm64\\.zip$|^lan\\-mouse\\-macos\\-intel\\.zip$)",
+    "assetRegexByArch": {
+      "arm64": "(?i)^lan\\-mouse\\-macos\\-arm64\\.zip$",
+      "x86_64": "(?i)^lan\\-mouse\\-macos\\-intel\\.zip$"
+    }
+  },
+  "residualPaths": [
+    "Library/Application Support/de.feschber.LanMouse",
+    "Library/Preferences/de.feschber.LanMouse.plist",
+    "Library/Caches/de.feschber.LanMouse",
+    "Library/Saved Application State/de.feschber.LanMouse.savedState"
+  ],
+  "auditedScripts": []
+}
