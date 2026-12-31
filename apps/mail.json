@@ -1,0 +1,56 @@
+{
+  "id": "mail",
+  "name": "Flectar Mail",
+  "author": "flectar",
+  "maintainers": [
+    "flectar"
+  ],
+  "category": "system",
+  "trustTier": "community",
+  "license": "AGPL-3.0",
+  "rustStack": "Rust · Slint",
+  "bundleId": "com.flectar.mail",
+  "appBundleName": "Flectar Mail.app",
+  "minMacOS": "14.0",
+  "arch": "multi",
+  "categoryZh": "系统工具",
+  "categoryEn": "System Utility",
+  "taglineZh": "开源 Rust 工具：Built from the ground up for speed. Flectar Mail delivers…",
+  "taglineEn": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20…",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 85%）。Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 85%). Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#0D9488",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/mail.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/flectar/mail/main/resources/app-icon/flectar-mail-masked.png",
+    "https://raw.githubusercontent.com/flectar/mail/main/resources/screenshots/desktop-light.png",
+    "https://raw.githubusercontent.com/flectar/mail/main/resources/screenshots/looks/windows-light.png",
+    "https://raw.githubusercontent.com/flectar/mail/main/resources/screenshots/looks/material-light.png",
+    "https://raw.githubusercontent.com/flectar/mail/main/resources/screenshots/looks/apple-light.png"
+  ],
+  "homepageUrl": "https://github.com/flectar/mail",
+  "repoUrl": "https://github.com/flectar/mail",
+  "releasesUrl": "https://github.com/flectar/mail/releases/latest",
+  "issuesUrl": "https://github.com/flectar/mail/issues",
+  "caskName": "",
+  "fallbackVersion": "0.1.0-beta.2",
+  "fallbackSizeLabel": "114 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "flectar/mail",
+    "assetRegex": "(?i)(^flectar\\-mail\\-.*\\-macos\\-arm64\\.dmg$|^flectar\\-mail\\-.*\\-macos\\-x64\\.dmg$)",
+    "assetRegexByArch": {
+      "arm64": "(?i)^flectar\\-mail\\-.*\\-macos\\-arm64\\.dmg$",
+      "x86_64": "(?i)^flectar\\-mail\\-.*\\-macos\\-x64\\.dmg$"
+    }
+  },
+  "residualPaths": [
+    "Library/Application Support/com.flectar.mail",
+    "Library/Preferences/com.flectar.mail.plist",
+    "Library/Caches/com.flectar.mail",
+    "Library/Saved Application State/com.flectar.mail.savedState"
+  ],
+  "auditedScripts": []
+}
