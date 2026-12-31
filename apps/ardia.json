@@ -1,0 +1,51 @@
+{
+  "id": "ardia",
+  "name": "Ardia",
+  "author": "ardia-browser",
+  "maintainers": [
+    "ardia-browser"
+  ],
+  "category": "system",
+  "trustTier": "community",
+  "license": "GPL-3.0",
+  "rustStack": "Rust · Swift",
+  "bundleId": "com.ardia.browser",
+  "appBundleName": "Ardia.app",
+  "minMacOS": "14.0",
+  "arch": "x86_64",
+  "categoryZh": "系统工具",
+  "categoryEn": "System Utility",
+  "taglineZh": "开源 Rust 工具：Free, open-source Chromium browser with a vertical sidebar…",
+  "taglineEn": "Free, open-source Chromium browser with a vertical sidebar, uBlock Origin, and a CLI for your own agents…",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 53%）。Free, open-source Chromium browser with a vertical sidebar, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS & Android.",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 53%). Free, open-source Chromium browser with a vertical sidebar, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS & Android.",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#0D9488",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/ardia.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/app-icon.png",
+    "https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/window.webp",
+    "https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/split.webp",
+    "https://raw.githubusercontent.com/ardia-browser/ardia/main/apps/site/src/assets/shots/pip.webp"
+  ],
+  "homepageUrl": "https://ardia.dev",
+  "repoUrl": "https://github.com/ardia-browser/ardia",
+  "releasesUrl": "https://github.com/ardia-browser/ardia/releases/latest",
+  "issuesUrl": "https://github.com/ardia-browser/ardia/issues",
+  "caskName": "",
+  "fallbackVersion": "0.2.53",
+  "fallbackSizeLabel": "221 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "ardia-browser/ardia",
+    "assetRegex": "(?i)^Ardia\\-.*\\-x86_64\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/com.ardia.browser",
+    "Library/Preferences/com.ardia.browser.plist",
+    "Library/Caches/com.ardia.browser",
+    "Library/Saved Application State/com.ardia.browser.savedState"
+  ],
+  "auditedScripts": []
+}
