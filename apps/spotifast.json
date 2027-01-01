@@ -1,0 +1,50 @@
+{
+  "id": "spotifast",
+  "name": "Spotifast",
+  "author": "crmne",
+  "maintainers": [
+    "crmne"
+  ],
+  "category": "media",
+  "trustTier": "community",
+  "license": "MIT",
+  "rustStack": "Rust · egui",
+  "bundleId": "rocks.spotifast.Spotifast",
+  "appBundleName": "Spotifast.app",
+  "minMacOS": "11.0",
+  "arch": "universal",
+  "categoryZh": "媒体影像",
+  "categoryEn": "Media & Graphics",
+  "taglineZh": "开源 Rust 工具：Spotify, native and fast. One lightweight Rust app for your…",
+  "taglineEn": "Spotify, native and fast. One lightweight Rust app for your whole library, local playback, and Spotify…",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 98%）。Spotify, native and fast. One lightweight Rust app for your whole library, local playback, and Spotify Connect on Linux, macOS, and Windows.",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 98%). Spotify, native and fast. One lightweight Rust app for your whole library, local playback, and Spotify Connect on Linux, macOS, and Windows.",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#7C3AED",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/spotifast.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/crmne/spotifast/main/docs/screenshot.png",
+    "https://raw.githubusercontent.com/crmne/spotifast/main/docs/assets/images/winamp.png",
+    "https://raw.githubusercontent.com/crmne/spotifast/main/docs/assets/images/milkdrop-poster.jpg"
+  ],
+  "homepageUrl": "https://spotifast.rocks/",
+  "repoUrl": "https://github.com/crmne/spotifast",
+  "releasesUrl": "https://github.com/crmne/spotifast/releases/latest",
+  "issuesUrl": "https://github.com/crmne/spotifast/issues",
+  "caskName": "",
+  "fallbackVersion": "0.19.0",
+  "fallbackSizeLabel": "42 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "crmne/spotifast",
+    "assetRegex": "(?i)^spotifast\\-.*\\-macos\\-universal\\.dmg$"
+  },
+  "residualPaths": [
+    "Library/Application Support/rocks.spotifast.Spotifast",
+    "Library/Preferences/rocks.spotifast.Spotifast.plist",
+    "Library/Caches/rocks.spotifast.Spotifast",
+    "Library/Saved Application State/rocks.spotifast.Spotifast.savedState"
+  ],
+  "auditedScripts": []
+}
