@@ -1,0 +1,56 @@
+{
+  "id": "openless",
+  "name": "OpenLess",
+  "author": "Open-Less",
+  "maintainers": [
+    "Open-Less"
+  ],
+  "category": "developer",
+  "trustTier": "community",
+  "license": "AGPL-3.0",
+  "rustStack": "Rust · Tauri",
+  "bundleId": "com.openless.app",
+  "appBundleName": "OpenLess.app",
+  "minMacOS": "14.0",
+  "arch": "multi",
+  "categoryZh": "编程开发",
+  "categoryEn": "Developer Tool",
+  "taglineZh": "开源 Rust 工具：Hold a key, speak, release — AI-polished text appears at…",
+  "taglineEn": "Hold a key, speak, release — AI-polished text appears at your cursor in any app. Open-source voice input for…",
+  "summaryZh": "社区收录 · 官方 GitHub Releases 直链（Rust 占比 70%）。Hold a key, speak, release — AI-polished text appears at your cursor in any app. Open-source voice input for macOS & Windows. (按住快捷键说话，松开即得润色后的文字)",
+  "summaryEn": "Community curated via official GitHub Releases (Rust 70%). Hold a key, speak, release — AI-polished text appears at your cursor in any app. Open-source voice input for macOS & Windows. (按住快捷键说话，松开即得润色后的文字)",
+  "residencyZh": "独立桌面 .app，按需启动",
+  "residencyEn": "Standalone desktop .app, on-demand launch",
+  "accentHex": "#2563EB",
+  "iconUrl": "https://raw.githubusercontent.com/MistRipple/misthub-registry/main/icons/openless.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/Open-Less/openless/beta/openless-all/desktop/icons/128x128@2x.png",
+    "https://www.mivra.dev/web/mivra/assets/logo/site/header-logo.png",
+    "https://raw.githubusercontent.com/Open-Less/openless/beta/assets/people/tripmc.png",
+    "https://raw.githubusercontent.com/Open-Less/openless/beta/assets/people/Chris233.png",
+    "https://image.bigsong.site/file/1787214963742_b40cd86b033a60bcc8562f7f053c4900.jpg"
+  ],
+  "homepageUrl": "https://openless.top",
+  "repoUrl": "https://github.com/Open-Less/openless",
+  "releasesUrl": "https://github.com/Open-Less/openless/releases/latest",
+  "issuesUrl": "https://github.com/Open-Less/openless/issues",
+  "caskName": "",
+  "fallbackVersion": "2.0.4-tauri",
+  "fallbackSizeLabel": "34 MB",
+  "install": {
+    "mode": "github-releases",
+    "githubRepo": "Open-Less/openless",
+    "assetRegex": "(?i)(^OpenLess_.*_aarch64\\.dmg$|^OpenLess_.*_x64\\.dmg$)",
+    "assetRegexByArch": {
+      "arm64": "(?i)^OpenLess_.*_aarch64\\.dmg$",
+      "x86_64": "(?i)^OpenLess_.*_x64\\.dmg$"
+    }
+  },
+  "residualPaths": [
+    "Library/Application Support/com.openless.app",
+    "Library/Preferences/com.openless.app.plist",
+    "Library/Caches/com.openless.app",
+    "Library/Saved Application State/com.openless.app.savedState"
+  ],
+  "auditedScripts": []
+}
